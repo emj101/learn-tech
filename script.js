@@ -135,7 +135,7 @@
                 });
                 partDetails.forEach(function (detail, index) {
                     detail.classList.remove('is-hidden');
-                    detail.open = 0;
+                    detail.open = false;
                 });
                 statusText.textContent = '';
                 updateToggleButtonLabel();
