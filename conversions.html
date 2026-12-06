@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Number system conversions between Decimal, Binary, Octal, and Hexadecimal." />
+    <title>Number System Conversions — G1 Tech 101 Foundation</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <style> html { scroll-behavior: smooth; }</style>
+    <link rel="prefetch" href="/about.html" as="document" />    
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
+        </a>
+
+        <div class="header-controls">
+            <a href="index.html" class="icon-btn" aria-label="Home">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+            </a>
+
+            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+        <div class="global-menu-header">
+            <span class="global-menu-title">Learning Areas</span>
+            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <ul class="global-menu-list">
+            <li class="global-area-card">
+                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                        <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Forms and Tables</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Accessibility</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="intro-box">
+            <h1>Number System Conversions</h1>
+            <p>Computers process data internally using digital electronic codes and number systems. Understanding how values transition between Decimal (Base-10), Binary (Base-2), Octal (Base-8), and Hexadecimal (Base-16) is essential for computer organization and programming.</p>
+        </section>
+
+        <section>
+            <h2>1. Decimal Number System (Base-10)</h2>
+            <p>The decimal system consists of 10 digits (0, 1, 2, 3, 4, 5, 6, 7, 8, 9). Each position represents a power of 10, where each digit is ten times more significant than the previous digit.</p>
+            <ul>
+                <li><strong>Example:</strong> (92)<sub>10</sub> = 9 &times; 10<sup>1</sup> + 2 &times; 10<sup>0</sup></li>
+                <li><strong>Fractional Example:</strong> (30.2)<sub>10</sub> = 3 &times; 10<sup>1</sup> + 0 &times; 10<sup>0</sup> + 2 &times; 10<sup>-1</sup></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>2. Binary Number System &amp; Arithmetic (Base-2)</h2>
+            <p>The binary system uses only two symbols (0 and 1). Each single binary digit is called a <strong>bit</strong>. Because electronic circuits use logic gates, computers apply binary values internally for all calculations and storage.</p>
+
+            <h3>Decimal to Binary Conversion (Repeated Division)</h3>
+            <ol>
+                <li>Divide the decimal number by 2.</li>
+                <li>Record the remainder (0 or 1).</li>
+                <li>Repeat division until the quotient is 0.</li>
+                <li>Read remainders from bottom to top (Most Significant Bit to Least Significant Bit).</li>
+            </ol>
+            <p><em>Example (13<sub>10</sub>):</em> 13 &divide; 2 = 6 (Remainder 1) | 6 &divide; 2 = 3 (Remainder 0) | 3 &divide; 2 = 1 (Remainder 1) | 1 &divide; 2 = 0 (Remainder 1). Result: <strong>1101<sub>2</sub></strong>.</p>
+
+            <h3>Binary Arithmetic Operations</h3>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Operation</th>
+                            <th scope="col">Rule / Basic Combination</th>
+                            <th scope="col">Example</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Addition</strong></td>
+                            <td>0+0=0, 0+1=1, 1+0=1, 1+1=10 (Carry 1)</td>
+                            <td>1101 + 1001 = <strong>10110</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Subtraction</strong></td>
+                            <td>0-0=0, 1-0=1, 1-1=0, 0-1 = 1 (Borrow 1)</td>
+                            <td>1101 - 1010 = <strong>0011</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multiplication</strong></td>
+                            <td>Standard positional multiplication using bits</td>
+                            <td>1101 &times; 1010 = <strong>10000010</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Division</strong></td>
+                            <td>Long division method using binary divisors</td>
+                            <td>1010 &divide; 10 = <strong>101</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>3. Octal Number System (Base-8)</h2>
+            <p>The octal number system uses digits from 0 to 7. Each place value represents a power of 8 (8<sup>0</sup>, 8<sup>1</sup>, 8<sup>2</sup>...). Octal numbers are frequently used in aviation codes and grouping computer memory words.</p>
+            <ul>
+                <li><strong>Decimal to Octal (Octal Dabble):</strong> Repeatedly divide the decimal number by 8 and record remainders from last to first. For example, 560<sub>10</sub> &divide; 8 yields <strong>1060<sub>8</sub></strong>.</li>
+                <li><strong>Binary to Octal:</strong> Group binary digits into sets of 3 from right to left, then replace each group with its octal digit equivalent (e.g., 000=0 up to 111=7).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Hexadecimal Number System (Base-16)</h2>
+            <p>The hexadecimal system uses 16 symbols: numbers 0 through 9, and letters A through F representing values 10 through 15 (A=10, B=11, C=12, D=13, E=14, F=15). Each position is a power of 16.</p>
+            <ul>
+                <li><strong>Decimal to Hexadecimal:</strong> Repeatedly divide the decimal number by 16 until the quotient is 0. Remainders 10&ndash;15 translate to letters A&ndash;F. Example: 242<sub>10</sub> = <strong>F2<sub>16</sub></strong>.</li>
+                <li><strong>Binary to Hexadecimal:</strong> Group binary digits into sets of 4 from right to left (0000 to 1111) and convert directly to hex symbols. Example: 11100011<sub>2</sub> = <strong>E3<sub>16</sub></strong>.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Number Systems Reference Table (0 to 15)</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Decimal (Base-10)</th>
+                            <th scope="col">Binary (Base-2)</th>
+                            <th scope="col">Octal (Base-8)</th>
+                            <th scope="col">Hexadecimal (Base-16)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0</td><td>0000</td><td>0</td><td>0</td></tr>
+                        <tr><td>1</td><td>0001</td><td>1</td><td>1</td></tr>
+                        <tr><td>2</td><td>0010</td><td>2</td><td>2</td></tr>
+                        <tr><td>3</td><td>0011</td><td>3</td><td>3</td></tr>
+                        <tr><td>4</td><td>0100</td><td>4</td><td>4</td></tr>
+                        <tr><td>5</td><td>0101</td><td>5</td><td>5</td></tr>
+                        <tr><td>6</td><td>0110</td><td>6</td><td>6</td></tr>
+                        <tr><td>7</td><td>0111</td><td>7</td><td>7</td></tr>
+                        <tr><td>8</td><td>1000</td><td>10</td><td>8</td></tr>
+                        <tr><td>9</td><td>1001</td><td>11</td><td>9</td></tr>
+                        <tr><td>10</td><td>1010</td><td>12</td><td>A</td></tr>
+                        <tr><td>11</td><td>1011</td><td>13</td><td>B</td></tr>
+                        <tr><td>12</td><td>1100</td><td>14</td><td>C</td></tr>
+                        <tr><td>13</td><td>1101</td><td>15</td><td>D</td></tr>
+                        <tr><td>14</td><td>1110</td><td>16</td><td>E</td></tr>
+                        <tr><td>15</td><td>1111</td><td>17</td><td>F</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>External Practice Tool: <a href="https://www.rapidtables.com/convert/number/decimal-to-binary.html" target="_blank" rel="noopener noreferrer">Interactive Number System Converter</a></p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 G1 Tech Knowledge 101 | Created for Final Term Web Project</p>
+    </footer>
+</body>
+</html>

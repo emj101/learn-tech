@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Computer Hardware Guide covering internal components, external peripherals, and a comparison table." />
+    <title>Computer Hardware Guide — G1 Tech 101 Foundation</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <style> html { scroll-behavior: smooth; }</style>
+    <link rel="prefetch" href="/about.html" as="document" />    
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
+        </a>
+
+        <div class="header-controls">
+            <a href="index.html" class="icon-btn" aria-label="Home">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+            </a>
+
+            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+        <div class="global-menu-header">
+            <span class="global-menu-title">Learning Areas</span>
+            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <ul class="global-menu-list">
+            <li class="global-area-card">
+                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                        <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Forms and Tables</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Accessibility</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Computer Hardware Guide</h1>
+            <h2>What is a Computer?</h2>
+            <p>A computer is an electronic device that processes data according to instructions provided by software programs.</p>
+            <h3>Key System Functions:</h3>
+            <ul class="check-list">
+                <li>Accepts input (data), processes it using the CPU, and stores information.</li>
+                <li>Produces output (results) efficiently and accurately.</li>
+                <li>Used in education, business, communication, and entertainment.</li>
+            </ul>
+            <div class="hero-media">
+                <button type="button" class="preview-trigger" popovertarget="modal-fullcomputer" aria-label="Enlarge Full Computer Setup image">
+                    <img src="images/fullcomputer.jpeg" alt="Full Computer Setup" />
+                </button>
+            </div>
+        </section>
+
+        <section id="internal">
+            <h2>Internal Computer Components</h2>
+            <p>Hardware parts located inside the computer case or laptop chassis responsible for processing data, running programs, supplying power, and storing information.</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Component</th>
+                            <th scope="col">Description &amp; Example</th>
+                            <th scope="col">Preview Image</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-cpu">
+                                    <span class="clickable-text">Central Processing Unit (CPU)</span>
+                                </button>
+                            </td>
+                            <td>"Brain" of the computer. Executes instructions and coordinates hardware.<br /><em>Example: Intel Core i5 / i7 or AMD Ryzen 5 / 7.</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-cpu" aria-label="Enlarge Central Processing Unit image">
+                                    <img src="images/cpu.jpeg" alt="Central Processing Unit" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-motherboard">
+                                    <span class="clickable-text">Motherboard</span>
+                                </button>
+                            </td>
+                            <td>Main circuit board connecting CPU, RAM, storage, and components.<br /><em>Example: ASUS ROG Strix B550-F Gaming Motherboard.</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-motherboard" aria-label="Enlarge Motherboard image">
+                                    <img src="images/motherboard.jpeg" alt="Motherboard" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-ram">
+                                    <span class="clickable-text">Random Access Memory (RAM)</span>
+                                </button>
+                            </td>
+                            <td>High-speed, short-term volatile memory for running applications.<br /><em>Example: 16GB or 32GB DDR4 / DDR5 RAM sticks.</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-ram" aria-label="Enlarge Random Access Memory image">
+                                    <img src="images/ram.jpeg" alt="Random Access Memory" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-gpu">
+                                    <span class="clickable-text">Graphics Processing Unit (GPU)</span>
+                                </button>
+                            </td>
+                            <td>Specialized processor for rendering images, 3D graphics, and video output.<br /><em>Example: NVIDIA GeForce RTX 4060 or AMD Radeon RX 7600.</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-gpu" aria-label="Enlarge Graphics Processing Unit image">
+                                    <img src="images/gpu.jpeg" alt="Graphics Processing Unit" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-storage">
+                                    <span class="clickable-text">Storage Drive (SSD / HDD)</span>
+                                </button>
+                            </td>
+                            <td>Non-volatile permanent storage for operating systems, games, and files.<br /><em>Example: 1TB NVMe M.2 Solid State Drive (SSD).</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-storage" aria-label="Enlarge Storage Drive image">
+                                    <img src="images/storage.jpeg" alt="Storage Drive" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-psu">
+                                    <span class="clickable-text">Power Supply Unit (PSU)</span>
+                                </button>
+                            </td>
+                            <td>Converts AC wall outlet electricity into clean DC power for all parts.<br /><em>Example: Corsair 650W 80+ Bronze Certified Power Supply.</em></td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-psu" aria-label="Enlarge Power Supply Unit image">
+                                    <img src="images/psu.jpeg" alt="Power Supply Unit" />
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="external">
+            <h2>External Computer Components (Peripherals)</h2>
+            <p>Hardware devices located outside the computer case that allow users to input data, view output, or interact with systems.</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Peripheral / Device</th>
+                            <th scope="col">Description &amp; Examples</th>
+                            <th scope="col">Preview Image</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-keyboard">
+                                    <span class="clickable-text">Keyboard</span>
+                                </button>
+                                <br /><span class="device-type">Input Device</span>
+                            </td>
+                            <td>Primary alphanumeric input device using physical or mechanical keys to type text, enter numbers, and execute keyboard shortcuts.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-keyboard" aria-label="Enlarge Keyboard image">
+                                    <img src="images/keyboard.jpeg" alt="Keyboard" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-mouse">
+                                    <span class="clickable-text">Optical Mouse</span>
+                                </button>
+                                <br /><span class="device-type">Input Device</span>
+                            </td>
+                            <td>Handheld pointing device utilizing LED or laser sensors to detect 2D motion across surfaces for graphical cursor navigation and clicking.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-mouse" aria-label="Enlarge Optical Mouse image">
+                                    <img src="images/mouse.jpeg" alt="Optical Mouse" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-webcam">
+                                    <span class="clickable-text">Webcam</span>
+                                </button>
+                                <br /><span class="device-type">Input Device</span>
+                            </td>
+                            <td>Compact digital video camera connected to capture live video streams and still images for conferencing, broadcasting, and facial recognition.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-webcam" aria-label="Enlarge Webcam image">
+                                    <img src="images/webcam.jpeg" alt="Webcam" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-monitor">
+                                    <span class="clickable-text">Monitor / Display Screen</span>
+                                </button>
+                                <br /><span class="device-type">Output Device</span>
+                            </td>
+                            <td>Visual output unit that renders video graphics, user interfaces, and multimedia generated by the GPU onto an LCD, LED, or OLED panel.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-monitor" aria-label="Enlarge Monitor image">
+                                    <img src="images/monitor.jpeg" alt="Monitor" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-speakers">
+                                    <span class="clickable-text">Speakers / Headphones</span>
+                                </button>
+                                <br /><span class="device-type">Output Device</span>
+                            </td>
+                            <td>Acoustic output hardware that converts analog or digital electrical signals into audible sound waves for music, system alerts, and speech.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-speakers" aria-label="Enlarge Speakers image">
+                                    <img src="images/speakers.jpeg" alt="Speakers" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-printer">
+                                    <span class="clickable-text">Printer</span>
+                                </button>
+                                <br /><span class="device-type">Output Device</span>
+                            </td>
+                            <td>Hard-copy output device that transfers digital text and graphic images onto physical paper using inkjet, laser toner, or thermal processes.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-printer" aria-label="Enlarge Printer image">
+                                    <img src="images/printer.jpeg" alt="Printer" />
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-externaldrive">
+                                    <span class="clickable-text">External Hard Drive / USB Flash Drive</span>
+                                </button>
+                                <br /><span class="device-type">I/O &amp; Storage</span>
+                            </td>
+                            <td>Portable plug-and-play secondary storage units providing bidirectional data transfer and backup capacity via USB interfaces.</td>
+                            <td>
+                                <button type="button" class="preview-trigger" popovertarget="modal-externaldrive" aria-label="Enlarge External Storage image">
+                                    <img src="images/externaldrive.jpeg" alt="External Storage" />
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Internal vs External Components Comparison</h2>
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Feature</th>
+                            <th scope="col">Internal Components</th>
+                            <th scope="col">External Components</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Location</strong></td>
+                            <td>Housed safely inside the computer case/chassis.</td>
+                            <td>Placed outside the computer setup (peripherals).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Main Function</strong></td>
+                            <td>Processing, calculating, powering, and storing data internally.</td>
+                            <td>Allowing human-to-computer interaction (input and output).</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Connection</strong></td>
+                            <td>Plugged directly into slots or headers on the motherboard.</td>
+                            <td>Plugged into external ports (USB, HDMI, audio jacks, Bluetooth).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- POPOVER IMAGE LIGHTBOXES (HTML/CSS-ONLY) -->
+    <div id="modal-fullcomputer" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-fullcomputer" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/fullcomputer.jpeg" alt="Full Computer Setup" />
+            <div class="modal-caption">Full Computer Setup</div>
+        </div>
+    </div>
+
+    <div id="modal-cpu" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-cpu" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/cpu.jpeg" alt="Central Processing Unit (CPU)" />
+            <div class="modal-caption">Central Processing Unit (CPU)</div>
+        </div>
+    </div>
+
+    <div id="modal-motherboard" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-motherboard" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/motherboard.jpeg" alt="Motherboard" />
+            <div class="modal-caption">Motherboard</div>
+        </div>
+    </div>
+
+    <div id="modal-ram" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-ram" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/ram.jpeg" alt="Random Access Memory (RAM)" />
+            <div class="modal-caption">Random Access Memory (RAM)</div>
+        </div>
+    </div>
+
+    <div id="modal-gpu" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-gpu" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/gpu.jpeg" alt="Graphics Processing Unit (GPU)" />
+            <div class="modal-caption">Graphics Processing Unit (GPU)</div>
+        </div>
+    </div>
+
+    <div id="modal-storage" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-storage" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/storage.jpeg" alt="Storage Drive (SSD / HDD)" />
+            <div class="modal-caption">Storage Drive (SSD / HDD)</div>
+        </div>
+    </div>
+
+    <div id="modal-psu" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-psu" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/psu.jpeg" alt="Power Supply Unit (PSU)" />
+            <div class="modal-caption">Power Supply Unit (PSU)</div>
+        </div>
+    </div>
+
+    <div id="modal-keyboard" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-keyboard" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/keyboard.jpeg" alt="Keyboard" />
+            <div class="modal-caption">Keyboard</div>
+        </div>
+    </div>
+
+    <div id="modal-mouse" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-mouse" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/mouse.jpeg" alt="Optical Mouse" />
+            <div class="modal-caption">Optical Mouse</div>
+        </div>
+    </div>
+
+    <div id="modal-webcam" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-webcam" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/webcam.jpeg" alt="Webcam" />
+            <div class="modal-caption">Webcam</div>
+        </div>
+    </div>
+
+    <div id="modal-monitor" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-monitor" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/monitor.jpeg" alt="Monitor / Display Screen" />
+            <div class="modal-caption">Monitor / Display Screen</div>
+        </div>
+    </div>
+
+    <div id="modal-speakers" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-speakers" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/speakers.jpeg" alt="Speakers / Headphones" />
+            <div class="modal-caption">Speakers / Headphones</div>
+        </div>
+    </div>
+
+    <div id="modal-printer" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-printer" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/printer.jpeg" alt="Printer" />
+            <div class="modal-caption">Printer</div>
+        </div>
+    </div>
+
+    <div id="modal-externaldrive" class="modal-popover" popover>
+        <div class="modal-content">
+            <button type="button" class="close-btn" popovertarget="modal-externaldrive" popovertargetaction="hide" aria-label="Close image preview">&times;</button>
+            <img src="images/externaldrive.jpeg" alt="External Hard Drive / USB Flash Drive" />
+            <div class="modal-caption">External Hard Drive / USB Flash Drive</div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <p>2026 Computer Hardware Guide | Created for Final Term Web Project</p>
+    </footer>
+</body>
+</html>

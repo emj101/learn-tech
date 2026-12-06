@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="G1 Tech 101 Foundation educational website featuring the Web Response Course, Computer Hardware Guide, PC Build Guide, and Number Conversions." />
+    <title>G1 Tech 101 Foundation — Home</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <style> html { scroll-behavior: smooth; }</style>
+    <link rel="prefetch" href="/about.html" as="document" />    
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
+        </a>
+
+        <div class="header-controls">
+            <a href="index.html" class="icon-btn" aria-label="Home" aria-current="page">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+            </a>
+
+            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+        <div class="global-menu-header">
+            <span class="global-menu-title">Learning Areas</span>
+            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <ul class="global-menu-list">
+            <li class="global-area-card">
+                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                        <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Forms and Tables</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Accessibility</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="card-section">
+        <h1>G1 TECH 101 FOUNDATION</h1>
+        <p>
+            G1 TECH 101 FOUNDATION is an educational website that organizes web development and computer hardware fundamentals into four focused learning areas.
+        </p>
+        <p>
+            Choose any section below or open the <strong>Menu</strong> in the top right corner to start reading:
+        </p>  
+
+            <section class="card-section">
+                <h2>WEB RESPONSE COURSE &lt;/&gt;</h2>
+                <p>
+                    The Web Response Course is a freeCodeCamp-based learning resource covering HTML and CSS theory in an organized and simplified presentation. It is an independent study reference and is not an official freeCodeCamp product.
+                </p>
+                <p>
+                    The current edition covers four complete HTML parts: Basic HTML, Semantic HTML, Forms and Tables, and Accessibility.
+                </p>
+                <a href="webrespo.html" class="action-btn">Open Course</a>
+            </section>
+    
+            <section class="card-section">
+                <h2>COMPUTER HARDWARE GUIDE</h2>
+                <p>
+                    The Computer Hardware Guide introduces what a computer does and breaks down the main internal components inside the case alongside external input, output, and storage peripherals.
+                </p>
+                <a href="computer-hardware-guide.html" class="action-btn">Open Guide</a>
+            </section>
+    
+            <section class="card-section">
+                <h2>PC BUILD GUIDE</h2>
+                <p>
+                    The PC Build Guide walks through planning a balanced hardware configuration, preparing a static-safe workspace, assembling parts step by step, setting up BIOS and Windows, and adding protective accessories.
+                </p>
+                <a href="build-guide.html" class="action-btn">Open Guide</a>
+            </section>
+    
+            <section class="card-section">
+                <h2>NUMBER CONVERSIONS</h2>
+                <p>
+                    The Number Conversions guide explains how computers represent values using Decimal (Base-10), Binary (Base-2), Octal (Base-8), and Hexadecimal (Base-16), complete with binary arithmetic rules and a 0&ndash;15 reference table.
+                </p>
+                <a href="conversions.html" class="action-btn">Open Guide</a>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>G1 TECH 101 FOUNDATION &mdash; Educational Learning Resource</p>
+    </footer>
+</body>
+</html>

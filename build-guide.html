@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Step-by-step PC Build Guide covering component selection, workspace prep, assembly, post-build setup, and accessories." />
+    <title>PC Build Guide — G1 Tech 101 Foundation</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <style> html { scroll-behavior: smooth; }</style>
+    <link rel="prefetch" href="/about.html" as="document" />    
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
+        </a>
+
+        <div class="header-controls">
+            <a href="index.html" class="icon-btn" aria-label="Home">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+            </a>
+
+            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+        <div class="global-menu-header">
+            <span class="global-menu-title">Learning Areas</span>
+            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <ul class="global-menu-list">
+            <li class="global-area-card">
+                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                        <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Forms and Tables</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Accessibility</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="intro-box">
+            <h1>PC Build Guide</h1>
+            <p>Building a custom PC is an empowering and cost-effective DIY experience. Whether you are assembling a high-performance gaming, video editing, graphics design, or daily computing, following a structured workflow ensures a smooth and safe assembly process.</p>
+        </section>
+
+        <section>
+            <h2>Step 1: Define Your Goals &amp; Choose Components</h2>
+            <p>Determine what you will use your computer for before purchasing hardware. Your workload guides component selection and budget allocation. You can use online planning tools like <a href="https://pcpartpicker.com/" target="_blank" rel="noopener noreferrer">PCPartPicker</a> to check hardware compatibility and plan your build.</p>
+
+            <h3>Example: Balanced Mid-Range Build Specifications</h3>
+            <p>This balanced mid-range configuration handles 1080p/1440p gaming, multitasking, photo editing in Photoshop, and video rendering cleanly:</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Component</th>
+                            <th scope="col">Recommended Specs</th>
+                            <th scope="col">Estimated Price (USD / PHP)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Central Processing Unit (CPU)</strong></td>
+                            <td>AMD Ryzen 5 5600 / Intel Core i5-12400F</td>
+                            <td>$130 / &#8369;7,400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Motherboard</strong></td>
+                            <td>ASUS ROG Strix B550 / B660 Chipset</td>
+                            <td>$110 / &#8369;6,300</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Random Access Memory (RAM)</strong></td>
+                            <td>16GB (2x8GB) DDR4 3200MHz Dual-Channel</td>
+                            <td>$45 / &#8369;2,600</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Graphics Processing Unit (GPU)</strong></td>
+                            <td>NVIDIA GeForce RTX 4060 8GB</td>
+                            <td>$290 / &#8369;16,500</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Power Supply Unit (PSU)</strong></td>
+                            <td>Corsair 650W 80+ Bronze Certified PSU</td>
+                            <td>$65 / &#8369;3,700</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Storage Drive (SSD)</strong></td>
+                            <td>1TB NVMe M.2 Solid State Drive</td>
+                            <td>$60 / &#8369;3,400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PC Case / Chassis</strong></td>
+                            <td>Mid-Tower Airflow Case with Mesh Front &amp; Tempered Glass</td>
+                            <td>$55 / &#8369;3,100</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Step 2: Prepare Your Workspace</h2>
+            <p>Proper preparation prevents component damage from static discharge or physical drops:</p>
+            <ul class="check-list">
+                <li>Ensure your workspace is clean, flat, well-lit, and roomy.</li>
+                <li>Avoid assembling directly on carpet to prevent static electricity build-up. Work on a wooden, plastic, or rubberized table.</li>
+                <li>Keep liquids, food, and clutter far away from sensitive electronic hardware.</li>
+                <li>Gather your tools before starting: a magnetic #2 Phillips screwdriver, zip ties, and an anti-static wrist strap or mat.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Step 3: Step-by-Step Assembly Guide</h2>
+            <p>Follow this general chronological order when physically mounting parts into your system:</p>
+
+            <ol>
+                <li><strong>Prepare Motherboard &amp; Install CPU:</strong> Unbox the motherboard onto its cardboard box. Open the CPU socket latch, align the golden triangle corner on the processor, place it gently into the socket without touching pins, and secure the retention lever.</li>
+                <li><strong>Install Memory (RAM) &amp; M.2 SSD:</strong> Open DIMM slot clips on the motherboard, align memory stick notches, and press firmly on both ends until latches click. Insert the M.2 NVMe SSD into its slot at a 30-degree angle, press flat, and secure with the standoff screw.</li>
+                <li><strong>Mount CPU Cooler:</strong> Apply a pea-sized dot of thermal paste (if not pre-applied), seat the heatsink over the CPU, fasten mounting screws evenly in a cross pattern, and plug the fan cable into the CPU_FAN header.</li>
+                <li><strong>Install PSU &amp; Case Prep:</strong> Slide the power supply into the bottom PSU shroud of the case, screw it from the back, and thread necessary power cables into the routing grommets.</li>
+                <li><strong>Mount Motherboard in Chassis:</strong> Verify brass standoff alignment in the case, snap the rear I/O shield into place, align the motherboard, and fasten it down securely with chassis screws.</li>
+                <li><strong>Install GPU &amp; Connect All Cables:</strong> Remove PCIe slot covers, unlock the motherboard PCIe slot, press the graphics card until it latches, and fasten chassis screws. Plug in 24-pin motherboard power, 8-pin CPU power, PCIe GPU cables, front panel case headers (power button, audio, USB), and system fans.</li>
+            </ol>
+
+            <h3>Assembly Video Tutorial</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/PXaLc9AYIcg" title="How To Build A PC - Step by Step Guide" allowfullscreen></iframe>
+            </div>
+            <p class="video-attribution">
+                Video Source: TechSource - How To Build A PC (Step by Step Guide)
+            </p>
+        </section>
+
+        <section>
+            <h2>Step 4: Post-Build Setup &amp; Software Configuration</h2>
+            <p>After your physical hardware assembly is complete, turning on the system for the first time requires proper BIOS checks, firmware updates, operating system installation, and hardware driver optimization.</p>
+
+            <ol>
+                <li><strong>First Boot &amp; BIOS Entry:</strong> Power on the system and repeatedly press the <code>Delete</code> or <code>F2</code> key to enter the BIOS/UEFI configuration screen. Monitor your CPU temperature to ensure cooling is operating correctly and verify that all installed memory sticks and NVMe storage drives are detected.</li>
+                <li><strong>Update Motherboard BIOS:</strong> Using a secondary computer and a USB flash drive, download the latest stable BIOS firmware from your motherboard manufacturer's support page. Use the built-in flash utility (such as ASUS EZ Flash) in the BIOS tools menu to update your system firmware for maximum hardware and RAM compatibility.</li>
+                <li><strong>Configure Memory Profiles (XMP / EXPO):</strong> Navigate to your performance or overclocking settings in the BIOS and enable <strong>Intel XMP</strong> or <strong>AMD EXPO / DOCP</strong>. This unlocks your RAM's rated high-speed frequency (e.g., 6000MHz) instead of running at the default stock speed. Save and reboot using <code>F10</code>.</li>
+                <li><strong>Install Windows Operating System:</strong> Insert your bootable Windows USB installation media, select it as the primary boot device, and proceed with the setup. Follow the on-screen prompts to select your target NVMe SSD. <em>(Note: If bypassing the online Microsoft account requirement during setup, you can press <code>Shift + F10</code> to open Command Prompt and run <code>oobe\bypassnro</code>)</em>.</li>
+                <li><strong>Install Hardware Drivers &amp; Updates:</strong> Once inside Windows, connect to the network and immediately check for Windows System Updates. Next, visit the official manufacturer websites to install the latest dedicated Graphics Card drivers (NVIDIA GeForce Experience or AMD Adrenalin), chipset drivers, and audio software.</li>
+                <li><strong>Set Monitor Refresh Rate:</strong> Right-click your desktop, open Display Settings &gt; Advanced Display, and ensure your high-refresh-rate monitor (e.g., 144Hz or higher) is set to its maximum native refresh rate.</li>
+            </ol>
+
+            <h3>Post-Build Setup Video Guide:</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/xhHtHMQygzE" title="What to do AFTER you build your PC... Updated for 2023" allowfullscreen></iframe>
+            </div>
+            <p class="video-attribution">
+                Video Source: JayzTwoCents - What to do AFTER you build your PC... Updated for 2023
+            </p>
+        </section>
+
+        <section id="step5">
+            <h2>Step 5: Essential Desktop Accessories &amp; Protection</h2>
+            <p>Complete your setup and safeguard your hardware against electrical fluctuations, clutter, and poor ergonomics with these recommended accessories:</p>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">Accessory Item</th>
+                            <th scope="col">Function &amp; Importance</th>
+                            <th scope="col">Estimated Price (USD / PHP)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Uninterruptible Power Supply (UPS)</strong></td>
+                            <td>Provides backup battery power during blackouts, allowing safe computer shutdown and protecting against sudden power loss.</td>
+                            <td>$85 / &#8369;4,800</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Automatic Voltage Regulator (AVR)</strong></td>
+                            <td>Regulates line voltage fluctuations, protecting sensitive PSU and motherboard circuitry from dangerous power surges.</td>
+                            <td>$25 / &#8369;1,400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anti-Static Mat &amp; Precision Tool Kit</strong></td>
+                            <td>Grounds your workspace to neutralize static build-up and provides specialized magnetic screwdrivers and prying tools.</td>
+                            <td>$30 / &#8369;1,700</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom Sleeved Cable Extension Kit</strong></td>
+                            <td>Replaces standard messy PSU cables with clean, color-matched braided extensions for organized interior cable management.</td>
+                            <td>$25 / &#8369;1,400</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Adjustable Monitor Desk Stand / Gas-Spring Arm</strong></td>
+                            <td>Elevates display monitors to eye level to improve ergonomics, reduce neck strain, and free up desktop surface space.</td>
+                            <td>$35 / &#8369;2,000</td>
+                        </tr>
+                        <tr>
+                            <td><strong>High-Speed Display Cables (HDMI 2.1 / DisplayPort 1.4)</strong></td>
+                            <td>Ensures lossy signal prevention and enables full high-refresh-rate bandwidth (144Hz+) between GPU and monitor.</td>
+                            <td>$12 / &#8369;680</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Custom PC Chassis / Case Accessories</strong></td>
+                            <td>Includes GPU support anti-sag brackets, magnetic dust filters, and vertical GPU mounting kits.</td>
+                            <td>$20 / &#8369;1,150</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="intro-box">
+            <h2>Conclusion</h2>
+            <p>By following these steps and keeping up with modern trends in PC building, you can create a powerful and efficient system tailored perfectly to your needs.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Computer Hardware Guide | Created for Final Term Web Project</p>
+    </footer>
+</body>
+</html>
