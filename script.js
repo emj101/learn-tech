@@ -133,7 +133,7 @@
                         q.classList.remove('is-hidden');
                     });
                 });
-                partDetails.forEach(function (detail, index) {
+                partDetails.forEach(function (detail) {
                     detail.classList.remove('is-hidden');
                     detail.open = false;
                 });
