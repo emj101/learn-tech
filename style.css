@@ -331,7 +331,6 @@ body:has(#global-menu:popover-open) .menu-btn,
 /* MAIN LAYOUT */
 main {
     width: 100%;
-    max-width: 980px;
     margin: clamp(1.25rem, 3vw, 2.25rem) auto;
     padding: 0 clamp(0.85rem, 2.5vw, 1.5rem);
     display: flex;
@@ -351,18 +350,6 @@ main > section,
     box-shadow: var(--shadow-main);
     border-top: 5px solid var(--primary-dark);
     border-bottom: 5px solid var(--primary-dark);
-}
-
-/* READABLE LINE MEASURE FOR PROSE ON DESKTOP */
-.card-section > p,
-.intro-box > p,
-.hero > p,
-.question-theory > p,
-.question-theory > ul,
-.question-theory > ol,
-main > section > ul,
-main > section > ol {
-    max-width: 70ch;
 }
 
 /* TYPOGRAPHY & HEADINGS */
@@ -432,10 +419,10 @@ p {
     hyphens: auto;
 }
 
-ul,
-ol {
-    margin-bottom: 0.95rem;
-    color: var(--text-main);
+li {
+    margin-bottom: 0.45rem;
+    text-align: justify;
+    hyphens: auto;
 }
 
 ul:not(.check-list):not(.global-menu-list):not(.menu-topic-list):not(.toc-part-list):not(.toc-theory-list),
