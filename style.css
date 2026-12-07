@@ -770,7 +770,7 @@ code {
     border: 1px solid #1e293b;
     border-top: 4px solid var(--accent-gold);
     border-radius: 10px;
-    background-color: var(--primary-dark);
+    background-color: var(--white);
     color: var(--white);
     overflow: hidden;
     box-shadow: 0 10px 24px rgba(11, 19, 43, 0.18);
