@@ -427,4 +427,10 @@
     initCodeCopyButtons();
     initHardwareLightboxes();
     initBackToTop();
+
+    /* Ensure TOC details are closed on load */
+    const tocDetails = document.querySelectorAll('.toc-details');
+    tocDetails.forEach(function (detail) {
+        detail.open = false;
+    });
 })();
