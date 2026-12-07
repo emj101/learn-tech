@@ -417,6 +417,7 @@ p {
     color: var(--text-main);
     text-align: justify;
     hyphens: auto;
+    text-indent: 2em;
 }
 
 li {
