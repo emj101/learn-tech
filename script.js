@@ -236,59 +236,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       3. COPY CODE BUTTON FOR CODE PANELS
-       ---------------------------------------------------------------------- */
-    function initCodeCopyButtons() {
-        const codePanels = document.querySelectorAll('.code-disclosure');
-        if (!codePanels.length || !navigator.clipboard) {
-            return;
-        }
-
-        codePanels.forEach(function (panel) {
-            const pre = panel.querySelector('pre');
-            const codeEl = pre ? pre.querySelector('code') : null;
-            if (!pre || !codeEl) {
-                return;
-            }
-
-            const toolbar = document.createElement('div');
-            toolbar.className = 'code-toolbar';
-
-            const label = document.createElement('span');
-            label.className = 'code-lang-tag';
-            label.textContent = 'HTML';
-
-            const copyBtn = document.createElement('button');
-            copyBtn.type = 'button';
-            copyBtn.className = 'copy-code-btn';
-            copyBtn.textContent = 'Copy code';
-
-            copyBtn.addEventListener('click', function () {
-                navigator.clipboard.writeText(codeEl.textContent).then(
-                    function () {
-                        copyBtn.textContent = 'Copied!';
-                        copyBtn.classList.add('is-copied');
-                        announce('Code copied to clipboard.');
-                        window.setTimeout(function () {
-                            copyBtn.textContent = 'Copy code';
-                            copyBtn.classList.remove('is-copied');
-                        }, 1800);
-                    },
-                    function () {
-                        copyBtn.textContent = 'Copy failed';
-                        announce('Could not copy code automatically.');
-                    }
-                );
-            });
-
-            toolbar.appendChild(label);
-            toolbar.appendChild(copyBtn);
-            panel.insertBefore(toolbar, pre);
-        });
-    }
-
-    /* ----------------------------------------------------------------------
-       4. HARDWARE IMAGE LIGHTBOX PREV/NEXT & FOCUS RESTORATION
+       3. HARDWARE IMAGE LIGHTBOX PREV/NEXT & FOCUS RESTORATION
        ---------------------------------------------------------------------- */
     function initHardwareLightboxes() {
         const modals = Array.from(document.querySelectorAll('.modal-popover[popover]'));
@@ -634,33 +582,6 @@
         );
     }
 
-    function copyTextToClipboard(text) {
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            return navigator.clipboard.writeText(text);
-        }
-        return new Promise(function (resolve, reject) {
-            const temp = document.createElement('textarea');
-            temp.value = text;
-            temp.setAttribute('readonly', '');
-            temp.style.position = 'fixed';
-            temp.style.left = '-9999px';
-            document.body.appendChild(temp);
-            temp.select();
-            try {
-                const ok = document.execCommand('copy');
-                document.body.removeChild(temp);
-                if (ok) {
-                    resolve();
-                } else {
-                    reject(new Error('Copy command failed'));
-                }
-            } catch (err) {
-                document.body.removeChild(temp);
-                reject(err);
-            }
-        });
-    }
-
     function initCodePlaygrounds() {
         const playgrounds = Array.from(document.querySelectorAll('.code-playground'));
         if (!playgrounds.length) {
@@ -673,55 +594,8 @@
                 return;
             }
 
-            const initialCode = textarea.value;
-            const titleText = container.getAttribute('data-title') || ('HTML Example ' + (idx + 1));
-            const noteText = container.getAttribute('data-note') || '';
-
-            /* Header bar */
-            const header = document.createElement('div');
-            header.className = 'playground-header';
-
-            const titleGroup = document.createElement('div');
-            titleGroup.className = 'playground-title-group';
-
-            const badge = document.createElement('span');
-            badge.className = 'playground-badge';
-            badge.textContent = 'Interactive HTML';
-
-            const titleEl = document.createElement('span');
-            titleEl.className = 'playground-title';
-            titleEl.textContent = titleText;
-
-            titleGroup.appendChild(badge);
-            titleGroup.appendChild(titleEl);
-
-            const actions = document.createElement('div');
-            actions.className = 'playground-actions';
-
-            const runBtn = document.createElement('button');
-            runBtn.type = 'button';
-            runBtn.className = 'pg-btn pg-btn-run';
-            runBtn.textContent = 'Run';
-            runBtn.setAttribute('aria-label', 'Run HTML code for ' + titleText);
-
-            const resetBtn = document.createElement('button');
-            resetBtn.type = 'button';
-            resetBtn.className = 'pg-btn pg-btn-reset';
-            resetBtn.textContent = 'Reset';
-            resetBtn.setAttribute('aria-label', 'Reset code for ' + titleText + ' to original example');
-
-            const copyBtn = document.createElement('button');
-            copyBtn.type = 'button';
-            copyBtn.className = 'pg-btn pg-btn-copy';
-            copyBtn.textContent = 'Copy Code';
-            copyBtn.setAttribute('aria-label', 'Copy current code for ' + titleText);
-
-            actions.appendChild(runBtn);
-            actions.appendChild(resetBtn);
-            actions.appendChild(copyBtn);
-
-            header.appendChild(titleGroup);
-            header.appendChild(actions);
+            const rawLang = (container.getAttribute('data-lang') || 'HTML').trim().toUpperCase();
+            const codeLabelText = rawLang + ' CODE';
 
             /* Workspace */
             const workspace = document.createElement('div');
@@ -732,18 +606,13 @@
             editorPane.className = 'playground-pane playground-editor-pane';
 
             const editorBar = document.createElement('div');
-            editorBar.className = 'playground-pane-bar';
+            editorBar.className = 'playground-pane-bar playground-pane-bar-code';
 
             const editorLabel = document.createElement('span');
             editorLabel.className = 'playground-pane-label';
-            editorLabel.textContent = 'HTML Editor';
-
-            const kbdHint = document.createElement('span');
-            kbdHint.className = 'playground-kbd-hint';
-            kbdHint.textContent = 'Tab: indent \u00b7 Esc: exit \u00b7 Ctrl+Enter: run';
+            editorLabel.textContent = codeLabelText;
 
             editorBar.appendChild(editorLabel);
-            editorBar.appendChild(kbdHint);
 
             const editorShell = document.createElement('div');
             editorShell.className = 'playground-editor-shell';
@@ -766,7 +635,7 @@
             textarea.setAttribute('autocomplete', 'off');
             textarea.setAttribute('autocapitalize', 'off');
             if (!textarea.getAttribute('aria-label')) {
-                textarea.setAttribute('aria-label', 'HTML code editor for ' + titleText);
+                textarea.setAttribute('aria-label', rawLang + ' code editor example ' + (idx + 1));
             }
 
             /* Preview pane */
@@ -774,19 +643,13 @@
             previewPane.className = 'playground-pane playground-preview-pane';
 
             const previewBar = document.createElement('div');
-            previewBar.className = 'playground-pane-bar';
+            previewBar.className = 'playground-pane-bar playground-pane-bar-output';
 
             const previewLabel = document.createElement('span');
             previewLabel.className = 'playground-pane-label';
-            previewLabel.textContent = 'Live Browser Preview';
-
-            const statusBadge = document.createElement('span');
-            statusBadge.className = 'playground-status';
-            statusBadge.setAttribute('aria-live', 'polite');
-            statusBadge.textContent = 'Rendered';
+            previewLabel.textContent = 'OUTPUT';
 
             previewBar.appendChild(previewLabel);
-            previewBar.appendChild(statusBadge);
 
             const previewWrap = document.createElement('div');
             previewWrap.className = 'playground-preview-wrap';
@@ -795,33 +658,14 @@
             previewFrame.className = 'playground-preview-frame';
             /* Least-privilege sandbox: allow form controls/submission inside isolated opaque frame without scripts, parent access, popups, or top navigation */
             previewFrame.setAttribute('sandbox', 'allow-forms');
-            previewFrame.setAttribute('title', 'Live browser preview for ' + titleText);
+            previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
 
             previewWrap.appendChild(previewFrame);
             previewPane.appendChild(previewBar);
             previewPane.appendChild(previewWrap);
 
-            /* Footer */
-            const footer = document.createElement('div');
-            footer.className = 'playground-footer';
-
-            if (noteText) {
-                const noteEl = document.createElement('p');
-                noteEl.className = 'playground-note';
-                noteEl.textContent = noteText;
-                footer.appendChild(noteEl);
-            }
-
-            const disclaimer = document.createElement('p');
-            disclaimer.className = 'playground-disclaimer';
-            disclaimer.textContent =
-                'Live browser rendering of your current code in an isolated sandbox (scripts disabled). Browsers forgive many syntax errors, so visual output does not guarantee valid HTML.';
-            footer.appendChild(disclaimer);
-
             /* Assemble DOM cleanly without detaching textarea unnecessarily */
-            container.insertBefore(header, textarea);
             container.insertBefore(workspace, textarea);
-            container.appendChild(footer);
 
             codeStage.appendChild(highlightPre);
             codeStage.appendChild(textarea);
@@ -836,7 +680,6 @@
             workspace.appendChild(previewPane);
 
             let debounceTimer = null;
-            let statusResetTimer = null;
 
             function syncEditorVisuals() {
                 const value = textarea.value;
@@ -852,27 +695,15 @@
                 gutter.scrollTop = textarea.scrollTop;
             }
 
-            function renderPreview(statusLabel) {
+            function renderPreview() {
                 previewFrame.srcdoc = buildPreviewDocument(textarea.value);
-                statusBadge.classList.remove('is-pending');
-                statusBadge.classList.add('is-updated');
-                statusBadge.textContent = statusLabel || 'Updated';
-
-                window.clearTimeout(statusResetTimer);
-                statusResetTimer = window.setTimeout(function () {
-                    statusBadge.classList.remove('is-updated');
-                }, 1400);
             }
 
             textarea.addEventListener('input', function () {
                 syncEditorVisuals();
-                statusBadge.classList.remove('is-updated');
-                statusBadge.classList.add('is-pending');
-                statusBadge.textContent = 'Updating...';
-
                 window.clearTimeout(debounceTimer);
                 debounceTimer = window.setTimeout(function () {
-                    renderPreview('Auto-updated');
+                    renderPreview();
                 }, 350);
             });
 
@@ -886,14 +717,14 @@
                 if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
                     event.preventDefault();
                     window.clearTimeout(debounceTimer);
-                    renderPreview('Updated (Run)');
-                    announce('Preview updated from current code.');
+                    renderPreview();
+                    announce('Output updated.');
                     return;
                 }
 
                 if (event.key === 'Escape') {
                     event.preventDefault();
-                    runBtn.focus();
+                    textarea.blur();
                     return;
                 }
 
@@ -917,60 +748,21 @@
                     }
 
                     syncEditorVisuals();
-                    statusBadge.classList.remove('is-updated');
-                    statusBadge.classList.add('is-pending');
-                    statusBadge.textContent = 'Updating...';
                     window.clearTimeout(debounceTimer);
                     debounceTimer = window.setTimeout(function () {
-                        renderPreview('Auto-updated');
+                        renderPreview();
                     }, 350);
                 }
             });
 
-            runBtn.addEventListener('click', function () {
-                window.clearTimeout(debounceTimer);
-                renderPreview('Updated (Run)');
-                announce('Preview updated from current code.');
-            });
-
-            resetBtn.addEventListener('click', function () {
-                window.clearTimeout(debounceTimer);
-                textarea.value = initialCode;
-                syncEditorVisuals();
-                renderPreview('Reset to original');
-                announce('Code reset to original example.');
-            });
-
-            copyBtn.addEventListener('click', function () {
-                copyTextToClipboard(textarea.value).then(
-                    function () {
-                        copyBtn.textContent = 'Copied!';
-                        copyBtn.classList.add('is-copied');
-                        announce('Current code copied to clipboard.');
-                        window.setTimeout(function () {
-                            copyBtn.textContent = 'Copy Code';
-                            copyBtn.classList.remove('is-copied');
-                        }, 1800);
-                    },
-                    function () {
-                        copyBtn.textContent = 'Copy failed';
-                        announce('Could not copy code automatically.');
-                        window.setTimeout(function () {
-                            copyBtn.textContent = 'Copy Code';
-                        }, 1800);
-                    }
-                );
-            });
-
             syncEditorVisuals();
-            renderPreview('Rendered');
+            renderPreview();
         });
     }
 
     /* Initialize all enhancements */
     initGlobalMenu();
     initCourseToc();
-    initCodeCopyButtons();
     initCodePlaygrounds();
     initHardwareLightboxes();
     initBackToTop();
