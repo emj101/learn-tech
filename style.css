@@ -425,7 +425,13 @@ h5 {
     margin-bottom: 0.5rem;
 }
 
-p,
+p {
+    margin-bottom: 0.95rem;
+    color: var(--text-main);
+    text-align: justify;
+    hyphens: auto;
+}
+
 ul,
 ol {
     margin-bottom: 0.95rem;
