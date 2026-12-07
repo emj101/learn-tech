@@ -71,7 +71,8 @@ body {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
-input:focus-visible {
+input:focus-visible,
+textarea:focus-visible {
     outline: 3px solid var(--accent-gold);
     outline-offset: 3px;
 }
@@ -825,6 +826,392 @@ code {
 
 .output-panel p:last-child {
     margin-bottom: 0;
+}
+
+/* STATIC CODE NOTE FOR NON-VISUAL / METADATA EXAMPLES */
+.static-code-note {
+    margin: -0.65rem 0 1.2rem 0;
+    padding: 0.55rem 0.9rem;
+    background-color: #eef2ff;
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--secondary-dark);
+    border-radius: 0 0 6px 6px;
+    font-size: 0.88rem;
+    color: var(--secondary-dark);
+    text-align: left;
+    hyphens: none;
+}
+
+/* INTERACTIVE HTML CODE PLAYGROUND */
+.code-playground {
+    margin: 1rem 0 1.35rem 0;
+    border: 1px solid #1e293b;
+    border-top: 4px solid var(--accent-gold);
+    border-radius: 10px;
+    background-color: var(--primary-dark);
+    color: var(--white);
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(11, 19, 43, 0.18);
+}
+
+.playground-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.95rem;
+    background: linear-gradient(to right, #0b132b 0%, #1c2541 100%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+}
+
+.playground-title-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+}
+
+.playground-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    background-color: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    color: #fcd34d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.playground-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f8fafc;
+    overflow-wrap: break-word;
+}
+
+.playground-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.pg-btn {
+    min-height: 36px;
+    padding: 0.35rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pg-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.pg-btn-run {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--primary-dark);
+}
+
+.pg-btn-run:hover {
+    background-color: #fbbf24;
+    border-color: #fbbf24;
+    color: var(--primary-dark);
+}
+
+.pg-btn-copy.is-copied {
+    background-color: #10b981;
+    border-color: #10b981;
+    color: #052e16;
+}
+
+.playground-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background-color: #0f172a;
+}
+
+.playground-pane {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.playground-editor-pane {
+    border-right: 1px solid rgba(148, 163, 184, 0.25);
+    background-color: #0b132b;
+}
+
+.playground-preview-pane {
+    background-color: #1c2541;
+}
+
+.playground-pane-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    background-color: rgba(15, 23, 42, 0.85);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.playground-pane-label {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    text-transform: uppercase;
+    color: #cbd5e1;
+}
+
+.playground-kbd-hint {
+    font-size: 0.73rem;
+    color: #94a3b8;
+}
+
+.playground-status {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    background-color: rgba(14, 165, 233, 0.16);
+    color: #7dd3fc;
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.playground-status.is-pending {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #fcd34d;
+    border-color: rgba(252, 211, 77, 0.4);
+}
+
+.playground-status.is-updated {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border-color: rgba(110, 231, 183, 0.45);
+}
+
+.playground-editor-shell {
+    display: flex;
+    align-items: stretch;
+    min-height: 220px;
+    max-height: 360px;
+    background-color: #0b132b;
+    position: relative;
+}
+
+.playground-editor-shell:focus-within {
+    box-shadow: inset 0 0 0 2px var(--accent-gold);
+}
+
+.playground-gutter {
+    flex: 0 0 auto;
+    min-width: 2.5rem;
+    padding: 0.85rem 0.55rem 0.85rem 0.45rem;
+    background-color: #0f172a;
+    border-right: 1px solid rgba(148, 163, 184, 0.2);
+    color: #64748b;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    text-align: right;
+    user-select: none;
+    overflow: hidden;
+    white-space: pre;
+    -webkit-text-size-adjust: 100%;
+}
+
+.playground-code-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 220px;
+    overflow: hidden;
+}
+
+.playground-highlight,
+.playground-textarea {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    letter-spacing: 0;
+    word-spacing: 0;
+    font-variant-ligatures: none;
+    tab-size: 2;
+    -moz-tab-size: 2;
+    white-space: pre;
+    padding: 0.85rem;
+    margin: 0;
+    border: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
+.playground-highlight {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: #f8fafc;
+    background-color: transparent;
+}
+
+.playground-highlight code {
+    display: inline-block;
+    min-width: 100%;
+    padding: 0 2rem 2rem 0;
+    background-color: transparent;
+    color: #f8fafc;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: pre;
+    border-radius: 0;
+}
+
+.playground-textarea {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    background-color: transparent;
+    color: transparent;
+    caret-color: #f8fafc;
+    resize: none;
+    overflow: auto;
+    outline: none;
+}
+
+.playground-textarea::selection {
+    background-color: rgba(245, 158, 11, 0.32);
+    color: transparent;
+}
+
+.playground-textarea.no-highlight {
+    color: #f8fafc;
+}
+
+/* SYNTAX TOKEN COLORS (DARK THEME) */
+.tok-comment {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+.tok-bracket {
+    color: #94a3b8;
+}
+
+.tok-tag {
+    color: #fbbf24;
+    font-weight: 600;
+}
+
+.tok-attr {
+    color: #7dd3fc;
+}
+
+.tok-eq {
+    color: #cbd5e1;
+}
+
+.tok-val {
+    color: #86efac;
+}
+
+.tok-entity {
+    color: #c4b5fd;
+}
+
+.tok-doctype {
+    color: #f472b6;
+}
+
+.playground-preview-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    padding: 0.65rem;
+    background-color: #1c2541;
+    min-height: 220px;
+}
+
+.playground-preview-frame {
+    width: 100%;
+    min-height: 210px;
+    flex: 1 1 auto;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 6px;
+    background-color: #ffffff;
+    display: block;
+}
+
+.playground-footer {
+    padding: 0.55rem 0.9rem;
+    background-color: #0b132b;
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.playground-note {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #fde68a;
+    text-align: left;
+    hyphens: none;
+}
+
+.playground-disclaimer {
+    margin: 0;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #cbd5e1;
+    text-align: left;
+    hyphens: none;
+}
+
+@media (max-width: 900px) {
+    .playground-workspace {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .playground-editor-pane {
+        border-right: none;
+        border-bottom: 2px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .playground-editor-shell,
+    .playground-code-stage,
+    .playground-textarea {
+        min-height: 190px;
+        max-height: 300px;
+    }
+
+    .playground-preview-wrap {
+        min-height: 220px;
+    }
+
+    .playground-preview-frame {
+        min-height: 210px;
+    }
 }
 
 .back-to-toc {

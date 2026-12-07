@@ -301,37 +301,23 @@
                     <p>
                         HTML (HyperText Markup Language) is the language used to build the structure and content of a webpage, including headings, paragraphs, links, images, and videos. Most HTML elements consist of an opening tag and a closing tag with content placed between them. That content can be plain text or other nested elements.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;h1&gt;most important heading element&lt;/h1&gt;
+                    <div class="code-playground" data-title="Headings (&lt;h1&gt; to &lt;h6&gt;)">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Headings">&lt;h1&gt;most important heading element&lt;/h1&gt;
 &lt;h2&gt;second most important heading element&lt;/h2&gt;
 &lt;h3&gt;third most important heading element&lt;/h3&gt;
 &lt;h4&gt;fourth most important heading element&lt;/h4&gt;
 &lt;h5&gt;fifth most important heading element&lt;/h5&gt;
-&lt;h6&gt;least important heading element&lt;/h6&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays six heading levels in decreasing size, from <code>most important heading element</code> (<code>&lt;h1&gt;</code>) down to <code>least important heading element</code> (<code>&lt;h6&gt;</code>).</p>
-                        </div>
-                    </details>
+&lt;h6&gt;least important heading element&lt;/h6&gt;</textarea>
+                    </div>
 
                     <h5>Paragraph Elements and Comments</h5>
                     <p>
                         Use <code>&lt;p&gt;</code> to create a paragraph of text, and <code>&lt;!-- ... --&gt;</code> to write notes for developers that browsers do not render on screen.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;p&gt;This is a paragraph element.&lt;/p&gt;
-&lt;!-- This is an HTML comment. --&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>This is a paragraph element.</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="Paragraph Elements and HTML Comments">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Paragraph Elements and Comments">&lt;p&gt;This is a paragraph element.&lt;/p&gt;
+&lt;!-- This is an HTML comment. --&gt;</textarea>
+                    </div>
 
                     <h5>Opening Tags, Closing Tags, and Void Elements</h5>
                     <p>
@@ -342,6 +328,7 @@
                         <pre><code>&lt;p&gt;
 &lt;/p&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax reference: demonstrates an empty opening and closing tag pair with no visible content.</p>
                     <p>
                         Some elements cannot hold any content and have only a start tag. These are called void elements (such as <code>&lt;img&gt;</code> and <code>&lt;meta&gt;</code>). You may also see a trailing slash (<code>&lt;img /&gt;</code>), which formatters like Prettier often add, though the HTML specification notes it has no effect.
                     </p>
@@ -351,22 +338,16 @@
 &lt;img /&gt;
 &lt;meta&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax reference: illustrates void element syntax without attributes or visible page output.</p>
 
                     <h5>HTML Attributes and Images</h5>
                     <p>
                         Attributes sit inside an element's opening tag to configure its behavior. For an image, <code>src</code> points to the image file and <code>alt</code> provides descriptive fallback text.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg"
-alt="A slice of lasagna on a plate." /&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays the lasagna photo. If the image fails to load, the browser shows <code>A slice of lasagna on a plate.</code> instead.</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="HTML Attributes and Images" data-note="Loads the remote image URL when reachable. Try editing src to a broken URL to see the alt text fallback displayed by the browser.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Attributes and Images">&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg"
+alt="A slice of lasagna on a plate." /&gt;</textarea>
+                    </div>
 
                     <h5>HTML Alongside CSS and JavaScript</h5>
                     <p>
@@ -386,6 +367,7 @@ alt="A slice of lasagna on a plate." /&gt;</code></pre>
                         <summary>CODE</summary>
                         <pre><code>&lt;element attribute="value"&gt;&lt;/element&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax pattern: <code>&lt;element&gt;</code> is an abstract placeholder showing where attributes go.</p>
                     <ul>
                         <li><code>attribute</code>: The property name, followed by <code>=</code>.</li>
                         <li><code>"value"</code>: The setting inside quotes (text or a number).</li>
@@ -395,48 +377,27 @@ alt="A slice of lasagna on a plate." /&gt;</code></pre>
                     <p>
                         The <code>&lt;a&gt;</code> (anchor) element creates clickable links. <code>href</code> sets the destination URL (required for the link to work), and <code>target</code> controls where it opens (<code>target="_blank"</code> opens in a new tab).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;a href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
-target="_blank"&gt;View cat photos&lt;/a&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>View cat photos (a clickable link that opens the image in a new browser tab).</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="The href and target Attributes" data-note="Security note: the preview sandbox blocks opening new tabs or popups (target=&quot;_blank&quot;) and top-level navigation to protect the parent page.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for href and target Attributes">&lt;a href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
+target="_blank"&gt;View cat photos&lt;/a&gt;</textarea>
+                    </div>
 
                     <h5>The src and alt Attributes</h5>
                     <p>
                         On <code>&lt;img&gt;</code>, <code>src</code> is required so the browser knows which image to fetch, while <code>alt</code> is strongly recommended for accessibility so screen reader users understand the image.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg"
-alt="Two cats running in the dirt." /&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays the photo of two running cats, with the alt description available to assistive technology.</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="The src and alt Attributes" data-note="Displays the remote photo when network access permits, or its alt text fallback if the image cannot load.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for src and alt Attributes">&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/running-cats.jpg"
+alt="Two cats running in the dirt." /&gt;</textarea>
+                    </div>
 
                     <h5>Boolean Attributes (checked, disabled, readonly, required)</h5>
                     <p>
                         Boolean attributes do not need a value: their presence means true, and their absence means false. For example, adding <code>checked</code> to a checkbox <code>&lt;input&gt;</code> makes it checked by default. Other common boolean attributes include <code>disabled</code>, <code>readonly</code>, and <code>required</code>.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;input type="checkbox" checked /&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Renders a checkbox that is checked by default.</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="Boolean Attributes (checked)" data-note="Try removing checked or adding disabled to observe how boolean attributes control the checkbox.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Boolean Attributes">&lt;input type="checkbox" checked /&gt;</textarea>
+                    </div>
                 </section>
             </article>
 
@@ -458,6 +419,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;link rel="stylesheet" href="./styles.css" /&gt;
 &lt;/head&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static metadata example: elements inside <code>&lt;head&gt;</code> configure character encoding, viewport scaling, tab title, and linked stylesheets rather than rendering visible page body content.</p>
 
                     <h5>Syntax Breakdown</h5>
                     <ul>
@@ -477,14 +439,14 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 /&gt;
 &lt;link rel="icon" href="favicon.ico" /&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static metadata example: font preconnects and favicon links belong in <code>&lt;head&gt;</code> and do not produce standalone body output.</p>
                 </section>
 
                 <section id="what-is-an-html-boilerplate" class="question-theory">
                     <h4>What Is an HTML Boilerplate, and Why Is It Important?</h4>
                     <p>An HTML boilerplate is a starter template containing the essential structure every webpage needs.</p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;!DOCTYPE html&gt;
+                    <div class="code-playground" data-title="HTML Boilerplate" data-note="Full document example: the browser renders the elements inside &lt;body&gt;. Note that ./styles.css is an illustrative relative path and does not exist inside the sandbox.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Boilerplate">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
     &lt;meta charset="UTF-8" /&gt;
@@ -496,15 +458,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
     &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
     &lt;p&gt;This is a paragraph element.&lt;/p&gt;
   &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>CatPhotoApp</p>
-                            <p>This is a paragraph element.</p>
-                        </div>
-                    </details>
+&lt;/html&gt;</textarea>
+                    </div>
 
                     <h5>Key parts:</h5>
                     <ul>
@@ -523,9 +478,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         UTF-8 (UCS Transformation Format 8) is the standard character encoding for the web. Computers store text as bytes (where 1 byte equals 8 bits), and UTF-8 supports every character in Unicode across all languages and symbols. Including <code>&lt;meta charset="UTF-8" /&gt;</code> ensures accented characters such as <code>&eacute;</code> render properly.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;!DOCTYPE html&gt;
+                    <div class="code-playground" data-title="UTF-8 Character Encoding" data-note="Try adding other accented letters or Unicode symbols inside &lt;p&gt; to verify UTF-8 rendering.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for UTF-8 Character Encoding">&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
     &lt;meta charset="UTF-8" /&gt;
@@ -535,14 +489,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;body&gt;
     &lt;p&gt;Café&lt;/p&gt;
   &lt;/body&gt;
-&lt;/html&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Caf&eacute;</p>
-                        </div>
-                    </details>
+&lt;/html&gt;</textarea>
+                    </div>
                 </section>
             </article>
 
@@ -555,9 +503,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         The <code>&lt;div&gt;</code> element is a non-semantic container used mainly to group elements that share CSS styling. When dividing a page into meaningful sections, prefer <code>&lt;section&gt;</code> instead of <code>&lt;div&gt;</code> so browsers and assistive tools understand the structure.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;div&gt;
+                    <div class="code-playground" data-title="Div and Section Elements">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Div and Section Elements">&lt;div&gt;
   &lt;h1&gt;I am a heading&lt;/h1&gt;
   &lt;p&gt;I am a paragraph&lt;/p&gt;
 &lt;/div&gt;
@@ -565,17 +512,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;section&gt;
   &lt;h2&gt;About Me&lt;/h2&gt;
   &lt;p&gt;Hi, I am Jane Doe and I am a web developer.&lt;/p&gt;
-&lt;/section&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>I am a heading</p>
-                            <p>I am a paragraph</p>
-                            <p>About Me</p>
-                            <p>Hi, I am Jane Doe and I am a web developer.</p>
-                        </div>
-                    </details>
+&lt;/section&gt;</textarea>
+                    </div>
 
                     <p>Other fundamental elements:</p>
                     <ul>
@@ -584,9 +522,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li>Figures: <code>&lt;figure&gt;</code> and <code>&lt;figcaption&gt;</code> to group images with captions.</li>
                         <li>Landmarks: <code>&lt;main&gt;</code> for main content and <code>&lt;footer&gt;</code> for bottom copyright and links.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;ul&gt;
+                    <div class="code-playground" data-title="Lists, Emphasis, Figures, and Footer" data-note="The &lt;figure&gt; loads the remote cat image when reachable, or displays its alt text fallback.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Lists, Emphasis, Figures, and Footer">&lt;ul&gt;
   &lt;li&gt;catnip&lt;/li&gt;
   &lt;li&gt;laser pointers&lt;/li&gt;
   &lt;li&gt;lasagna&lt;/li&gt;
@@ -613,8 +550,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;p&gt;
     No Copyright - &lt;a href="https://www.freecodecamp.org"&gt;freeCodeCamp.org&lt;/a&gt;
   &lt;/p&gt;
-&lt;/footer&gt;</code></pre>
-                    </details>
+&lt;/footer&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="what-are-ids-and-classes" class="question-theory">
@@ -635,6 +572,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;div class="box red-box"&gt;&lt;/div&gt;
 &lt;div class="box blue-box"&gt;&lt;/div&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax reference: <code>id</code> and <code>class</code> attributes do not change visual appearance without CSS, and the invalid space in <code>id="main heading"</code> is preserved intentionally as a teaching example.</p>
                     <p>
                         Use <code>id</code> to target one unique element, and <code>class</code> to apply shared styles or behavior to multiple elements.
                     </p>
@@ -645,16 +583,9 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         HTML entities (character references) represent reserved characters so the HTML parser does not mistake them for tags.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;p&gt;This is an &amp;lt;img /&amp;gt; element&lt;/p&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>This is an &lt;img /&gt; element</p>
-                        </div>
-                    </details>
+                    <div class="code-playground" data-title="HTML Entities" data-note="Try adding &amp;#169;, &amp;#x20AC;, or &amp;amp; in the editor to see how character references render.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Entities">&lt;p&gt;This is an &amp;lt;img /&amp;gt; element&lt;/p&gt;</textarea>
+                    </div>
 
                     <p>Three types of character references:</p>
                     <ul>
@@ -683,6 +614,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                             <p>Displays a browser alert pop-up saying <code>Welcome to freeCodeCamp</code> when the page loads.</p>
                         </div>
                     </details>
+                    <p class="static-code-note">Static example: script execution and modal popups (<code>alert()</code>) are intentionally disabled in the course preview sandbox for safety.</p>
                     <p>
                         To follow separation of concerns (keeping HTML and JavaScript in separate files), link an external <code>.js</code> file with <code>src</code>:
                     </p>
@@ -690,6 +622,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <summary>CODE</summary>
                         <pre><code>&lt;script src="path-to-javascript-file.js"&gt;&lt;/script&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax reference: linking an external <code>.js</code> file produces no visual output on its own.</p>
                 </section>
             </article>
 
@@ -709,6 +642,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   content="Discover expert tips and techniques for gardening in small spaces, choosing the right plants, and maintaining a thriving garden."
 /&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static metadata example: <code>&lt;meta name="description"&gt;</code> lives in <code>&lt;head&gt;</code> for search engines and has no visible output on the webpage itself.</p>
                 </section>
 
                 <section id="role-of-open-graph-tags" class="question-theory">
@@ -726,6 +660,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 /&gt;
 &lt;meta property="og:url" content="https://www.freecodecamp.org" /&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static metadata example: Open Graph <code>&lt;meta&gt;</code> tags are read by social platforms when sharing links and do not render inside the browser viewport.</p>
                 </section>
             </article>
 
@@ -745,9 +680,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>&lt;source&gt;</code>: Lets you list multiple formats so the browser picks the first one it supports.</li>
                         <li><code>poster</code> (only on <code>&lt;video&gt;</code>): Shows a preview image while the video loads.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;audio
+                    <div class="code-playground" data-title="Audio and Video Elements" data-note="The first &lt;audio&gt; and the &lt;video&gt; use remote URLs (which depend on network availability). The middle &lt;audio&gt; uses illustrative relative filenames (audio.ogg, audio.wav, audio.mp3) that do not resolve in the sandbox.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Audio and Video Elements">&lt;audio
   src="https://cdn.freecodecamp.org/curriculum/js-music-player/can't-stay-down.mp3"
   loop
   controls
@@ -776,8 +710,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
     type="video/webm"
   /&gt;
   Your browser does not support the video tag.
-&lt;/video&gt;</code></pre>
-                    </details>
+&lt;/video&gt;</textarea>
+                    </div>
                 </section>
             </article>
 
@@ -819,12 +753,11 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         A replaced element gets its content from an external resource rather than CSS. CSS can position or apply filters to it, but cannot style its internal content (such as an <code>&lt;h1&gt;</code> inside an embedded page). Examples include <code>&lt;img&gt;</code>, <code>&lt;iframe&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;embed&gt;</code>, and <code>&lt;input type="image"&gt;</code> (unlike <code>&lt;input type="text"&gt;</code> or <code>&lt;input type="email"&gt;</code>).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;img src="example-img-url" alt="Descriptive text goes here" /&gt;
+                    <div class="code-playground" data-title="Replaced Elements (&lt;img&gt;, &lt;iframe&gt;, &lt;input type=&quot;image&quot;&gt;)" data-note="Resource note: example-img-url is a placeholder path so &lt;img&gt; and &lt;input type=&quot;image&quot;&gt; show their alt fallback text. External sites inside &lt;iframe&gt; may appear blank if blocked by network or framing policies.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Replaced Elements">&lt;img src="example-img-url" alt="Descriptive text goes here" /&gt;
 &lt;iframe src="https://www.example.com" title="Example Site"&gt;&lt;/iframe&gt;
-&lt;input type="image" alt="Descriptive text goes here" src="example-img-url" /&gt;</code></pre>
-                    </details>
+&lt;input type="image" alt="Descriptive text goes here" src="example-img-url" /&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="how-to-embed-videos-using-iframe" class="question-theory">
@@ -832,9 +765,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         <code>&lt;iframe&gt;</code> (inline frame) embeds external videos, maps, webpages, or direct HTML (<code>srcdoc</code> instead of <code>src</code>). Key attributes include <code>src</code>, <code>width</code>, <code>height</code>, <code>title</code> (for accessibility), <code>allowfullscreen</code>, and <code>allow</code> (an allowlist of permissions separated by spaces or semicolons).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;iframe
+                    <div class="code-playground" data-title="Embedding Video with &lt;iframe&gt;" data-note="Embed limitation: YouTube's player requires JavaScript and a non-opaque origin, which this script-free preview sandbox restricts (so the frame may show an error or blank box). You can also experiment by replacing src with srcdoc=&quot;&lt;p&gt;Hello!&lt;/p&gt;&quot;.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Embedding Video with iframe">&lt;iframe
   width="560"
   height="315"
   src="https://www.youtube.com/embed/PkZNo7MFNFg"
@@ -842,14 +774,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   allow="accelerometer; autoplay; clipboard-write"
   referrerpolicy="strict-origin-when-cross-origin"
   allowfullscreen
-&gt;&lt;/iframe&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Renders an embedded 560&times;315 YouTube video player inside the page.</p>
-                        </div>
-                    </details>
+&gt;&lt;/iframe&gt;</textarea>
+                    </div>
                 </section>
             </article>
 
@@ -867,13 +793,12 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>_top</code>: Top-most browsing context (full window, even across nested frames).</li>
                         <li><code>_unfencedTop</code>: Experimental value for the FencedFrame API.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;a href="https://freecodecamp.org" target="_self"&gt;Visit freeCodeCamp&lt;/a&gt;
+                    <div class="code-playground" data-title="Link target Attribute Types" data-note="Sandbox note: target=&quot;_blank&quot;, _parent, and _top are blocked by the isolated sandbox so links cannot open popups or navigate the parent site. Click Run to restore the preview if _self navigates inside the frame.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Link target Attribute Types">&lt;a href="https://freecodecamp.org" target="_self"&gt;Visit freeCodeCamp&lt;/a&gt;
 &lt;a href="https://freecodecamp.org" target="_blank"&gt;Visit freeCodeCamp&lt;/a&gt;
 &lt;a href="https://freecodecamp.org" target="_parent"&gt;Visit freeCodeCamp&lt;/a&gt;
-&lt;a href="https://freecodecamp.org" target="_top"&gt;Visit freeCodeCamp&lt;/a&gt;</code></pre>
-                    </details>
+&lt;a href="https://freecodecamp.org" target="_top"&gt;Visit freeCodeCamp&lt;/a&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="absolute-and-relative-paths" class="question-theory">
@@ -883,9 +808,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li>Absolute URL: Includes the protocol (<code>http://</code>, <code>https://</code>, <code>file://</code>) and domain name (used for external web resources).</li>
                         <li>Relative path: Locates a file relative to the current file without protocol or domain (best for internal site links and offline local testing).</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;p&gt;
+                    <div class="code-playground" data-title="Absolute and Relative Paths" data-note="The local desktop path and relative about.html path are illustrative examples and will not resolve to real pages inside the sandbox.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Absolute and Relative Paths">&lt;p&gt;
   Read more on the
   &lt;a href="/Users/user/Desktop/fCC/script-code/absolute-vs-relative-paths/pages/about.html"&gt;About Page&lt;/a&gt;
 &lt;/p&gt;
@@ -897,8 +821,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;p&gt;
   Read more on the
   &lt;a href="about.html"&gt;About Page&lt;/a&gt;
-&lt;/p&gt;</code></pre>
-                    </details>
+&lt;/p&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="slashes-single-dot-double-dot" class="question-theory">
@@ -957,9 +881,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>&lt;article&gt;</code>: Represents standalone, reusable content such as a blog post or news article.</li>
                         <li><code>&lt;figure&gt;</code>: Groups media (illustrations, photos, diagrams) with an optional <code>&lt;figcaption&gt;</code> caption.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;header&gt;
+                    <div class="code-playground" data-title="Semantic Structural Elements" data-note="Loads the remote cat photo inside &lt;figure&gt; when reachable, or shows its alt text fallback.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Semantic Structural Elements">&lt;header&gt;
   &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
   &lt;p&gt;Welcome to our cat gallery.&lt;/p&gt;
 &lt;/header&gt;
@@ -988,14 +911,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
     &lt;h2&gt;My First Blog Post&lt;/h2&gt;
     &lt;p&gt;This is the content of my first blog post.&lt;/p&gt;
   &lt;/article&gt;
-&lt;/main&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays the page header ("CatPhotoApp"), a bulleted navigation list of clickable links ("Photos", "Videos"), the "Cat Photos" section with the sleeping kittens image and caption ("Cats hate other cats."), and the "My First Blog Post" article.</p>
-                        </div>
-                    </details>
+&lt;/main&gt;</textarea>
+                    </div>
 
                     <h5>Text Emphasis and Importance (<code>&lt;em&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;b&gt;</code>)</h5>
                     <ul>
@@ -1004,28 +921,26 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>&lt;strong&gt;</code>: Marks text that has strong importance or urgency.</li>
                         <li><code>&lt;b&gt;</code>: Brings attention to keywords or product names in reviews without implying semantic importance.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;p&gt;Never give up on &lt;em&gt;your&lt;/em&gt; dreams.&lt;/p&gt;
+                    <div class="code-playground" data-title="Text Emphasis and Importance (&lt;em&gt;, &lt;i&gt;, &lt;strong&gt;, &lt;b&gt;)">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Text Emphasis and Importance">&lt;p&gt;Never give up on &lt;em&gt;your&lt;/em&gt; dreams.&lt;/p&gt;
 &lt;p&gt;There is a certain &lt;i lang="fr"&gt;je ne sais quoi&lt;/i&gt; in the air.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; This product may cause allergic reactions.&lt;/p&gt;
 &lt;p&gt;
   We tested several products, including the &lt;b&gt;SuperSound 3000&lt;/b&gt; for audio
   quality and the &lt;b&gt;QuickCharge Pro&lt;/b&gt; for fast charging.
-&lt;/p&gt;</code></pre>
-                    </details>
+&lt;/p&gt;</textarea>
+                    </div>
 
                     <h5>Description Lists (<code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>)</h5>
                     <p>Use <code>&lt;dl&gt;</code> to group terms (<code>&lt;dt&gt;</code>) with their descriptions (<code>&lt;dd&gt;</code>).</p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;dl&gt;
+                    <div class="code-playground" data-title="Description Lists (&lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;)">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Description Lists">&lt;dl&gt;
   &lt;dt&gt;HTML&lt;/dt&gt;
   &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
   &lt;dt&gt;CSS&lt;/dt&gt;
   &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
-&lt;/dl&gt;</code></pre>
-                    </details>
+&lt;/dl&gt;</textarea>
+                    </div>
 
                     <h5>Quotations, Citations, and Abbreviations (<code>&lt;blockquote&gt;</code>, <code>&lt;cite&gt;</code>, <code>&lt;q&gt;</code>, <code>&lt;abbr&gt;</code>)</h5>
                     <ul>
@@ -1034,9 +949,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>&lt;q&gt;</code>: Marks a short inline quotation.</li>
                         <li><code>&lt;abbr&gt;</code>: Marks an abbreviation; add <code>title</code> to show its full, human-readable form.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;div&gt;
+                    <div class="code-playground" data-title="Quotations, Citations, and Abbreviations" data-note="Hover over HTML at the bottom of the preview to see the browser tooltip from the title attribute on &lt;abbr&gt;.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Quotations, Citations, and Abbreviations">&lt;div&gt;
   &lt;blockquote cite="https://www.freecodecamp.org/news/learn-to-code-book/"&gt;
     "Can you imagine what it would be like to be a successful developer? To have built software systems that people rely upon?"
   &lt;/blockquote&gt;
@@ -1054,25 +968,24 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 
 &lt;p&gt;
   &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
-&lt;/p&gt;</code></pre>
-                    </details>
+&lt;/p&gt;</textarea>
+                    </div>
 
                     <h5>Contact Address (<code>&lt;address&gt;</code>), Line Break (<code>&lt;br&gt;</code>), and Date/Time (<code>&lt;time&gt;</code>)</h5>
                     <ul>
                         <li><code>&lt;address&gt;</code>: Represents contact information; <code>&lt;br&gt;</code> inserts a line break (such as splitting a physical address).</li>
                         <li><code>&lt;time&gt;</code>: Marks a date or time, with <code>datetime</code> providing the machine-readable ISO 8601 format (<code>YYYY-MM-DDThh:mm:ss</code>, using <code>T</code> to separate date and time).</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;address&gt;
+                    <div class="code-playground" data-title="Contact Address, Line Break, and Time">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Contact Address, Line Break, and Time">&lt;address&gt;
   123 Main Street&lt;br&gt;
   Springfield, IL 62701
 &lt;/address&gt;
 
 &lt;p&gt;
   The reservations are for the &lt;time datetime="20:00"&gt;20:00&lt;/time&gt;
-&lt;/p&gt;</code></pre>
-                    </details>
+&lt;/p&gt;</textarea>
+                    </div>
 
                     <h5>Superscript (<code>&lt;sup&gt;</code>), Subscript (<code>&lt;sub&gt;</code>), Code (<code>&lt;code&gt;</code>, <code>&lt;pre&gt;</code>), Annotation (<code>&lt;u&gt;</code>), Ruby (<code>&lt;ruby&gt;</code>, <code>&lt;rp&gt;</code>, <code>&lt;rt&gt;</code>), and Strikethrough (<code>&lt;s&gt;</code>)</h5>
                     <ul>
@@ -1083,9 +996,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>&lt;ruby&gt;</code>, <code>&lt;rp&gt;</code>, <code>&lt;rt&gt;</code>: Annotates text with pronunciation or meaning (such as East Asian typography), with <code>&lt;rp&gt;</code> providing fallback parentheses and <code>&lt;rt&gt;</code> holding the annotation text.</li>
                         <li><code>&lt;s&gt;</code>: Marks text that is no longer accurate or relevant.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;p&gt;2&lt;sup&gt;2&lt;/sup&gt; (2 squared) is 4.&lt;/p&gt;
+                    <div class="code-playground" data-title="Superscript, Subscript, Code, Annotation, Ruby, and Strikethrough">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Superscript, Subscript, Code, Annotation, Ruby, and Strikethrough">&lt;p&gt;2&lt;sup&gt;2&lt;/sup&gt; (2 squared) is 4.&lt;/p&gt;
 &lt;p&gt;CO&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;
 
 &lt;pre&gt;
@@ -1106,8 +1018,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;/ruby&gt;
 
 &lt;p&gt;&lt;s&gt;Tomorrow's hike will be meeting at noon.&lt;/s&gt;&lt;/p&gt;
-&lt;p&gt;Due to unforeseen weather conditions, the hike has been canceled.&lt;/p&gt;</code></pre>
-                    </details>
+&lt;p&gt;Due to unforeseen weather conditions, the hike has been canceled.&lt;/p&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="special-link-types" class="question-theory">
@@ -1116,9 +1028,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>tel:</code> and <code>mailto:</code> schemes open a phone call or compose an email when clicked.</li>
                         <li>Internal links use <code>href="#id"</code> on <code>&lt;a&gt;</code> to jump to an element with the matching <code>id</code> on the same page (commonly used for skip links and tables of contents).</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;a href="tel:+11234567890"&gt;Call us&lt;/a&gt;
+                    <div class="code-playground" data-title="Special Link Types (tel:, mailto:, Internal Links)" data-note="Internal #about-section anchor jumps inside the preview frame. External tel: and mailto: handlers depend on your OS/browser settings.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Special Link Types">&lt;a href="tel:+11234567890"&gt;Call us&lt;/a&gt;
 &lt;a href="mailto:example@email.com"&gt;Email us&lt;/a&gt;
 
 &lt;a href="#about-section"&gt;Go to About Section&lt;/a&gt;
@@ -1126,8 +1037,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;section id="about-section"&gt;
   &lt;h2&gt;About&lt;/h2&gt;
   &lt;p&gt;This is the about section of the page.&lt;/p&gt;
-&lt;/section&gt;</code></pre>
-                    </details>
+&lt;/section&gt;</textarea>
+                    </div>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -1154,12 +1065,12 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;!-- inputs go inside here --&gt;
 &lt;/form&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax skeleton: illustrates the <code>&lt;form&gt;</code> wrapper attributes before inputs are added inside.</p>
                     <p>
                         To collect specific data, use the <code>&lt;input&gt;</code> void element. Common attributes include <code>type</code> (<code>text</code>, <code>email</code>, <code>number</code>, <code>radio</code>, <code>checkbox</code>), <code>placeholder</code> (short hint text), <code>name</code> (the key sent on submission, also used to group radio buttons so only one can be selected), <code>size</code> (visible character width), <code>min</code>, <code>max</code>, <code>minlength</code>, <code>maxlength</code>, <code>required</code>, <code>disabled</code>, and <code>readonly</code>.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;!-- Text input --&gt;
+                    <div class="code-playground" data-title="Text and Number Inputs" data-note="Try typing in the text field, or remove disabled from the number input to test min=&quot;2&quot; and max=&quot;10&quot;.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Text and Number Inputs">&lt;!-- Text input --&gt;
 &lt;input
   type="text"
   id="name"
@@ -1179,16 +1090,15 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   min="2"
   max="10"
   disabled
-/&gt;</code></pre>
-                    </details>
+/&gt;</textarea>
+                    </div>
                     <p>To label an input, use <code>&lt;label&gt;</code>. Clicking the label moves focus to the input. You can associate them in two ways:</p>
                     <ul>
                         <li>Implicit association: Wrap the <code>&lt;input&gt;</code> directly inside <code>&lt;label&gt;</code>.</li>
                         <li>Explicit association: Set the label's <code>for</code> attribute to match the input's <code>id</code> attribute.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;!-- Implicit association --&gt;
+                    <div class="code-playground" data-title="Implicit and Explicit Labels" data-note="Click either the &quot;Full Name:&quot; or &quot;Email Address:&quot; label in the preview to verify it focuses the matching input.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Implicit and Explicit Labels">&lt;!-- Implicit association --&gt;
 &lt;form action=""&gt;
   &lt;label&gt;
     Full Name:
@@ -1200,22 +1110,15 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;form action=""&gt;
   &lt;label for="email"&gt;Email Address: &lt;/label&gt;
   &lt;input type="email" id="email" /&gt;
-&lt;/form&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays a <code>Full Name:</code> text field and an <code>Email Address:</code> email field; clicking either label focuses its corresponding input.</p>
-                        </div>
-                    </details>
+&lt;/form&gt;</textarea>
+                    </div>
 
                     <h5>Grouping Inputs with <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code></h5>
                     <p>
                         Use <code>&lt;fieldset&gt;</code> to group related radio buttons or checkboxes together, and <code>&lt;legend&gt;</code> to provide a caption for the group.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;!-- Radio group --&gt;
+                    <div class="code-playground" data-title="Fieldset and Legend (Radio &amp; Checkbox Groups)">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Fieldset and Legend">&lt;!-- Radio group --&gt;
 &lt;fieldset&gt;
   &lt;legend&gt;Was this your first time at our hotel?&lt;/legend&gt;
   &lt;label for="yes-option"&gt;Yes&lt;/label&gt;
@@ -1231,8 +1134,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;input type="checkbox" id="location" name="location" /&gt;
   &lt;label for="price"&gt;Price&lt;/label&gt;
   &lt;input type="checkbox" id="price" name="price" /&gt;
-&lt;/fieldset&gt;</code></pre>
-                    </details>
+&lt;/fieldset&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="different-types-of-buttons" class="question-theory">
@@ -1243,18 +1146,11 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li><code>type="submit"</code>: Submits the form data to the server.</li>
                         <li><code>type="reset"</code>: Clears all form inputs (usually discouraged because users may erase their entries by mistake, and extra buttons clutter the UI).</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;button type="button"&gt;Show Form&lt;/button&gt;
+                    <div class="code-playground" data-title="Button Types (button, submit, reset)" data-note="Try wrapping these buttons inside a &lt;form&gt; with an &lt;input required /&gt; to test Submit and Reset behavior.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Button Types">&lt;button type="button"&gt;Show Form&lt;/button&gt;
 &lt;button type="submit"&gt;Submit Form&lt;/button&gt;
-&lt;button type="reset"&gt;Reset Form&lt;/button&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Displays three clickable buttons labeled <code>Show Form</code>, <code>Submit Form</code>, and <code>Reset Form</code>.</p>
-                        </div>
-                    </details>
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;</textarea>
+                    </div>
                     <p>
                         You can also create buttons using <code>&lt;input&gt;</code> with <code>type</code> set to <code>button</code>, <code>submit</code>, or <code>reset</code> and <code>value</code> for the label. However, <code>&lt;input&gt;</code> is a void element and cannot contain child elements, whereas <code>&lt;button&gt;</code> lets you nest text, images, and icons inside it.
                     </p>
@@ -1295,9 +1191,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         HTML tables display structured tabular data. A <code>&lt;table&gt;</code> can include <code>&lt;caption&gt;</code> for a title, <code>&lt;thead&gt;</code> for header rows, <code>&lt;tbody&gt;</code> for data rows, and <code>&lt;tfoot&gt;</code> for footer rows. Each row (<code>&lt;tr&gt;</code>) contains header cells (<code>&lt;th&gt;</code>) and/or data cells (<code>&lt;td&gt;</code>), and <code>colspan</code> specifies how many columns a cell spans.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;table&gt;
+                    <div class="code-playground" data-title="HTML Table (Exam Grades)">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Table">&lt;table&gt;
   &lt;caption&gt;Exam Grades&lt;/caption&gt;
   &lt;thead&gt;
     &lt;tr&gt;
@@ -1318,14 +1213,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
       &lt;td&gt;92&lt;/td&gt;
     &lt;/tr&gt;
   &lt;/tbody&gt;
-&lt;/table&gt;</code></pre>
-                    </details>
-                    <details class="output-disclosure" open>
-                        <summary>OUTPUT</summary>
-                        <div class="output-panel">
-                            <p>Renders a table titled "Exam Grades" with column headers <code>Last Name</code>, <code>First Name</code>, and <code>Grade</code>, followed by rows for Alex Davis and Samantha Doe.</p>
-                        </div>
-                    </details>
+&lt;/table&gt;</textarea>
+                    </div>
                     <p>
                         Always use <code>&lt;table&gt;</code> rather than <code>&lt;div&gt;</code> for tabular data, and never use tables for page layout (use CSS Flexbox and Grid instead).
                     </p>
@@ -1341,9 +1230,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         Browsers use a forgiving parsing algorithm that tries to render HTML even when tags are unclosed, which can cause unexpected layout bugs (such as an unclosed <code>&lt;h2&gt;</code> turning the following <code>&lt;p&gt;</code> into heading text).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;h1&gt;Article Topic&lt;/h1&gt;
+                    <div class="code-playground" data-title="HTML Validator Error Recovery (Unclosed &lt;h2&gt;)" data-note="Intentional teaching bug: &lt;h2&gt;Subheading 3 is missing its closing &lt;/h2&gt; tag, causing the following &lt;p&gt; to render with heading styling. Try adding &lt;/h2&gt; after Subheading 3 to fix it.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Validator Bug Example">&lt;h1&gt;Article Topic&lt;/h1&gt;
 &lt;p&gt;Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, nisi.&lt;/p&gt;
 
 &lt;h2&gt;Subheading 1 &lt;/h2&gt;
@@ -1354,8 +1242,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 
 &lt;!-- This h2 does not have a closing tag --&gt;
 &lt;h2&gt;Subheading 3
-&lt;p&gt;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore, illum.&lt;/p&gt;</code></pre>
-                    </details>
+&lt;p&gt;Lorem ipsum dolor, sit amet consectetur adipisicing elit. Tempore, illum.&lt;/p&gt;</textarea>
+                    </div>
                     <p>
                         An HTML validator checks your code against HTML standards and reports errors and warnings. Popular validators include the W3C Markup Validation Service (<code>validator.w3.org</code>) and <code>jsonformatter.org</code>.
                     </p>
@@ -1366,10 +1254,9 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         Finding and fixing code errors (bugs) is called debugging. Two key browser tools are the DOM Inspector (which inspects the Document Object Model tree of elements) and Developer Tools (DevTools, which inspects HTML, CSS, and JavaScript).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;a href="https://www.freecodecamp.org/larn/"&gt;freeCodeCamp curriculum&lt;/a&gt;</code></pre>
-                    </details>
+                    <div class="code-playground" data-title="Debugging a Broken Link (/larn/ Typo)" data-note="Intentional bug preserved for debugging practice: href points to /larn/ instead of /learn/.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Debugging a Broken Link">&lt;a href="https://www.freecodecamp.org/larn/"&gt;freeCodeCamp curriculum&lt;/a&gt;</textarea>
+                    </div>
                     <p>Clicking this link produces a <code>404</code> error because <code>/larn</code> does not exist. To debug it:</p>
                     <ol>
                         <li>Open DevTools by right-clicking the page and choosing Inspect (or pressing <code>Ctrl + Shift + I</code> on PC, <code>Command + Option + I</code> on Mac).</li>
@@ -1504,6 +1391,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;!-- Table Rows and Columns --&gt;
 &lt;/table&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax skeleton: demonstrates placing <code>&lt;caption&gt;</code> immediately after <code>&lt;table&gt;</code> before rows and columns are added.</p>
                 </section>
 
                 <section id="why-inputs-need-associated-label" class="question-theory">
@@ -1526,13 +1414,12 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         Adding <code>role="button"</code> to a <code>&lt;div&gt;</code> tells assistive technology it represents a button, but does not add click or keyboard behavior; native <code>&lt;button&gt;</code> or <code>&lt;input type="button"&gt;</code> is always better when available.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;div role="button"&gt;Click Me&lt;/div&gt;
+                    <div class="code-playground" data-title="ARIA role=&quot;button&quot; vs Native &lt;button&gt;" data-note="Notice in the preview that &lt;div role=&quot;button&quot;&gt; renders as plain text and is not keyboard-focusable with Tab, unlike the native &lt;button&gt; below it.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for ARIA role button vs Native button">&lt;div role="button"&gt;Click Me&lt;/div&gt;
 
 &lt;h2 id="header-id"&gt;About freeCodeCamp&lt;/h2&gt;
-&lt;button id="button-id" aria-labelledby="header-id button-id"&gt;Learn More&lt;/button&gt;</code></pre>
-                    </details>
+&lt;button id="button-id" aria-labelledby="header-id button-id"&gt;Learn More&lt;/button&gt;</textarea>
+                    </div>
                     <p>
                         Use ARIA only when native HTML falls short, update ARIA states in real time, and test with assistive technology.
                     </p>
@@ -1568,6 +1455,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;i class="fa-solid fa-magnifying-glass"&gt;&lt;/i&gt;
 &lt;/button&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static example: relies on an external Font Awesome icon font stylesheet not included in this page.</p>
                 </section>
 
                 <section id="what-is-aria-hidden" class="question-theory">
@@ -1588,14 +1476,13 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         <code>aria-describedby</code> links an element to existing explanatory text (such as password rules or delete warnings) via matching <code>id</code> values so screen readers can announce the extra context.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;form&gt;
+                    <div class="code-playground" data-title="aria-describedby Password Help">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for aria-describedby Password Help">&lt;form&gt;
   &lt;label for="password"&gt;Password:&lt;/label&gt;
   &lt;input type="password" id="password" aria-describedby="password-help" /&gt;
   &lt;p id="password-help"&gt;Your password must be at least 8 characters long.&lt;/p&gt;
-&lt;/form&gt;</code></pre>
-                    </details>
+&lt;/form&gt;</textarea>
+                    </div>
                 </section>
             </article>
 
@@ -1608,9 +1495,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         <code>alt</code> text describes images for screen reader users, search engines, and fallback display when an image fails to load. Keep it concise, specific to the image's context, free of "image of" or "picture of", and end with a period. For linked images, describe the destination; for purely decorative images, use <code>alt=""</code> (never omit <code>alt</code> completely).
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;img
+                    <div class="code-playground" data-title="Accessible alt Text Examples" data-note="Illustrative relative image files (puppy.png, resort.png, arrow-right.png, decorative_image.jpg) do not exist in the sandbox, which demonstrates how alt text displays on the first three while alt=&quot;&quot; hides the decorative image fallback.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Accessible alt Text Examples">&lt;img
   src="puppy.png"
   alt="A black and white puppy with an orange collar lies on its belly in the sand, looking off to the side. A bright orange ball rests near its front paws."
 /&gt;
@@ -1624,8 +1510,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
   &lt;img src="arrow-right.png" alt="Go to next page." /&gt;
 &lt;/a&gt;
 
-&lt;img src="decorative_image.jpg" alt="" /&gt;</code></pre>
-                    </details>
+&lt;img src="decorative_image.jpg" alt="" /&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="accessibility-benefits-good-link-text" class="question-theory">
@@ -1633,12 +1519,11 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                     <p>
                         Descriptive link text (aiming for 2 to 5 clear words) helps screen reader users and people with cognitive disabilities know where a link leads. Keep links visually distinct (underlined), avoid vague phrases like "click here", "Details", "Read more", or "More info", focus on the destination, and avoid reusing identical text for different URLs.
                     </p>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;a href="webinar-details-link"&gt;Get details about our upcoming webinar&lt;/a&gt;
+                    <div class="code-playground" data-title="Descriptive Link Text Examples" data-note="Links use illustrative example paths and demonstrate readable, descriptive link text.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Descriptive Link Text Examples">&lt;a href="webinar-details-link"&gt;Get details about our upcoming webinar&lt;/a&gt;
 &lt;a href="/blog-post-link"&gt;Read our latest blog post on web accessibility&lt;/a&gt;
-&lt;a href="/link-to-topic"&gt;Learn more about our accessibility efforts&lt;/a&gt;</code></pre>
-                    </details>
+&lt;a href="/link-to-topic"&gt;Learn more about our accessibility efforts&lt;/a&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="make-audio-and-video-accessible" class="question-theory">
@@ -1648,9 +1533,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
                         <li>Transcripts provide a full, searchable text version of spoken audio placed below the media.</li>
                         <li>Additional aids include sign language overlays, volume/speed controls, high-contrast on-screen text, and multiple formats.</li>
                     </ul>
-                    <details class="code-disclosure" open>
-                        <summary>CODE</summary>
-                        <pre><code>&lt;audio controls&gt;
+                    <div class="code-playground" data-title="Accessible Audio with Transcript" data-note="audio.mp3 is an illustrative relative filename and will not play audio unless replaced with a reachable audio URL.">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Accessible Audio with Transcript">&lt;audio controls&gt;
   &lt;source src="audio.mp3" /&gt;
   Your browser does not support the audio element.
 &lt;/audio&gt;
@@ -1658,8 +1542,8 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;!-- Transcript --&gt;
 &lt;h3&gt;Transcript&lt;/h3&gt;
 &lt;p&gt;[Speaker 1]: Welcome to the tutorial on making accessible content&lt;/p&gt;
-&lt;p&gt;[Speaker 2]: Today, we'll cover captions, transcripts, and more.&lt;/p&gt;</code></pre>
-                    </details>
+&lt;p&gt;[Speaker 2]: Today, we'll cover captions, transcripts, and more.&lt;/p&gt;</textarea>
+                    </div>
                 </section>
 
                 <section id="make-web-applications-keyboard-accessible" class="question-theory">
@@ -1678,6 +1562,7 @@ alt="Two cats running in the dirt." /&gt;</code></pre>
 &lt;input tabindex="1"&gt;
 &lt;input tabindex="3"&gt;</code></pre>
                     </details>
+                    <p class="static-code-note">Static syntax reference: uses an abstract <code>&lt;element&gt;</code> placeholder to illustrate <code>tabindex</code> keyboard focus order.</p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
