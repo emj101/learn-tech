@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Web Response Course Review covering Basic HTML Review, Semantic HTML Review, HTML Tables and Forms Review, and HTML Accessibility Review." />
+    <title>Web Response Course Review — G1 Tech 101 Foundation</title>
+    <link rel="icon" type="image/png" href="images/logo.png" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" class="brand-link">
+            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
+        </a>
+
+        <div class="header-controls">
+            <a href="index.html" class="icon-btn" aria-label="Home">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5"></path>
+                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                </svg>
+            </a>
+
+            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <span>Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+        <div class="global-menu-header">
+            <span class="global-menu-title">Learning Areas</span>
+            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+        </div>
+
+        <ul class="global-menu-list">
+            <li class="global-area-card">
+                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
+                        <li><a href="webrespo.html#understanding-nuanced-semantic-elements">Understanding Nuanced Semantic Elements</a></li>
+                        <li><a href="webrespo.html#working-with-text-and-time-semantic-elements">Working with Text and Time Semantic Elements</a></li>
+                        <li><a href="webrespo.html#working-with-specialized-semantic-elements">Working with Specialized Semantic Elements</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Forms and Tables</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Accessibility</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="webreview.html" class="global-area-link">Web Response Course Review</a>
+                <p class="global-area-note">Concise freeCodeCamp HTML review summaries and interactive code examples.</p>
+
+                <details class="menu-nested-details">
+                    <summary>Basic HTML Review</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webreview.html#basic-html-review">Basic HTML Review Overview</a></li>
+                        <li><a href="webreview.html#html-basics">HTML Basics</a></li>
+                        <li><a href="webreview.html#common-html-elements">Common HTML Elements</a></li>
+                        <li><a href="webreview.html#identifiers-and-grouping">Identifiers and Grouping</a></li>
+                        <li><a href="webreview.html#special-characters-and-linking">Special Characters and Linking</a></li>
+                        <li><a href="webreview.html#boilerplate-and-encoding">Boilerplate and Encoding</a></li>
+                        <li><a href="webreview.html#seo-and-social-sharing">SEO and Social Sharing</a></li>
+                        <li><a href="webreview.html#media-elements-and-optimization">Media Elements and Optimization</a></li>
+                        <li><a href="webreview.html#multimedia-integration">Multimedia Integration</a></li>
+                        <li><a href="webreview.html#target-attribute-types">Target Attribute Types</a></li>
+                        <li><a href="webreview.html#absolute-vs-relative-paths">Absolute vs. Relative Paths</a></li>
+                        <li><a href="webreview.html#link-states">Link States</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>Semantic HTML Review</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webreview.html#semantic-html-review">Semantic HTML Review Overview</a></li>
+                        <li><a href="webreview.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
+                        <li><a href="webreview.html#semantic-html-elements">Semantic HTML Elements</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>HTML Tables and Forms Review</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webreview.html#html-tables-and-forms-review">HTML Tables and Forms Review Overview</a></li>
+                        <li><a href="webreview.html#html-form-elements-and-attributes">HTML Form Elements and Attributes</a></li>
+                        <li><a href="webreview.html#working-with-html-table-elements-and-attributes">Working with HTML Table Elements and Attributes</a></li>
+                        <li><a href="webreview.html#working-with-html-tools">Working with HTML Tools</a></li>
+                    </ul>
+                </details>
+
+                <details class="menu-nested-details">
+                    <summary>HTML Accessibility Review</summary>
+                    <ul class="menu-topic-list">
+                        <li><a href="webreview.html#html-accessibility-review">HTML Accessibility Review Overview</a></li>
+                        <li><a href="webreview.html#introduction-to-accessibility">Introduction to Accessibility</a></li>
+                        <li><a href="webreview.html#assistive-technology-for-accessibility">Assistive Technology for Accessibility</a></li>
+                        <li><a href="webreview.html#accessibility-auditing-tools">Accessibility Auditing Tools</a></li>
+                        <li><a href="webreview.html#accessibility-best-practices">Accessibility Best Practices</a></li>
+                        <li><a href="webreview.html#wai-aria-roles-and-attributes">WAI-ARIA, Roles, and Attributes</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <li class="global-area-card">
+                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+            </li>
+
+            <li class="global-area-card">
+                <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="card-section">
+            <h1>WEB RESPONSE COURSE REVIEW &lt;/&gt;</h1>
+            <p>
+                A freeCodeCamp-based HTML review reference organized into four main parts: Basic HTML Review, Semantic HTML Review, HTML Tables and Forms Review, and HTML Accessibility Review. Use the review table of contents below to expand each part and jump directly to any topic.
+            </p>
+
+            <nav id="course-toc" class="course-toc" aria-label="Review table of contents">
+                <h2>Review Table of Contents</h2>
+                <ul class="toc-part-list">
+                    <li>
+                        <details class="toc-details" open>
+                            <summary>1. Basic HTML Review</summary>
+                            <a href="#basic-html-review" class="toc-part-jump">Go to Basic HTML Review</a>
+                            <ul class="toc-theory-list">
+                                <li>
+                                    <a href="#html-basics" class="toc-theory-link">HTML Basics</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#role-of-html">Role of HTML</a></li>
+                                        <li><a href="#html-elements">HTML Elements</a></li>
+                                        <li><a href="#void-elements">Void Elements</a></li>
+                                        <li><a href="#attributes">Attributes</a></li>
+                                        <li><a href="#comments">Comments</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#common-html-elements" class="toc-theory-link">Common HTML Elements</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#heading-elements">Heading Elements</a></li>
+                                        <li><a href="#paragraph-elements">Paragraph Elements</a></li>
+                                        <li><a href="#img-elements">img Elements</a></li>
+                                        <li><a href="#body-element">body Element</a></li>
+                                        <li><a href="#section-elements">section Elements</a></li>
+                                        <li><a href="#div-elements">div Elements</a></li>
+                                        <li><a href="#anchor-elements">Anchor (a) Elements</a></li>
+                                        <li><a href="#unordered-and-ordered-list-elements">Unordered (ul) and Ordered (ol) List Elements</a></li>
+                                        <li><a href="#emphasis-element">Emphasis (em) Element</a></li>
+                                        <li><a href="#strong-importance-element">Strong Importance (strong) Element</a></li>
+                                        <li><a href="#figure-and-figcaption-elements">figure and figcaption Elements</a></li>
+                                        <li><a href="#main-element">main Element</a></li>
+                                        <li><a href="#footer-element">footer Element</a></li>
+                                        <li><a href="#button-element">button Element</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#identifiers-and-grouping" class="toc-theory-link">Identifiers and Grouping</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#ids">IDs</a></li>
+                                        <li><a href="#classes">Classes</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#special-characters-and-linking" class="toc-theory-link">Special Characters and Linking</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#html-entities">HTML entities</a></li>
+                                        <li><a href="#link-element">link Element</a></li>
+                                        <li><a href="#script-element">script Element</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#boilerplate-and-encoding" class="toc-theory-link">Boilerplate and Encoding</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#html-boilerplate">HTML boilerplate</a></li>
+                                        <li><a href="#doctype">DOCTYPE</a></li>
+                                        <li><a href="#html-element">html Element</a></li>
+                                        <li><a href="#head-element">head Element</a></li>
+                                        <li><a href="#meta-elements">meta Elements</a></li>
+                                        <li><a href="#title-element">title Element</a></li>
+                                        <li><a href="#utf8-character-encoding">UTF-8 character encoding</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#seo-and-social-sharing" class="toc-theory-link">SEO and Social Sharing</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#seo">SEO</a></li>
+                                        <li><a href="#meta-description-element">Meta (description) Element</a></li>
+                                        <li><a href="#open-graph-tags">Open Graph tags</a></li>
+                                        <li><a href="#og-title-property">og:title Property</a></li>
+                                        <li><a href="#og-type-property">og:type Property</a></li>
+                                        <li><a href="#og-image-property">og:image Property</a></li>
+                                        <li><a href="#og-url-property">og:url Property</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#media-elements-and-optimization" class="toc-theory-link">Media Elements and Optimization</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#replaced-elements">Replaced elements</a></li>
+                                        <li><a href="#optimizing-media">Optimizing media</a></li>
+                                        <li><a href="#image-formats">Image formats</a></li>
+                                        <li><a href="#image-licenses">Image licenses</a></li>
+                                        <li><a href="#svgs">SVGs</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#multimedia-integration" class="toc-theory-link">Multimedia Integration</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#audio-and-video-elements">audio and video Elements</a></li>
+                                        <li><a href="#autoplay-attribute">autoplay Attribute</a></li>
+                                        <li><a href="#loop-attribute">loop Attribute</a></li>
+                                        <li><a href="#muted-attribute">muted Attribute</a></li>
+                                        <li><a href="#source-element">source Element</a></li>
+                                        <li><a href="#poster-attribute">poster Attribute</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#target-attribute-types" class="toc-theory-link">Target Attribute Types</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#target-attribute">target Attribute</a></li>
+                                        <li><a href="#self-value">_self Value</a></li>
+                                        <li><a href="#blank-value">_blank Value</a></li>
+                                        <li><a href="#parent-value">_parent Value</a></li>
+                                        <li><a href="#top-value">_top Value</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#absolute-vs-relative-paths" class="toc-theory-link">Absolute vs. Relative Paths</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#path-definition">Path definition</a></li>
+                                        <li><a href="#path-syntax">Path Syntax</a></li>
+                                        <li><a href="#absolute-path">Absolute Path</a></li>
+                                        <li><a href="#absolute-url">Absolute URL</a></li>
+                                        <li><a href="#relative-path">Relative Path</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#link-states" class="toc-theory-link">Link States</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#link-state-link">:link</a></li>
+                                        <li><a href="#link-state-visited">:visited</a></li>
+                                        <li><a href="#link-state-hover">:hover</a></li>
+                                        <li><a href="#link-state-focus">:focus</a></li>
+                                        <li><a href="#link-state-active">:active</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+
+                    <li>
+                        <details class="toc-details">
+                            <summary>2. Semantic HTML Review</summary>
+                            <a href="#semantic-html-review" class="toc-part-jump">Go to Semantic HTML Review</a>
+                            <ul class="toc-theory-list">
+                                <li>
+                                    <a href="#importance-of-semantic-html" class="toc-theory-link">Importance of Semantic HTML</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#structural-hierarchy-for-heading-elements">Structural hierarchy for heading elements</a></li>
+                                        <li><a href="#presentational-html-elements">Presentational HTML elements</a></li>
+                                        <li><a href="#semantic-html-elements-overview">Semantic HTML elements</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#semantic-html-elements" class="toc-theory-link">Semantic HTML Elements</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#header-element">Header element</a></li>
+                                        <li><a href="#semantic-main-element">Main element</a></li>
+                                        <li><a href="#semantic-section-element">Section element</a></li>
+                                        <li><a href="#navigation-section-nav-element">Navigation Section (nav) element</a></li>
+                                        <li><a href="#article-element">Article (article) element</a></li>
+                                        <li><a href="#figure-element">Figure element</a></li>
+                                        <li><a href="#semantic-emphasis-element">Emphasis (em) element</a></li>
+                                        <li><a href="#idiomatic-text-element">Idiomatic Text (i) element</a></li>
+                                        <li><a href="#choosing-css-over-i-em">Choosing CSS over i / em</a></li>
+                                        <li><a href="#semantic-strong-importance-element">Strong Importance (strong) element</a></li>
+                                        <li><a href="#bring-attention-to-element">Bring Attention To (b) element</a></li>
+                                        <li><a href="#description-list-elements">Description List (dl), Description Term (dt), Description Details (dd)</a></li>
+                                        <li><a href="#block-quotation-element">Block Quotation (blockquote) element</a></li>
+                                        <li><a href="#citation-element">Citation (cite) element</a></li>
+                                        <li><a href="#inline-quotation-element">Inline Quotation (q) element</a></li>
+                                        <li><a href="#abbreviation-element">Abbreviation (abbr) element</a></li>
+                                        <li><a href="#contact-address-and-line-break">Contact Address (address) and Line Break (br)</a></li>
+                                        <li><a href="#date-time-element">(Date) Time (time) element</a></li>
+                                        <li><a href="#iso-8601-date-attribute">ISO 8601 Date (datetime) attribute</a></li>
+                                        <li><a href="#superscript-element">Superscript (sup) element</a></li>
+                                        <li><a href="#subscript-element">Subscript (sub) element</a></li>
+                                        <li><a href="#inline-code-and-preformatted-text">Inline Code (code) and Preformatted Text (pre)</a></li>
+                                        <li><a href="#unarticulated-annotation-element">Unarticulated Annotation (u) element</a></li>
+                                        <li><a href="#ruby-annotation-elements">Ruby Annotation (ruby), rp, and rt elements</a></li>
+                                        <li><a href="#strikethrough-element">Strikethrough (s) element</a></li>
+                                        <li><a href="#tel-and-mailto-href-schemes">tel: and mailto: href schemes</a></li>
+                                        <li><a href="#internal-links">Internal links</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+
+                    <li>
+                        <details class="toc-details">
+                            <summary>3. HTML Tables and Forms Review</summary>
+                            <a href="#html-tables-and-forms-review" class="toc-part-jump">Go to HTML Tables and Forms Review</a>
+                            <ul class="toc-theory-list">
+                                <li>
+                                    <a href="#html-form-elements-and-attributes" class="toc-theory-link">HTML Form Elements and Attributes</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#form-element">form element</a></li>
+                                        <li><a href="#action-attribute">action attribute</a></li>
+                                        <li><a href="#method-attribute">method attribute</a></li>
+                                        <li><a href="#get-and-post-methods">GET and POST</a></li>
+                                        <li><a href="#input-element-and-attributes">input element and attributes</a></li>
+                                        <li><a href="#label-for-and-implicit-association">label element, for attribute, and Implicit form association</a></li>
+                                        <li><a href="#explicit-form-association">Explicit form association</a></li>
+                                        <li><a href="#forms-button-element">button element</a></li>
+                                        <li><a href="#fieldset-and-legend-elements">fieldset and legend elements</a></li>
+                                        <li><a href="#focused-state">Focused state</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#working-with-html-table-elements-and-attributes" class="toc-theory-link">Working with HTML Table Elements and Attributes</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#table-element">Table element</a></li>
+                                        <li><a href="#table-head-element">Table Head (thead) element</a></li>
+                                        <li><a href="#table-row-element">Table Row (tr) element</a></li>
+                                        <li><a href="#table-header-element">Table Header (th) element</a></li>
+                                        <li><a href="#table-body-element">Table body (tbody) element</a></li>
+                                        <li><a href="#table-data-cell-element">Table Data Cell (td) element</a></li>
+                                        <li><a href="#table-foot-element">Table Foot (tfoot) element</a></li>
+                                        <li><a href="#caption-element">caption element</a></li>
+                                        <li><a href="#colspan-attribute">colspan attribute</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#working-with-html-tools" class="toc-theory-link">Working with HTML Tools</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#html-validator">HTML validator</a></li>
+                                        <li><a href="#dom-inspector">DOM inspector</a></li>
+                                        <li><a href="#devtools">Devtools</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+
+                    <li>
+                        <details class="toc-details">
+                            <summary>4. HTML Accessibility Review</summary>
+                            <a href="#html-accessibility-review" class="toc-part-jump">Go to HTML Accessibility Review</a>
+                            <ul class="toc-theory-list">
+                                <li>
+                                    <a href="#introduction-to-accessibility" class="toc-theory-link">Introduction to Accessibility</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#web-content-accessibility-guidelines">Web Content Accessibility Guidelines</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#assistive-technology-for-accessibility" class="toc-theory-link">Assistive Technology for Accessibility</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#screen-readers">Screen readers</a></li>
+                                        <li><a href="#large-text-or-braille-keyboards">Large text or braille keyboards</a></li>
+                                        <li><a href="#screen-magnifiers">Screen magnifiers</a></li>
+                                        <li><a href="#alternative-pointing-devices">Alternative pointing devices</a></li>
+                                        <li><a href="#voice-recognition">Voice recognition</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#accessibility-auditing-tools" class="toc-theory-link">Accessibility Auditing Tools</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#common-accessibility-tools">Common Accessibility Tools</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#accessibility-best-practices" class="toc-theory-link">Accessibility Best Practices</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#proper-heading-level-structure">Proper heading level structure</a></li>
+                                        <li><a href="#accessibility-and-tables">Accessibility and Tables</a></li>
+                                        <li><a href="#importance-for-inputs-to-have-an-associated-label">Importance for inputs to have an associated label</a></li>
+                                        <li><a href="#span-element-for-accessibility">span element for accessibility</a></li>
+                                        <li><a href="#importance-of-good-alt-text">Importance of good alt text</a></li>
+                                        <li><a href="#importance-of-good-link-text">Importance of good link text</a></li>
+                                        <li><a href="#best-practices-audio-and-video-accessible">Best practices for making audio and video content accessible</a></li>
+                                        <li><a href="#tabindex-attribute">tabindex attribute</a></li>
+                                        <li><a href="#accesskey-attribute">accesskey attribute</a></li>
+                                    </ul>
+                                </li>
+                                <li>
+                                    <a href="#wai-aria-roles-and-attributes" class="toc-theory-link">WAI-ARIA, Roles, and Attributes</a>
+                                    <ul class="toc-question-list">
+                                        <li><a href="#wai-aria">WAI-ARIA</a></li>
+                                        <li><a href="#aria-roles">ARIA roles</a></li>
+                                        <li><a href="#aria-label-and-aria-labelledby-attributes">aria-label and aria-labelledby attributes</a></li>
+                                        <li><a href="#aria-hidden-attribute">aria-hidden attribute</a></li>
+                                        <li><a href="#aria-describedby-attribute">aria-describedby attribute</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </nav>
+        </section>
+
+        <!-- ================================================================
+             MAIN PART 1: BASIC HTML REVIEW
+             ================================================================ -->
+        <section id="basic-html-review" class="card-section">
+            <h2>BASIC HTML REVIEW</h2>
+
+            <!-- 1.1 HTML Basics -->
+            <article id="html-basics" class="main-theory">
+                <h3>HTML Basics</h3>
+
+                <section id="role-of-html" class="question-theory">
+                    <h4>Role of HTML</h4>
+                    <p>HTML represents the content and structure of the web page.</p>
+                </section>
+
+                <section id="html-elements" class="question-theory">
+                    <h4>HTML Elements</h4>
+                    <p>
+                        Elements are the building blocks for an HTML document. They represent headings, paragraphs, links, images and more. Most HTML elements consist of an opening tag (<code>&lt;elementName&gt;</code>) and a closing tag (<code>&lt;/elementName&gt;</code>).
+                    </p>
+                    <p>Here is the basic syntax:</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;elementName&gt;Content goes here&lt;/elementName&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="void-elements" class="question-theory">
+                    <h4>Void Elements</h4>
+                    <p>
+                        Void elements cannot have any content and only have a start tag. Examples include <code>img</code> and <code>meta</code> elements.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;img&gt;
+&lt;meta&gt;</code></pre>
+                    </div>
+                    <p>
+                        It is common to see some codebases that include a forward slash <code>/</code> inside the void element. Both of these are acceptable:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;img&gt;
+&lt;img/&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="attributes" class="question-theory">
+                    <h4>Attributes</h4>
+                    <p>
+                        An attribute is a value placed inside the opening tag of an HTML element. Attributes provide additional information about the element or specify how the element should behave. Here is the basic syntax for an attribute:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;element attribute="value"&gt;&lt;/element&gt;</code></pre>
+                    </div>
+                    <p>
+                        A boolean attribute is an attribute that can either be present or absent in an HTML tag. If present, the value is true, otherwise it is false. Examples of boolean attributes include <code>disabled</code>, <code>readonly</code>, and <code>required</code>.
+                    </p>
+                </section>
+
+                <section id="comments" class="question-theory">
+                    <h4>Comments</h4>
+                    <p>
+                        Comments are used in programming to leave notes for yourself and other developers in your code. Here is the syntax for a comment in HTML:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;!--This is an HTML comment.--&gt;</code></pre>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.2 Common HTML Elements -->
+            <article id="common-html-elements" class="main-theory">
+                <h3>Common HTML Elements</h3>
+
+                <section id="heading-elements" class="question-theory">
+                    <h4>Heading Elements</h4>
+                    <p>
+                        There are six heading elements in HTML. The <code>h1</code> through <code>h6</code> heading elements are used to signify the importance of content below them. The lower the number, the higher the importance, so <code>h2</code> elements have less importance than <code>h1</code> elements.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Heading Elements">&lt;h1&gt;most important heading element&lt;/h1&gt;
+&lt;h2&gt;second most important heading element&lt;/h2&gt;
+&lt;h3&gt;third most important heading element&lt;/h3&gt;
+&lt;h4&gt;fourth most important heading element&lt;/h4&gt;
+&lt;h5&gt;fifth most important heading element&lt;/h5&gt;
+&lt;h6&gt;least important heading element&lt;/h6&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="paragraph-elements" class="question-theory">
+                    <h4>Paragraph Elements</h4>
+                    <p>This is used for paragraphs on a web page.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Paragraph Elements">&lt;p&gt;This is a paragraph element.&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="img-elements" class="question-theory">
+                    <h4><code>img</code> Elements</h4>
+                    <p>
+                        The <code>img</code> element is used to add images to the web page. The <code>src</code> attribute is used to specify the location for that image. For image elements, it's good practice to include another attribute called the <code>alt</code> attribute. Here's an example of an <code>img</code> element with the <code>src</code> and <code>alt</code> attributes:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for img Elements">&lt;img src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/lasagna.jpg" alt="A slice of lasagna on a plate." /&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="body-element" class="question-theory">
+                    <h4><code>body</code> Element</h4>
+                    <p>This element is used to represent the content for the HTML document.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for body Element">&lt;body&gt;
+  &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
+  &lt;p&gt;This is a paragraph element.&lt;/p&gt;
+&lt;/body&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="section-elements" class="question-theory">
+                    <h4><code>section</code> Elements</h4>
+                    <p>This element is used to divide up content into smaller sections.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for section Elements">&lt;section&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;Hi, I am Jane Doe and I am a web developer.&lt;/p&gt;
+&lt;/section&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="div-elements" class="question-theory">
+                    <h4><code>div</code> Elements</h4>
+                    <p>
+                        This element is a generic HTML element that does not hold any semantic meaning. It is used as a generic container to hold other HTML elements.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for div Elements">&lt;div&gt;
+  &lt;h1&gt;I am a heading&lt;/h1&gt;
+  &lt;p&gt;I am a paragraph&lt;/p&gt;
+&lt;/div&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="anchor-elements" class="question-theory">
+                    <h4>Anchor (<code>a</code>) Elements</h4>
+                    <p>
+                        These elements are used to apply links to a web page. The <code>href</code> attribute is used to specify where the link should go when the user clicks on it.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Anchor Elements">&lt;a href="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg" target="_blank"&gt;View cat photos&lt;/a&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="unordered-and-ordered-list-elements" class="question-theory">
+                    <h4>Unordered (<code>ul</code>) and Ordered (<code>ol</code>) List Elements</h4>
+                    <p>
+                        To create a bulleted list of items you should use the <code>ul</code> element with one or more <code>li</code> elements nested inside like this:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Unordered List Elements">&lt;ul&gt;
+  &lt;li&gt;catnip&lt;/li&gt;
+  &lt;li&gt;laser pointers&lt;/li&gt;
+  &lt;li&gt;lasagna&lt;/li&gt;
+&lt;/ul&gt;</textarea>
+                    </div>
+                    <p>To create an ordered list of items you should use the <code>ol</code> element:</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Ordered List Elements">&lt;ol&gt;
+  &lt;li&gt;flea treatment&lt;/li&gt;
+  &lt;li&gt;thunder&lt;/li&gt;
+  &lt;li&gt;other cats&lt;/li&gt;
+&lt;/ol&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="emphasis-element" class="question-theory">
+                    <h4>Emphasis (<code>em</code>) Element</h4>
+                    <p>This is used to place emphasis on a piece of text.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Emphasis Element">&lt;p&gt;Cats &lt;em&gt;love&lt;/em&gt; lasagna.&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="strong-importance-element" class="question-theory">
+                    <h4>Strong Importance (<code>strong</code>) Element</h4>
+                    <p>
+                        This element is used to place strong emphasis on text to indicate a sense of urgency and seriousness.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Strong Importance Element">&lt;p&gt;
+  &lt;strong&gt;Important:&lt;/strong&gt; Before proceeding, make sure to wear your safety goggles.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="figure-and-figcaption-elements" class="question-theory">
+                    <h4><code>figure</code> and <code>figcaption</code> Elements</h4>
+                    <p>
+                        The <code>figure</code> element is used to group content like images and diagrams. The <code>figcaption</code> element is used to represent a caption for that content inside the <code>figure</code> element.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for figure and figcaption Elements">&lt;figure&gt;
+  &lt;img
+    src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
+    alt="Two tabby kittens sleeping together on a couch."
+  /&gt;
+  &lt;figcaption&gt;Cats &lt;strong&gt;hate&lt;/strong&gt; other cats.&lt;/figcaption&gt;
+&lt;/figure&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="main-element" class="question-theory">
+                    <h4><code>main</code> Element</h4>
+                    <p>This element is used to represent the main content for a web page.</p>
+                </section>
+
+                <section id="footer-element" class="question-theory">
+                    <h4><code>footer</code> Element</h4>
+                    <p>
+                        This element is placed at the bottom of the HTML document and usually contains copyright information and other important page links.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for footer Element">&lt;footer&gt;
+  &lt;p&gt;
+    No Copyright - &lt;a href="https://www.freecodecamp.org"&gt;freeCodeCamp.org&lt;/a&gt;
+  &lt;/p&gt;
+&lt;/footer&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="button-element" class="question-theory">
+                    <h4><code>button</code> Element</h4>
+                    <p>This element is used to create a clickable button.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for button Element">&lt;button&gt;Click me&lt;/button&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.3 Identifiers and Grouping -->
+            <article id="identifiers-and-grouping" class="main-theory">
+                <h3>Identifiers and Grouping</h3>
+
+                <section id="ids" class="question-theory">
+                    <h4>IDs</h4>
+                    <p>
+                        Unique element identifiers for HTML elements. <code>id</code> names should only be used once per HTML document.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;h1 id="title"&gt;Movie Review Page&lt;/h1&gt;</code></pre>
+                    </div>
+                    <p>
+                        <code>id</code> names cannot have spaces. If your <code>id</code> name contains multiple words, you can use dashes or underscores between the words like this:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;div id="red-box"&gt;&lt;/div&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="classes" class="question-theory">
+                    <h4>Classes</h4>
+                    <p>Classes are used to group elements for styling and behavior.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;div class="box"&gt;&lt;/div&gt;</code></pre>
+                    </div>
+                    <p>
+                        Unlike IDs, you can reuse the same class name throughout the HTML document. The <code>class</code> value can also have spaces like this:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;div class="box red-box"&gt;&lt;/div&gt;
+&lt;div class="box blue-box"&gt;&lt;/div&gt;</code></pre>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.4 Special Characters and Linking -->
+            <article id="special-characters-and-linking" class="main-theory">
+                <h3>Special Characters and Linking</h3>
+
+                <section id="html-entities" class="question-theory">
+                    <h4>HTML entities</h4>
+                    <p>
+                        An HTML entity, or character reference, is a set of characters used to represent a reserved character in HTML. Examples include the ampersand (<code>&amp;amp;</code>) symbol and the less than symbol (<code>&amp;lt;</code>).
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;p&gt;This is an &amp;lt;img /&amp;gt; element&lt;/p&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="link-element" class="question-theory">
+                    <h4><code>link</code> Element</h4>
+                    <p>
+                        This element is used to link to external resources like stylesheets and site icons. Here is the basic syntax for using the <code>link</code> element for an external CSS file:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;link rel="stylesheet" href="./styles.css" /&gt;</code></pre>
+                    </div>
+                    <p>
+                        The <code>rel</code> attribute is used to specify the relationship between the linked resource and the HTML document. The <code>href</code> attribute is used to specify the location of the URL for the external resource.
+                    </p>
+                </section>
+
+                <section id="script-element" class="question-theory">
+                    <h4><code>script</code> Element</h4>
+                    <p>This element is used to embed executable code.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;body&gt;
+  &lt;script&gt;
+    alert("Welcome to freeCodeCamp");
+  &lt;/script&gt;
+&lt;/body&gt;</code></pre>
+                    </div>
+                    <p>
+                        While you can technically write all of your JavaScript code inside the <code>script</code> tags, it is considered best practice to link to an external JavaScript file instead. Here is an example of using the <code>script</code> element to link to an external JavaScript file:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;script src="path-to-javascript-file.js"&gt;&lt;/script&gt;</code></pre>
+                    </div>
+                    <p>The <code>src</code> attribute is used here to specify the location for that external JavaScript file.</p>
+                </section>
+            </article>
+
+            <!-- 1.5 Boilerplate and Encoding -->
+            <article id="boilerplate-and-encoding" class="main-theory">
+                <h3>Boilerplate and Encoding</h3>
+
+                <section id="html-boilerplate" class="question-theory">
+                    <h4>HTML boilerplate</h4>
+                    <p>
+                        This is a boilerplate that includes the basic structure and essential elements every HTML document needs.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML boilerplate">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;title&gt;freeCodeCamp&lt;/title&gt;
+    &lt;link rel="stylesheet" href="./styles.css" /&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!--Headings, paragraphs, images, etc. go inside here--&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="doctype" class="question-theory">
+                    <h4><code>DOCTYPE</code></h4>
+                    <p>This is used to tell browsers which version of HTML you're using.</p>
+                </section>
+
+                <section id="html-element" class="question-theory">
+                    <h4><code>html</code> Element</h4>
+                    <p>
+                        This represents the top-level element or the root of an HTML document. To specify the language for the document, you should use the <code>lang</code> attribute.
+                    </p>
+                </section>
+
+                <section id="head-element" class="question-theory">
+                    <h4><code>head</code> Element</h4>
+                    <p>
+                        The <code>head</code> section contains important metadata which is behind-the-scenes information needed for browsers and search engines.
+                    </p>
+                </section>
+
+                <section id="meta-elements" class="question-theory">
+                    <h4><code>meta</code> Elements</h4>
+                    <p>
+                        These elements represent your site's metadata. These elements have details about things like character encoding, and how websites like Twitter should preview your page's link and more.
+                    </p>
+                </section>
+
+                <section id="title-element" class="question-theory">
+                    <h4><code>title</code> Element</h4>
+                    <p>This element is used to set the text that appears in the browser tab or window.</p>
+                </section>
+
+                <section id="utf8-character-encoding" class="question-theory">
+                    <h4>UTF-8 character encoding</h4>
+                    <p>
+                        UTF-8, or UCS Transformation Format 8, is a standardized character encoding widely used on the web. Character encoding is the method computers use to store characters as data. The <code>charset</code> attribute is used inside of a <code>meta</code> element to set the character encoding to UTF-8.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 1.6 SEO and Social Sharing -->
+            <article id="seo-and-social-sharing" class="main-theory">
+                <h3>SEO and Social Sharing</h3>
+
+                <section id="seo" class="question-theory">
+                    <h4>SEO</h4>
+                    <p>
+                        Search Engine Optimization is a practice that optimizes web pages so they become more visible and rank higher on search engines.
+                    </p>
+                </section>
+
+                <section id="meta-description-element" class="question-theory">
+                    <h4>Meta (<code>description</code>) Element</h4>
+                    <p>This is used to provide a short description for the web page and to improve SEO.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;meta
+  name="description"
+  content="Discover expert tips and techniques for gardening in small spaces, choosing the right plants, and maintaining a thriving garden."
+/&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="open-graph-tags" class="question-theory">
+                    <h4>Open Graph tags</h4>
+                    <p>
+                        The open graph protocol enables you to control how your website's content appears across various social media platforms, such as Facebook, LinkedIn, and many more. By setting these open graph properties, you can entice users to want to click and engage with your content. You can set these properties through a collection of <code>meta</code> elements inside your HTML <code>head</code> section.
+                    </p>
+                </section>
+
+                <section id="og-title-property" class="question-theory">
+                    <h4><code>og:title</code> Property</h4>
+                    <p>This is used to set the title that displays for social media posts.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;meta content="freeCodeCamp.org" property="og:title" /&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="og-type-property" class="question-theory">
+                    <h4><code>og:type</code> Property</h4>
+                    <p>
+                        The <code>type</code> property is used to represent the type of content being shared on social media. Examples of this content include articles, websites, videos, or music.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;meta property="og:type" content="website" /&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="og-image-property" class="question-theory">
+                    <h4><code>og:image</code> Property</h4>
+                    <p>This is used to set the image shown for social media posts.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;meta
+  content="https://cdn.freecodecamp.org/platform/universal/fcc_meta_1920X1080-indigo.png"
+  property="og:image"
+/&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="og-url-property" class="question-theory">
+                    <h4><code>og:url</code> Property</h4>
+                    <p>This is used to set the URL that users will click on for the social media posts.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;meta property="og:url" content="https://www.freecodecamp.org" /&gt;</code></pre>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.7 Media Elements and Optimization -->
+            <article id="media-elements-and-optimization" class="main-theory">
+                <h3>Media Elements and Optimization</h3>
+
+                <section id="replaced-elements" class="question-theory">
+                    <h4>Replaced elements</h4>
+                    <p>
+                        A replaced element is an element whose content is determined by an external resource rather than by CSS itself. An example would be an <code>iframe</code> element. <code>iframe</code> stands for inline frame. It's an inline element used to embed other HTML content directly within the HTML page.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;iframe src="https://www.example.com" title="Example Site"&gt;&lt;/iframe&gt;</code></pre>
+                    </div>
+                    <p>
+                        You can include the <code>allowfullscreen</code> attribute which allows the user to display the iframe in full screen mode.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;iframe
+  src="video-url"
+  width="width-value"
+  height="height-value"
+  allowfullscreen
+&gt;&lt;/iframe&gt;</code></pre>
+                    </div>
+                    <p>
+                        To embed a video within an <code>iframe</code> you can copy it directly from popular video services like YouTube and Vimeo, or define it yourself with the <code>src</code> attribute pointing to the URL of that video. Here's an example of embedding a popular freeCodeCamp course from YouTube:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for YouTube Video Embedded with iframe">&lt;h1&gt;A freeCodeCamp YouTube Video Embedded with the iframe Element&lt;/h1&gt;
+
+&lt;iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/PkZNo7MFNFg"
+  title="YouTube video player"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen
+&gt;&lt;/iframe&gt;</textarea>
+                    </div>
+                    <p>
+                        There are some other replaced elements, such as <code>video</code> and <code>embed</code>. And some elements behave as replaced elements under specific circumstances. Here's an example of an <code>input</code> element with the <code>type</code> attribute set to <code>image</code>:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;input type="image" alt="Descriptive text goes here" src="example-img-url"&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="optimizing-media" class="question-theory">
+                    <h4>Optimizing media</h4>
+                    <p>
+                        There are three tools to consider when using media, such as images, on your web pages: the size, the format, and the compression. A compression algorithm is used to reduce the size for files or data.
+                    </p>
+                </section>
+
+                <section id="image-formats" class="question-theory">
+                    <h4>Image formats</h4>
+                    <p>
+                        Two of the most common file formats are PNG and JPG, but these are no longer the most ideal formats for serving images. Unless you need support for older browsers, you should consider using a more optimized format, like WEBP or AVIF.
+                    </p>
+                </section>
+
+                <section id="image-licenses" class="question-theory">
+                    <h4>Image licenses</h4>
+                    <p>
+                        An image under the public domain has no copyright attached to it and is free to be used without any restrictions. Images licensed specifically under the Creative Commons 0 license are considered public domain. Some images might be released under a permissive license, like a Creative Commons license, or the BSD license that freeCodeCamp uses.
+                    </p>
+                </section>
+
+                <section id="svgs" class="question-theory">
+                    <h4>SVGs</h4>
+                    <p>
+                        Scalable Vector Graphics track data based on paths and equations to plot points, lines, and curves. What this really means is that a vector graphic, like an SVG, can be scaled to any size without impacting the quality.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 1.8 Multimedia Integration -->
+            <article id="multimedia-integration" class="main-theory">
+                <h3>Multimedia Integration</h3>
+
+                <section id="audio-and-video-elements" class="question-theory">
+                    <h4><code>audio</code> and <code>video</code> Elements</h4>
+                    <p>
+                        The <code>audio</code> and <code>video</code> elements allow you to add sound and video content to your HTML documents. The <code>audio</code> element supports popular audio formats like <code>mp3</code>, <code>wav</code>, and <code>ogg</code>. The <code>video</code> element supports <code>mp4</code>, <code>ogg</code>, and <code>webm</code> formats.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;audio src="CrystalizeThatInnerChild.mp3"&gt;&lt;/audio&gt;</code></pre>
+                    </div>
+                    <p>
+                        If you want to see the audio player on the page, then you can add the <code>audio</code> element with the <code>controls</code> attribute:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for audio with controls">&lt;audio src="CrystalizeThatInnerChild.mp3" controls&gt;&lt;/audio&gt;</textarea>
+                    </div>
+                    <p>
+                        The <code>controls</code> attribute enables users to manage audio playback, including adjusting volume, and pausing, or resuming playback. The <code>controls</code> attribute is a boolean attribute that can be added to an element to enable built-in playback controls. If omitted, no controls will be shown.
+                    </p>
+                </section>
+
+                <section id="autoplay-attribute" class="question-theory">
+                    <h4><code>autoplay</code> Attribute</h4>
+                    <p>
+                        The <code>autoplay</code> attribute is a boolean attribute that makes the audio or video start playing automatically as soon as it can do so without stopping.
+                    </p>
+                </section>
+
+                <section id="loop-attribute" class="question-theory">
+                    <h4><code>loop</code> Attribute</h4>
+                    <p>
+                        The <code>loop</code> attribute is a boolean attribute that makes the audio replay continuously.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for audio with loop and controls">&lt;audio
+  src="https://cdn.freecodecamp.org/curriculum/js-music-player/can't-stay-down.mp3"
+  loop
+  controls
+&gt;&lt;/audio&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="muted-attribute" class="question-theory">
+                    <h4><code>muted</code> Attribute</h4>
+                    <p>
+                        When present in the <code>audio</code> element, the <code>muted</code> boolean attribute will start the audio in a muted state.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for audio with loop, controls, and muted">&lt;audio
+  src="https://cdn.freecodecamp.org/curriculum/js-music-player/can't-stay-down.mp3"
+  loop
+  controls
+  muted
+&gt;&lt;/audio&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="source-element" class="question-theory">
+                    <h4><code>source</code> Element</h4>
+                    <p>
+                        When it comes to audio file types, there are differences in which browsers support which type. To accommodate this, you can use <code>source</code> elements inside the <code>audio</code> element and the browser will select the first source that it understands. Here's an example of using multiple <code>source</code> elements for an <code>audio</code> element:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;audio controls&gt;
+  &lt;source src="audio.ogg" type="audio/ogg" /&gt;
+  &lt;source src="audio.wav" type="audio/wav" /&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg" /&gt;
+&lt;/audio&gt;</code></pre>
+                    </div>
+                    <p>
+                        All the attributes we have learned so far are also supported in the <code>video</code> element. Here's an example of using a <code>video</code> element with the <code>loop</code>, <code>controls</code>, and <code>muted</code> attributes:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for video with loop, controls, and muted">&lt;video
+  src="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+  loop
+  controls
+  muted
+&gt;&lt;/video&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="poster-attribute" class="question-theory">
+                    <h4><code>poster</code> Attribute</h4>
+                    <p>
+                        If you wanted to display an image while the video is downloading, you can use the <code>poster</code> attribute. This attribute is not available for <code>audio</code> elements and is unique to the <code>video</code> element.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for video with poster attribute">&lt;video
+  src="https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4"
+  loop
+  controls
+  muted
+  poster="https://peach.blender.org/wp-content/uploads/title_anouncement.jpg?x11217"
+  width="620"
+&gt;&lt;/video&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.9 Target Attribute Types -->
+            <article id="target-attribute-types" class="main-theory">
+                <h3>Target Attribute Types</h3>
+
+                <section id="target-attribute" class="question-theory">
+                    <h4><code>target</code> Attribute</h4>
+                    <p>
+                        This attribute tells the browser where to open the URL for the anchor element. There are four important possible values for this attribute: <code>_self</code>, <code>_blank</code>, <code>_parent</code>, and <code>_top</code>. There is a fifth value, called <code>_unfencedTop</code>, which is currently used for the experimental FencedFrame API. You probably won't have a reason to use this one yet.
+                    </p>
+                </section>
+
+                <section id="self-value" class="question-theory">
+                    <h4><code>_self</code> Value</h4>
+                    <p>
+                        This is the default value for the <code>target</code> attribute. This opens the link in the current browsing context. In most cases, this will be the current tab or window.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;a href="https://freecodecamp.org" target="_self"&gt;Visit freeCodeCamp&lt;/a&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="blank-value" class="question-theory">
+                    <h4><code>_blank</code> Value</h4>
+                    <p>
+                        This opens the link in a new browsing context. Typically, this will open in a new tab. But some users might configure their browsers to open a new window instead.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;a href="https://freecodecamp.org" target="_blank"&gt;Visit freeCodeCamp&lt;/a&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="parent-value" class="question-theory">
+                    <h4><code>_parent</code> Value</h4>
+                    <p>
+                        This opens the link in the parent of the current context. For example, if your website has an iframe, a <code>_parent</code> value in that iframe would open in your website's tab/window, not in the embedded frame.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;a href="https://freecodecamp.org" target="_parent"&gt;Visit freeCodeCamp&lt;/a&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="top-value" class="question-theory">
+                    <h4><code>_top</code> Value</h4>
+                    <p>
+                        This opens the link in the top-most browsing context, think "the parent of the parent". This is similar to <code>_parent</code>, but the link will always open in the full browser tab/window, even for nested embedded frames.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;a href="https://freecodecamp.org" target="_top"&gt;Visit freeCodeCamp&lt;/a&gt;</code></pre>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.10 Absolute vs. Relative Paths -->
+            <article id="absolute-vs-relative-paths" class="main-theory">
+                <h3>Absolute vs. Relative Paths</h3>
+
+                <section id="path-definition" class="question-theory">
+                    <h4>Path definition</h4>
+                    <p>
+                        A path is a string that specifies the location of a file or directory in a file system. In web development, paths let developers link to resources like images, stylesheets, scripts, and other web pages.
+                    </p>
+                </section>
+
+                <section id="path-syntax" class="question-theory">
+                    <h4>Path Syntax</h4>
+                    <p>
+                        There are three key syntaxes to know. First is the slash, which can be a backslash (<code>\</code>) or forward slash (<code>/</code>) depending on your operating system. The second is the single dot (<code>.</code>). And finally, we have the double dot (<code>..</code>). The slash is known as the "path separator". It is used to indicate a break in the text between folder or file names. A single dot points to the current directory, and two dots point to the parent directory.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>public/index.html
+./favicon.ico
+../src/index.css</code></pre>
+                    </div>
+                </section>
+
+                <section id="absolute-path" class="question-theory">
+                    <h4>Absolute Path</h4>
+                    <p>
+                        An absolute path is a complete route to a resource within a file system. It starts from the root directory, includes every other directory, and finally the filename and extension. The "root directory" refers to the top-level directory or folder in a hierarchy.
+                    </p>
+                </section>
+
+                <section id="absolute-url" class="question-theory">
+                    <h4>Absolute URL</h4>
+                    <p>
+                        An absolute URL builds on the absolute path for resources on the web. In addition to the path, it includes the protocol, which could be <code>http</code>, <code>https</code>, or <code>file</code>, and the domain name. Here's an example of an absolute URL that links to the freeCodeCamp logo:
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Absolute URL">&lt;a href="https://design-style-guide.freecodecamp.org/img/fcc_secondary_small.svg"&gt;
+  View fCC Logo
+&lt;/a&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="relative-path" class="question-theory">
+                    <h4>Relative Path</h4>
+                    <p>
+                        A relative path specifies the location of a file relative to the directory of the current file. It does not include the protocol or the domain name, making it shorter and more flexible for internal links within the same website. Here's an example of linking to the <code>about.html</code> page from the <code>contact.html</code> page, both of which are in the same folder:
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;p&gt;
+  Read more on the
+  &lt;a href="about.html"&gt;About Page&lt;/a&gt;
+&lt;/p&gt;</code></pre>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 1.11 Link States -->
+            <article id="link-states" class="main-theory">
+                <h3>Link States</h3>
+
+                <section id="link-state-link" class="question-theory">
+                    <h4><code>:link</code></h4>
+                    <p>
+                        This is the default state. This state represents a link which the user has not visited, clicked, or interacted with yet. You can think of this state as providing the base styles for all links on your page. The other states build on top of it.
+                    </p>
+                </section>
+
+                <section id="link-state-visited" class="question-theory">
+                    <h4><code>:visited</code></h4>
+                    <p>
+                        This applies when a user has already visited the page being linked to. By default, this turns the link purple, but you can leverage CSS to provide a different visual indication to the user.
+                    </p>
+                </section>
+
+                <section id="link-state-hover" class="question-theory">
+                    <h4><code>:hover</code></h4>
+                    <p>
+                        This state applies when a user is hovering their cursor over a link. This state is helpful for providing extra attention to a link, to ensure a user actually intends to click it.
+                    </p>
+                </section>
+
+                <section id="link-state-focus" class="question-theory">
+                    <h4><code>:focus</code></h4>
+                    <p>This state applies when we focus on a link.</p>
+                </section>
+
+                <section id="link-state-active" class="question-theory">
+                    <h4><code>:active</code></h4>
+                    <p>
+                        This state applies to links that are being activated by the user. This typically means clicking on the link with the primary mouse button by left clicking, in most cases.
+                    </p>
+                </section>
+            </article>
+            <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <!-- ================================================================
+             MAIN PART 2: SEMANTIC HTML REVIEW
+             ================================================================ -->
+        <section id="semantic-html-review" class="card-section">
+            <h2>SEMANTIC HTML REVIEW</h2>
+
+            <!-- 2.1 Importance of Semantic HTML -->
+            <article id="importance-of-semantic-html" class="main-theory">
+                <h3>Importance of Semantic HTML</h3>
+
+                <section id="structural-hierarchy-for-heading-elements" class="question-theory">
+                    <h4>Structural hierarchy for heading elements</h4>
+                    <p>
+                        It is important to use the correct heading element to maintain the structural hierarchy of the content. The <code>h1</code> element is the highest level of heading and the <code>h6</code> element is the lowest level of heading. Skipping heading levels disrupts the logical hierarchy for screen readers and hinders accessibility.
+                    </p>
+                </section>
+
+                <section id="presentational-html-elements" class="question-theory">
+                    <h4>Presentational HTML elements</h4>
+                    <p>
+                        Elements that define the appearance of content. Ex. the deprecated <code>center</code>, <code>big</code> and <code>font</code> elements.
+                    </p>
+                </section>
+
+                <section id="semantic-html-elements-overview" class="question-theory">
+                    <h4>Semantic HTML elements</h4>
+                    <p>
+                        Elements that hold meaning and structure. Ex. <code>header</code>, <code>nav</code>, <code>figure</code>.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 2.2 Semantic HTML Elements -->
+            <article id="semantic-html-elements" class="main-theory">
+                <h3>Semantic HTML Elements</h3>
+
+                <section id="header-element" class="question-theory">
+                    <h4>Header element</h4>
+                    <p>used to define the header of a document or section.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Header element">&lt;header&gt;
+  &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
+  &lt;p&gt;Welcome to our cat gallery.&lt;/p&gt;
+&lt;/header&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="semantic-main-element" class="question-theory">
+                    <h4>Main element</h4>
+                    <p>used to contain the main content of the web page.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Main element">&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Cat Photos&lt;/h2&gt;
+    &lt;p&gt;Browse adorable cat pictures.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="semantic-section-element" class="question-theory">
+                    <h4>Section element</h4>
+                    <p>used to divide up content into smaller sections.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Section element">&lt;section&gt;
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;Hi, I am Jane Doe and I am a web developer.&lt;/p&gt;
+&lt;/section&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="navigation-section-nav-element" class="question-theory">
+                    <h4>Navigation Section (<code>nav</code>) element</h4>
+                    <p>represents a section with navigation links.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for nav element">&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#photos"&gt;Photos&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#videos"&gt;Videos&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="article-element" class="question-theory">
+                    <h4>Article (<code>article</code>) element</h4>
+                    <p>
+                        used to represent self-contained, independent content that can stand alone, such as a blog post or news article.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for article element">&lt;article&gt;
+  &lt;h2&gt;My First Blog Post&lt;/h2&gt;
+  &lt;p&gt;This is the content of my first blog post.&lt;/p&gt;
+&lt;/article&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="figure-element" class="question-theory">
+                    <h4>Figure element</h4>
+                    <p>used to contain illustrations and diagrams.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for figure element">&lt;figure&gt;
+  &lt;img
+    src="https://cdn.freecodecamp.org/curriculum/cat-photo-app/cats.jpg"
+    alt="Two tabby kittens sleeping together on a couch."
+  /&gt;
+  &lt;figcaption&gt;Cats &lt;strong&gt;hate&lt;/strong&gt; other cats.&lt;/figcaption&gt;
+&lt;/figure&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="semantic-emphasis-element" class="question-theory">
+                    <h4>Emphasis (<code>em</code>) element</h4>
+                    <p>marks text that has stress emphasis.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Emphasis element">&lt;p&gt;
+  Never give up on &lt;em&gt;your&lt;/em&gt; dreams.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="idiomatic-text-element" class="question-theory">
+                    <h4>Idiomatic Text (<code>i</code>) element</h4>
+                    <p>
+                        used for highlighting alternative voice or mood, idiomatic terms from another language, technical terms, and thoughts.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Idiomatic Text element">&lt;p&gt;
+  There is a certain &lt;i lang="fr"&gt;je ne sais quoi&lt;/i&gt; in the air.
+&lt;/p&gt;</textarea>
+                    </div>
+                    <p>
+                        The <code>lang</code> attribute inside the open <code>i</code> tag is used to specify the language of the content. In this case, the language would be French. The <code>i</code> element does not indicate if the text is important or not, it only shows that it's somehow different from the surrounding text.
+                    </p>
+                </section>
+
+                <section id="choosing-css-over-i-em" class="question-theory">
+                    <h4>Choosing CSS over <code>i</code> / <code>em</code></h4>
+                    <p>
+                        since <code>i</code> and <code>em</code> carry meaning, text that only needs to look italic for presentation purposes should be styled with CSS instead.
+                    </p>
+                </section>
+
+                <section id="semantic-strong-importance-element" class="question-theory">
+                    <h4>Strong Importance (<code>strong</code>) element</h4>
+                    <p>marks text that has strong importance.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Strong Importance element">&lt;p&gt;
+  &lt;strong&gt;Warning:&lt;/strong&gt; This product may cause allergic reactions.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="bring-attention-to-element" class="question-theory">
+                    <h4>Bring Attention To (<code>b</code>) element</h4>
+                    <p>
+                        used to bring attention to text that is not important for the meaning of the content. It's commonly used to highlight keywords in summaries or product names in reviews.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Bring Attention To element">&lt;p&gt;
+  We tested several products, including the &lt;b&gt;SuperSound 3000&lt;/b&gt; for audio quality and the &lt;b&gt;QuickCharge Pro&lt;/b&gt; for fast charging.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="description-list-elements" class="question-theory">
+                    <h4>Description List (<code>dl</code>), Description Term (<code>dt</code>), and Description Details (<code>dd</code>) elements</h4>
+                    <ul>
+                        <li><strong>Description List (<code>dl</code>) element:</strong> used to represent a list of term-description groupings.</li>
+                        <li><strong>Description Term (<code>dt</code>) element:</strong> used to represent the term being defined.</li>
+                        <li><strong>Description Details (<code>dd</code>) element:</strong> used to represent the description of the term.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Description List elements">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="block-quotation-element" class="question-theory">
+                    <h4>Block Quotation (<code>blockquote</code>) element</h4>
+                    <p>
+                        used to represent a section that is quoted from another source. This element has a <code>cite</code> attribute. The value of the <code>cite</code> attribute is the URL of the source.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Block Quotation element">&lt;blockquote cite="https://www.freecodecamp.org/news/learn-to-code-book/"&gt;
+  "Can you imagine what it would be like to be a successful developer? To have built software systems that people rely upon?"
+&lt;/blockquote&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="citation-element" class="question-theory">
+                    <h4>Citation (<code>cite</code>) element</h4>
+                    <p>
+                        used to attribute the source of the referenced work visually. Marks up the title of the reference.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Citation element">&lt;div&gt;
+  &lt;blockquote cite="https://www.freecodecamp.org/news/learn-to-code-book/"&gt;
+    "Can you imagine what it would be like to be a successful developer? To have built software systems that people rely upon?"
+  &lt;/blockquote&gt;
+  &lt;p&gt;
+    -Quincy Larson, &lt;cite&gt;How to learn to Code and Get a Developer Job [Full Book]&lt;/cite&gt;
+  &lt;/p&gt;
+&lt;/div&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="inline-quotation-element" class="question-theory">
+                    <h4>Inline Quotation (<code>q</code>) element</h4>
+                    <p>used to represent a short inline quotation.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Inline Quotation element">&lt;p&gt;
+  As Quincy Larson said,
+  &lt;q cite="https://www.freecodecamp.org/news/learn-to-code-book/"&gt;
+    Momentum is everything.
+  &lt;/q&gt;
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="abbreviation-element" class="question-theory">
+                    <h4>Abbreviation (<code>abbr</code>) element</h4>
+                    <p>
+                        used to represent an abbreviation. To help users understand what the abbreviation is, you can show its full form, a human readable description, with the <code>title</code> attribute.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Abbreviation element">&lt;p&gt;
+  &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="contact-address-and-line-break" class="question-theory">
+                    <h4>Contact Address (<code>address</code>) and Line Break (<code>br</code>) elements</h4>
+                    <ul>
+                        <li><strong>Contact Address (<code>address</code>) element:</strong> used to represent the contact information.</li>
+                        <li><strong>Line Break (<code>br</code>) element:</strong> used to create a line break within text, such as splitting the lines of a physical address.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Contact Address and Line Break">&lt;address&gt;
+  123 Main Street&lt;br&gt;
+  Springfield, IL 62701
+&lt;/address&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="date-time-element" class="question-theory">
+                    <h4>(Date) Time (<code>time</code>) element</h4>
+                    <p>
+                        used to represent a date and/or time. The <code>datetime</code> attribute is used to translate dates and times into a machine-readable format.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Time element">&lt;p&gt;
+  The reservations are for the &lt;time datetime="20:00"&gt;20:00&lt;/time&gt;
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="iso-8601-date-attribute" class="question-theory">
+                    <h4>ISO 8601 Date (<code>datetime</code>) attribute</h4>
+                    <p>
+                        used to represent dates and times in a machine-readable format. The standard format is <code>YYYY-MM-DDThh:mm:ss</code>, with the capital <code>T</code> being a separator between the date and time.
+                    </p>
+                </section>
+
+                <section id="superscript-element" class="question-theory">
+                    <h4>Superscript (<code>sup</code>) element</h4>
+                    <p>
+                        used to represent superscript text. Common use cases for the <code>sup</code> element would include exponents, superior lettering and ordinal numbers.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Superscript element">&lt;p&gt;
+  2&lt;sup&gt;2&lt;/sup&gt; (2 squared) is 4.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="subscript-element" class="question-theory">
+                    <h4>Subscript (<code>sub</code>) element</h4>
+                    <p>
+                        used to represent subscript text. Common use cases for the <code>sub</code> element include chemical formulas, footnotes, and variable subscripts.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Subscript element">&lt;p&gt;
+  CO&lt;sub&gt;2&lt;/sub&gt;
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="inline-code-and-preformatted-text" class="question-theory">
+                    <h4>Inline Code (<code>code</code>) and Preformatted Text (<code>pre</code>) elements</h4>
+                    <ul>
+                        <li><strong>Inline Code (<code>code</code>) element:</strong> used to represent a fragment of computer code.</li>
+                        <li><strong>Preformatted Text (<code>pre</code>) element:</strong> represents preformatted text.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Preformatted Text and Code">&lt;pre&gt;
+  &lt;code&gt;
+    body {
+      color: red;
+    }
+  &lt;/code&gt;
+&lt;/pre&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="unarticulated-annotation-element" class="question-theory">
+                    <h4>Unarticulated Annotation (<code>u</code>) element</h4>
+                    <p>
+                        used to represent a span of inline text which should be rendered in a way that indicates that it has a non-textual annotation.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Unarticulated Annotation element">&lt;p&gt;
+  You can use the unarticulated annotation element to highlight
+  &lt;u&gt;inccccort&lt;/u&gt; &lt;u&gt;spling&lt;/u&gt; &lt;u&gt;issses&lt;/u&gt;.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="ruby-annotation-elements" class="question-theory">
+                    <h4>Ruby Annotation (<code>ruby</code>), Ruby fallback parenthesis (<code>rp</code>), and Ruby text (<code>rt</code>) elements</h4>
+                    <ul>
+                        <li><strong>Ruby Annotation (<code>ruby</code>) element:</strong> used for annotating text with pronunciation or meaning explanations. An example usage is for East Asian typography.</li>
+                        <li><strong>Ruby fallback parenthesis (<code>rp</code>) element:</strong> used as a fallback for browsers lacking support for displaying ruby annotations.</li>
+                        <li><strong>Ruby text (<code>rt</code>) element:</strong> used to indicate text for the ruby annotation. Usually used for pronunciation, or translation details in East Asian typography.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Ruby Annotation elements">&lt;ruby&gt;
+  明日 &lt;rp&gt;(&lt;/rp&gt;&lt;rt&gt;Ashita&lt;/rt&gt;&lt;rp&gt;)&lt;/rp&gt;
+&lt;/ruby&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="strikethrough-element" class="question-theory">
+                    <h4>Strikethrough (<code>s</code>) element</h4>
+                    <p>used to represent content that is no longer accurate or relevant.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Strikethrough element">&lt;p&gt;
+  &lt;s&gt;Tomorrow's hike will be meeting at noon.&lt;/s&gt;
+&lt;/p&gt;
+&lt;p&gt;
+  Due to unforeseen weather conditions, the hike has been canceled.
+&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="tel-and-mailto-href-schemes" class="question-theory">
+                    <h4><code>tel:</code> and <code>mailto:</code> <code>href</code> schemes</h4>
+                    <p>used to create clickable links that open a phone call or compose an email when clicked.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for tel and mailto href schemes">&lt;a href="tel:+11234567890"&gt;Call us&lt;/a&gt;
+&lt;a href="mailto:example@email.com"&gt;Email us&lt;/a&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="internal-links" class="question-theory">
+                    <h4>Internal links</h4>
+                    <p>
+                        used to link to another section of the page by using <code>href="#id"</code> on an <code>a</code> element and giving the destination element the same <code>id</code>. This is commonly used for skip links, table of contents, or long pages with multiple sections.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Internal links">&lt;a href="#about-section"&gt;Go to About Section&lt;/a&gt;
+
+&lt;section id="about-section"&gt;
+  &lt;h2&gt;About&lt;/h2&gt;
+  &lt;p&gt;This is the about section of the page.&lt;/p&gt;
+&lt;/section&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+            <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <!-- ================================================================
+             MAIN PART 3: HTML TABLES AND FORMS REVIEW
+             ================================================================ -->
+        <section id="html-tables-and-forms-review" class="card-section">
+            <h2>HTML TABLES AND FORMS REVIEW</h2>
+
+            <!-- 3.1 HTML Form Elements and Attributes -->
+            <article id="html-form-elements-and-attributes" class="main-theory">
+                <h3>HTML Form Elements and Attributes</h3>
+
+                <section id="form-element" class="question-theory">
+                    <h4><code>form</code> element</h4>
+                    <p>used to create an HTML form for user input.</p>
+                </section>
+
+                <section id="action-attribute" class="question-theory">
+                    <h4><code>action</code> attribute</h4>
+                    <p>used to specify the URL where the form data should be sent.</p>
+                </section>
+
+                <section id="method-attribute" class="question-theory">
+                    <h4><code>method</code> attribute</h4>
+                    <p>used to specify the HTTP method to use when sending the form data.</p>
+                </section>
+
+                <section id="get-and-post-methods" class="question-theory">
+                    <h4><code>GET</code> and <code>POST</code></h4>
+                    <p>The most common methods are <code>GET</code> and <code>POST</code>.</p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;form method="value-goes-here" action="url-goes-here"&gt;
+  &lt;!-- inputs go inside here --&gt;
+&lt;/form&gt;</code></pre>
+                    </div>
+                </section>
+
+                <section id="input-element-and-attributes" class="question-theory">
+                    <h4><code>input</code> element and attributes</h4>
+                    <ul>
+                        <li><strong><code>input</code> element:</strong> used to create an input field for user input.</li>
+                        <li><strong><code>type</code> attribute:</strong> used to specify the type of input field. Ex. <code>text</code>, <code>email</code>, <code>number</code>, <code>radio</code>, <code>checkbox</code>, etc.</li>
+                        <li><strong><code>placeholder</code> attribute:</strong> used to show a hint to the user to show them what to enter in the input field.</li>
+                        <li><strong><code>value</code> attribute:</strong> used to specify the value of the input. If the input has a <code>button</code> type, the <code>value</code> attribute can be used to set the button text.</li>
+                        <li><strong><code>name</code> attribute:</strong> used to assign a name to an input field, which serves as the key when form data is submitted. For radio buttons, giving them the same <code>name</code> groups them together, so only one option in the group can be selected at a time.</li>
+                        <li><strong><code>size</code> attribute:</strong> used to define the number of characters that should be visible as the user types into the input.</li>
+                        <li><strong><code>min</code> attribute:</strong> can be used with input types such as <code>number</code> to specify the minimum value allowed in the input field.</li>
+                        <li><strong><code>max</code> attribute:</strong> can be used with input types such as <code>number</code> to specify the maximum value allowed in the input field.</li>
+                        <li><strong><code>minlength</code> attribute:</strong> used to specify the minimum number of characters required in an input field.</li>
+                        <li><strong><code>maxlength</code> attribute:</strong> used to specify the maximum number of characters allowed in an input field.</li>
+                        <li><strong><code>required</code> attribute:</strong> used to specify that an input field must be filled out before submitting the form.</li>
+                        <li><strong><code>disabled</code> attribute:</strong> used to specify that an input field should be disabled.</li>
+                        <li><strong><code>readonly</code> attribute:</strong> used to specify that an input field is read-only.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for input element and attributes">&lt;!-- Text input --&gt;
+&lt;input
+  type="text"
+  id="name"
+  name="name"
+  placeholder="e.g. Quincy Larson"
+  size="20"
+  minlength="5"
+  maxlength="30"
+  required
+/&gt;
+
+&lt;!-- Number input --&gt;
+&lt;input
+  type="number"
+  id="quantity"
+  name="quantity"
+  min="2"
+  max="10"
+  disabled
+/&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="label-for-and-implicit-association" class="question-theory">
+                    <h4><code>label</code> element, <code>for</code> attribute, and Implicit form association</h4>
+                    <ul>
+                        <li><strong><code>label</code> element:</strong> used to create a label for an input field.</li>
+                        <li><strong><code>for</code> attribute:</strong> used to specify which input field the label is for.</li>
+                        <li><strong>Implicit form association:</strong> inputs can be associated with labels by wrapping the input field inside the <code>label</code> element.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Implicit form association">&lt;form action=""&gt;
+  &lt;label&gt;
+    Full Name:
+    &lt;input type="text" /&gt;
+  &lt;/label&gt;
+&lt;/form&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="explicit-form-association" class="question-theory">
+                    <h4>Explicit form association</h4>
+                    <p>
+                        inputs can be associated with labels by using the <code>for</code> attribute on the <code>label</code> element.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for Explicit form association">&lt;form action=""&gt;
+  &lt;label for="email"&gt;Email Address: &lt;/label&gt;
+  &lt;input type="email" id="email" /&gt;
+&lt;/form&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="forms-button-element" class="question-theory">
+                    <h4><code>button</code> element</h4>
+                    <p>
+                        used to create a clickable button. A button can also have a <code>type</code> attribute, which is used to control the behavior of the button when it is activated. Ex. <code>submit</code>, <code>reset</code>, <code>button</code>.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for button element types">&lt;button type="button"&gt;Show Form&lt;/button&gt;
+&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="fieldset-and-legend-elements" class="question-theory">
+                    <h4><code>fieldset</code> and <code>legend</code> elements</h4>
+                    <ul>
+                        <li><strong><code>fieldset</code> element:</strong> used to group related inputs together.</li>
+                        <li><strong><code>legend</code> element:</strong> used to add a caption to describe the group of inputs.</li>
+                    </ul>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for fieldset and legend elements">&lt;!-- Radio group --&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;Was this your first time at our hotel?&lt;/legend&gt;
+  &lt;label for="yes-option"&gt;Yes&lt;/label&gt;
+  &lt;input id="yes-option" type="radio" name="hotel-stay" /&gt;
+  &lt;label for="no-option"&gt;No&lt;/label&gt;
+  &lt;input id="no-option" type="radio" name="hotel-stay" /&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- Checkbox group --&gt;
+&lt;fieldset&gt;
+  &lt;legend&gt;
+    Why did you choose to stay at our hotel? (Check all that apply)
+  &lt;/legend&gt;
+  &lt;label for="location"&gt;Location&lt;/label&gt;
+  &lt;input type="checkbox" id="location" name="location" /&gt;
+  &lt;label for="price"&gt;Price&lt;/label&gt;
+  &lt;input type="checkbox" id="price" name="price" /&gt;
+&lt;/fieldset&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="focused-state" class="question-theory">
+                    <h4>Focused state</h4>
+                    <p>this is the state of an input field when it is selected by the user.</p>
+                </section>
+            </article>
+
+            <!-- 3.2 Working with HTML Table Elements and Attributes -->
+            <article id="working-with-html-table-elements-and-attributes" class="main-theory">
+                <h3>Working with HTML Table Elements and Attributes</h3>
+
+                <section id="table-element" class="question-theory">
+                    <h4>Table element</h4>
+                    <p>used to create an HTML table.</p>
+                </section>
+
+                <section id="table-head-element" class="question-theory">
+                    <h4>Table Head (<code>thead</code>) element</h4>
+                    <p>used to group the header content in an HTML table.</p>
+                </section>
+
+                <section id="table-row-element" class="question-theory">
+                    <h4>Table Row (<code>tr</code>) element</h4>
+                    <p>used to create a row in an HTML table.</p>
+                </section>
+
+                <section id="table-header-element" class="question-theory">
+                    <h4>Table Header (<code>th</code>) element</h4>
+                    <p>used to create a header cell in an HTML table.</p>
+                </section>
+
+                <section id="table-body-element" class="question-theory">
+                    <h4>Table body (<code>tbody</code>) element</h4>
+                    <p>used to group the body content in an HTML table.</p>
+                </section>
+
+                <section id="table-data-cell-element" class="question-theory">
+                    <h4>Table Data Cell (<code>td</code>) element</h4>
+                    <p>used to create a data cell in an HTML table.</p>
+                </section>
+
+                <section id="table-foot-element" class="question-theory">
+                    <h4>Table Foot (<code>tfoot</code>) element</h4>
+                    <p>used to group the footer content in an HTML table.</p>
+                </section>
+
+                <section id="caption-element" class="question-theory">
+                    <h4><code>caption</code> element</h4>
+                    <p>used to add a title of an HTML table.</p>
+                </section>
+
+                <section id="colspan-attribute" class="question-theory">
+                    <h4><code>colspan</code> attribute</h4>
+                    <p>used to specify the number of columns a table cell should span.</p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for HTML Table Elements">&lt;table&gt;
+  &lt;caption&gt;Exam Grades&lt;/caption&gt;
+
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;Last Name&lt;/th&gt;
+      &lt;th&gt;First Name&lt;/th&gt;
+      &lt;th&gt;Grade&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Davis&lt;/td&gt;
+      &lt;td&gt;Alex&lt;/td&gt;
+      &lt;td&gt;54&lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;tr&gt;
+      &lt;td&gt;Doe&lt;/td&gt;
+      &lt;td&gt;Samantha&lt;/td&gt;
+      &lt;td&gt;92&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 3.3 Working with HTML Tools -->
+            <article id="working-with-html-tools" class="main-theory">
+                <h3>Working with HTML Tools</h3>
+
+                <section id="html-validator" class="question-theory">
+                    <h4>HTML validator</h4>
+                    <p>a tool that checks the syntax of HTML code to ensure it is valid.</p>
+                </section>
+
+                <section id="dom-inspector" class="question-theory">
+                    <h4>DOM inspector</h4>
+                    <p>a tool that allows you to inspect and modify the HTML structure of a web page.</p>
+                </section>
+
+                <section id="devtools" class="question-theory">
+                    <h4>Devtools</h4>
+                    <p>a set of web developer tools built directly into the browser that helps you debug, profile, and analyze web pages.</p>
+                </section>
+            </article>
+            <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+
+        <!-- ================================================================
+             MAIN PART 4: HTML ACCESSIBILITY REVIEW
+             ================================================================ -->
+        <section id="html-accessibility-review" class="card-section">
+            <h2>HTML ACCESSIBILITY REVIEW</h2>
+
+            <!-- 4.1 Introduction to Accessibility -->
+            <article id="introduction-to-accessibility" class="main-theory">
+                <h3>Introduction to Accessibility</h3>
+
+                <section id="web-content-accessibility-guidelines" class="question-theory">
+                    <h4>Web Content Accessibility Guidelines</h4>
+                    <p>
+                        The Web Content Accessibility Guidelines (WCAG) are a set of guidelines for making web content more accessible to people with disabilities. The four principles of WCAG are POUR which stands for Perceivable, Operable, Understandable, and Robust.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 4.2 Assistive Technology for Accessibility -->
+            <article id="assistive-technology-for-accessibility" class="main-theory">
+                <h3>Assistive Technology for Accessibility</h3>
+
+                <section id="screen-readers" class="question-theory">
+                    <h4>Screen readers</h4>
+                    <p>
+                        Software programs that read the content of a computer screen out loud. They are used by people who are blind or visually impaired to access the web.
+                    </p>
+                </section>
+
+                <section id="large-text-or-braille-keyboards" class="question-theory">
+                    <h4>Large text or braille keyboards</h4>
+                    <p>Used by people with visual impairments to access the web.</p>
+                </section>
+
+                <section id="screen-magnifiers" class="question-theory">
+                    <h4>Screen magnifiers</h4>
+                    <p>
+                        Software programs that enlarge the content of a computer screen. They are used by people with low vision to access the web.
+                    </p>
+                </section>
+
+                <section id="alternative-pointing-devices" class="question-theory">
+                    <h4>Alternative pointing devices</h4>
+                    <p>
+                        Used by people with mobility impairments to access the web. This includes devices such as joysticks, trackballs, and touchpads.
+                    </p>
+                </section>
+
+                <section id="voice-recognition" class="question-theory">
+                    <h4>Voice recognition</h4>
+                    <p>
+                        Used by people with mobility impairments to access the web. It allows users to control a computer using their voice.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 4.3 Accessibility Auditing Tools -->
+            <article id="accessibility-auditing-tools" class="main-theory">
+                <h3>Accessibility Auditing Tools</h3>
+
+                <section id="common-accessibility-tools" class="question-theory">
+                    <h4>Common Accessibility Tools</h4>
+                    <p>
+                        Google Lighthouse, Wave, IBM Equal Accessibility Checker, and axe DevTools are some of the common accessibility tools used to audit the accessibility of a website.
+                    </p>
+                </section>
+            </article>
+
+            <!-- 4.4 Accessibility Best Practices -->
+            <article id="accessibility-best-practices" class="main-theory">
+                <h3>Accessibility Best Practices</h3>
+
+                <section id="proper-heading-level-structure" class="question-theory">
+                    <h4>Proper heading level structure</h4>
+                    <p>
+                        You should use proper heading levels to create a logical structure for your content. This helps people using assistive technologies understand the content of your website.
+                    </p>
+                </section>
+
+                <section id="accessibility-and-tables" class="question-theory">
+                    <h4>Accessibility and Tables</h4>
+                    <p>
+                        When using tables, you should use the <code>th</code> element to define header cells and the <code>td</code> element to define data cells. This helps people using assistive technologies understand the structure of the table. With the <code>caption</code> element, you can write the caption (or title) of a table, so users, especially those who use assistive technologies, can quickly understand the table's purpose and content. You should place the <code>caption</code> element immediately after the opening tag of the <code>table</code> element. This way, screen readers and other assistive technologies can provide more context by announcing the caption before reading the content.
+                    </p>
+                </section>
+
+                <section id="importance-for-inputs-to-have-an-associated-label" class="question-theory">
+                    <h4>Importance for inputs to have an associated label</h4>
+                    <p>
+                        You should use the <code>label</code> element to associate labels with form inputs. This helps people using assistive technologies understand the purpose of the input.
+                    </p>
+                </section>
+
+                <section id="span-element-for-accessibility" class="question-theory">
+                    <h4><code>span</code> element for accessibility</h4>
+                    <p>
+                        A <code>span</code> element is a generic inline container for content. It's commonly used to style a piece of text differently from the surrounding text, or to wrap text and give it an <code>id</code> that other elements (such as ARIA attributes) can reference.
+                    </p>
+                </section>
+
+                <section id="importance-of-good-alt-text" class="question-theory">
+                    <h4>Importance of good <code>alt</code> text</h4>
+                    <p>
+                        You should use the <code>alt</code> attribute to provide a text alternative for images. This helps people using assistive technologies understand the content of the image.
+                    </p>
+                </section>
+
+                <section id="importance-of-good-link-text" class="question-theory">
+                    <h4>Importance of good link text</h4>
+                    <p>
+                        You should use descriptive link text to help users understand the purpose of the link. This helps people using assistive technologies understand the purpose of the link.
+                    </p>
+                </section>
+
+                <section id="best-practices-audio-and-video-accessible" class="question-theory">
+                    <h4>Best practices for making audio and video content accessible</h4>
+                    <p>
+                        You should provide captions and transcripts for audio and video content to make it accessible to people with hearing impairments. You should also provide audio descriptions for video content to make it accessible to people with visual impairments.
+                    </p>
+                </section>
+
+                <section id="tabindex-attribute" class="question-theory">
+                    <h4><code>tabindex</code> attribute</h4>
+                    <p>
+                        Used to make elements focusable and define the relative order in which they should be navigated using the keyboard. It is important to never use the <code>tabindex</code> attribute with a value greater than 0. Instead, you should either use a value of 0 or -1.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for tabindex attribute">&lt;p tabindex="-1"&gt;Sorry, there was an error with your submission.&lt;/p&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="accesskey-attribute" class="question-theory">
+                    <h4><code>accesskey</code> attribute</h4>
+                    <p>
+                        Used to define a keyboard shortcut for an element. This can help users with mobility impairments navigate the website more easily.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for accesskey attribute">&lt;button accesskey="s"&gt;Save&lt;/button&gt;
+&lt;button accesskey="c"&gt;Cancel&lt;/button&gt;
+&lt;a href="index.html" accesskey="h"&gt;Home&lt;/a&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+
+            <!-- 4.5 WAI-ARIA, Roles, and Attributes -->
+            <article id="wai-aria-roles-and-attributes" class="main-theory">
+                <h3>WAI-ARIA, Roles, and Attributes</h3>
+
+                <section id="wai-aria" class="question-theory">
+                    <h4>WAI-ARIA</h4>
+                    <p>
+                        It stands for Web Accessibility Initiative - Accessible Rich Internet Applications. It is a set of attributes that can be added to HTML elements to improve accessibility. It provides additional information to assistive technologies about the purpose and structure of the content.
+                    </p>
+                </section>
+
+                <section id="aria-roles" class="question-theory">
+                    <h4>ARIA roles</h4>
+                    <p>
+                        A set of predefined roles that can be added to HTML elements to define their purpose. This helps people using assistive technologies understand the content of the website. Examples include <code>role="tab"</code>, <code>role="menu"</code>, and <code>role="alert"</code>.
+                    </p>
+                    <p>There are six main categories of ARIA roles:</p>
+                    <ul>
+                        <li><strong>Document structure roles:</strong> These roles define the overall structure of the web page. With these roles, assistive technologies can understand the relationships between different sections and help users navigate the content.</li>
+                        <li><strong>Widget roles:</strong> These roles define the purpose and functionality of interactive elements, like scrollbars.</li>
+                        <li><strong>Landmark roles:</strong> These roles classify and label the primary sections of a web page. Screen readers use them to provide convenient navigation to important sections of a page.</li>
+                        <li><strong>Live region roles:</strong> These roles define elements with content that will change dynamically. This way, screen readers and other assistive technologies can announce changes to users with visual disabilities.</li>
+                        <li><strong>Window roles:</strong> These roles define sub-windows, like pop up modal dialogues. These roles include <code>alertdialog</code> and <code>dialog</code>.</li>
+                        <li><strong>Abstract roles:</strong> These roles help organize the document. They're only meant to be used internally by the browser, not by developers, so you should know that they exist but you shouldn't use them on your websites or web applications.</li>
+                    </ul>
+                </section>
+
+                <section id="aria-label-and-aria-labelledby-attributes" class="question-theory">
+                    <h4><code>aria-label</code> and <code>aria-labelledby</code> attributes</h4>
+                    <p>
+                        These attributes are used to give an element a programmatic (or accessible) name, which helps people using assistive technology (such as screen readers) understand the purpose of the element. They are often used when the visual label for an element is an image or symbol rather than text. <code>aria-label</code> allows you to define the name directly in the attribute while <code>aria-labelledby</code> allows you to reference existing text on the page.
+                    </p>
+                    <div class="static-code-panel">
+                        <div class="static-code-label">HTML CODE</div>
+                        <pre><code>&lt;button aria-label="Search"&gt;
+  &lt;i class="fas fa-search"&gt;&lt;/i&gt;
+&lt;/button&gt;</code></pre>
+                    </div>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for aria-labelledby attribute">&lt;input type="text" aria-labelledby="search-btn"&gt;
+&lt;button type="button" id="search-btn"&gt;Search&lt;/button&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="aria-hidden-attribute" class="question-theory">
+                    <h4><code>aria-hidden</code> attribute</h4>
+                    <p>
+                        Used to hide an element from assistive technologies such as screen readers. For example, this can be used to hide decorative images that do not provide any meaningful content.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for aria-hidden attribute">&lt;button&gt;
+  &lt;i class="fa-solid fa-gear" aria-hidden="true"&gt;&lt;/i&gt;
+  &lt;span class="label"&gt;Settings&lt;/span&gt;
+&lt;/button&gt;</textarea>
+                    </div>
+                </section>
+
+                <section id="aria-describedby-attribute" class="question-theory">
+                    <h4><code>aria-describedby</code> attribute</h4>
+                    <p>
+                        Used to provide additional information about an element by associating it with another element that contains the information. This gives people using screen readers immediate access to the additional information when they navigate to the element. Common usage would include associating formatting instructions to a text input or an error message to an input after an invalid form submission.
+                    </p>
+                    <div class="code-playground" data-lang="HTML">
+                        <textarea class="playground-textarea" aria-label="HTML code editor for aria-describedby attribute">&lt;form&gt;
+  &lt;label for="password"&gt;Password:&lt;/label&gt;
+  &lt;input type="password" id="password" aria-describedby="password-help" /&gt;
+  &lt;p id="password-help"&gt;Your password must be at least 8 characters long.&lt;/p&gt;
+&lt;/form&gt;</textarea>
+                    </div>
+                </section>
+            </article>
+            <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>G1 TECH 101 FOUNDATION &mdash; Web Response Course Review</p>
+    </footer>
+</body>
+</html>
