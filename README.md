@@ -2,7 +2,6 @@ G1 Tech 101 Foundation
 
 A Beginner-Friendly Learning Resource for Web Development, Computer Hardware, PC Building, and Computer Number Systems
 
-"G1 Tech 101 Foundation Logo" (images/logo.png)
 
 Welcome to G1 Tech 101 Foundation, an educational website designed to organize essential technology concepts into accessible, structured learning materials.
 
