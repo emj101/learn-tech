@@ -1238,9 +1238,27 @@ td img:hover {
 }
 
 .video-attribution {
-    margin-top: 0.65rem;
-    font-size: 0.9rem;
-    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #64748b;
+    text-align: left;
+    hyphens: none;
+}
+
+.video-attribution img,
+.youtube-source-logo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
 }
 
 /* BACK TO TOP FLOATING BUTTON (JS-ENHANCED) */
