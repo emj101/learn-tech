@@ -110,6 +110,12 @@ textarea:focus-visible {
     border-radius: 6px;
     text-decoration: none;
 }
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    text-decoration: none;
+}
 
 
 
