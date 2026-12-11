@@ -1,8 +1,0 @@
-{
-  "name": "g1-tech-101-foundation",
-  "private": true,
-  "scripts": {
-    "dev": "node -e \"const http=require('http'),fs=require('fs'),path=require('path'),root=process.cwd(),mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.svg':'image/svg+xml','.ico':'image/x-icon','.webp':'image/webp','.json':'application/json; charset=utf-8'};http.createServer((req,res)=>{let rel;try{const clean=(req.url||'/').split('?')[0];rel=decodeURIComponent(clean==='/'?'/index.html':clean);}catch{res.writeHead(400);return res.end('Bad Request');}const file=path.resolve(root,'.'+rel);if(!file.startsWith(root+path.sep)){res.writeHead(403);return res.end('Forbidden');}fs.readFile(file,(err,data)=>{if(err){res.writeHead(404);return res.end('Not Found');}const ext=path.extname(file).toLowerCase();res.writeHead(200,{'Content-Type':mime[ext]||'application/octet-stream'});res.end(data);});}).listen(Number(process.env.PORT)||3000,'0.0.0.0',()=>console.log('Static preview server running on http://0.0.0.0:3000'));\"",
-    "build": "node -e \"console.log('Static HTML/CSS/JS site ready')\""
-  }
-}
