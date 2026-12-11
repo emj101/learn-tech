@@ -111,6 +111,8 @@ textarea:focus-visible {
     text-decoration: none;
 }
 
+
+
 .brand-link img {
     height: clamp(42px, 5vw, 56px);
     width: auto;
