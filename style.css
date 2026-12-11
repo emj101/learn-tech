@@ -78,7 +78,7 @@ textarea:focus-visible {
 }
 
 /* HEADER & COMPACT NAVIGATION */
-.site-header {
+.site-header1 {
     background: linear-gradient(to bottom, #1e3a8a 0%, #0f172a 100%);
     color: var(--white);
     display: flex;
