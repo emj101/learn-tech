@@ -1,239 +1,561 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="G1 Tech 101 Foundation educational website featuring the Web Response Course, Computer Hardware Guide, PC Build Guide, and Number Conversions." />
-    <title>IndivPhase — Home</title>
-    <link rel="icon" type="image/png" href="images/logo.png" />
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-    <style> html { scroll-behavior: smooth; }</style>
-</head>
-<body>
-    <header class="site-header">
-        <a href="index.html" class="brand-link">
-            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
-        </a>
-
-        <div class="header-controls">
-            <a href="index.html" class="icon-btn" aria-label="Home" aria-current="page">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10.5 12 3l9 7.5"></path>
-                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-                </svg>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="G1 Tech 101 Foundation educational website featuring the Web Response Course, Computer Hardware Guide, PC Build Guide, and Number Conversions."
+        />
+        <title>IndivPhase — Home</title>
+        <link rel="icon" type="image/png" href="images/logo.png" />
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+        <style>
+            html {
+                scroll-behavior: smooth;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="site-header">
+            <a href="index.html" class="brand-link">
+                <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
             </a>
 
-            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-                
-            </button>
-        </div>
-    </header>
+            <div class="header-controls">
+                <a
+                    href="index.html"
+                    class="icon-btn"
+                    aria-label="Home"
+                    aria-current="page"
+                >
+                    <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <path d="M3 10.5 12 3l9 7.5"></path>
+                        <path
+                            d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"
+                        ></path>
+                    </svg>
+                </a>
 
-    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
-        <div class="global-menu-header">
-            <span class="global-menu-title">Learning Areas</span>
-            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
-        </div>
+                <button
+                    type="button"
+                    class="menu-btn"
+                    popovertarget="global-menu"
+                    aria-label="Toggle website navigation menu"
+                >
+                    <svg
+                        aria-hidden="true"
+                        focusable="false"
+                        viewBox="0 0 24 24"
+                        width="22"
+                        height="22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </header>
 
-        <ul class="global-menu-list">
-            <li class="global-area-card">
-                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
-                <p class="global-area-note">Organized HTML theory modules with code examples and breakdowns.</p>
+        <nav
+            id="global-menu"
+            class="global-menu-drawer"
+            popover
+            aria-label="Website global navigation"
+        >
+            <div class="global-menu-header">
+                <span class="global-menu-title">Learning Areas</span>
+                <button
+                    type="button"
+                    class="close-btn"
+                    popovertarget="global-menu"
+                    popovertargetaction="hide"
+                    aria-label="Close navigation menu"
+                >
+                    &times;
+                </button>
+            </div>
 
-                <details class="menu-nested-details">
-                    <summary>Basic HTML</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
-                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
-                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
-                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
-                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
-                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
-                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
-                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
-                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
-                    </ul>
-                </details>
+            <ul class="global-menu-list">
+                <li class="global-area-card">
+                    <a href="webrespo.html" class="global-area-link"
+                        >Web Response Course &lt;/&gt;</a
+                    >
+                    <p class="global-area-note">
+                        Organized HTML theory modules with code examples and
+                        breakdowns.
+                    </p>
 
-                <details class="menu-nested-details">
-                    <summary>Semantic HTML</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
-                        <li><a href="webrespo.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
-                        <li><a href="webrespo.html#understanding-nuanced-semantic-elements">Understanding Nuanced Semantic Elements</a></li>
-                        <li><a href="webrespo.html#working-with-text-and-time-semantic-elements">Working with Text and Time Semantic Elements</a></li>
-                        <li><a href="webrespo.html#working-with-specialized-semantic-elements">Working with Specialized Semantic Elements</a></li>
-                    </ul>
-                </details>
+                    <details class="menu-nested-details">
+                        <summary>Basic HTML</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webrespo.html#basic-html"
+                                    >Basic HTML Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#understanding-html-attributes"
+                                    >Understanding HTML Attributes</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#understanding-the-html-boilerplate"
+                                    >Understanding the HTML Boilerplate</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#html-fundamentals"
+                                    >HTML Fundamentals</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#understanding-how-html-affects-seo"
+                                    >Understanding How HTML Affects SEO</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-audio-and-video-elements"
+                                    >Working with Audio and Video Elements</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-images-and-svgs"
+                                    >Working with Images and SVGs</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-the-iframe-element"
+                                    >Working with the iframe Element</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#working-with-links"
+                                    >Working with Links</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-                <details class="menu-nested-details">
-                    <summary>Forms and Tables</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
-                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
-                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
-                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
-                    </ul>
-                </details>
+                    <details class="menu-nested-details">
+                        <summary>Semantic HTML</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webrespo.html#semantic-html"
+                                    >Semantic HTML Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#importance-of-semantic-html"
+                                    >Importance of Semantic HTML</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#understanding-nuanced-semantic-elements"
+                                    >Understanding Nuanced Semantic Elements</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-text-and-time-semantic-elements"
+                                    >Working with Text and Time Semantic
+                                    Elements</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-specialized-semantic-elements"
+                                    >Working with Specialized Semantic
+                                    Elements</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-                <details class="menu-nested-details">
-                    <summary>Accessibility</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
-                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
-                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
-                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
-                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
-                    </ul>
-                </details>
-            </li>
+                    <details class="menu-nested-details">
+                        <summary>Forms and Tables</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webrespo.html#forms-and-tables"
+                                    >Forms and Tables Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#working-with-forms"
+                                    >Working with Forms</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#working-with-tables"
+                                    >Working with Tables</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#working-with-html-tools"
+                                    >Working with HTML Tools</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-            <li class="global-area-card">
-                <a href="webreview.html" class="global-area-link">Web Response Course Review</a>
-                <p class="global-area-note">Concise freeCodeCamp HTML review summaries and interactive code examples.</p>
+                    <details class="menu-nested-details">
+                        <summary>Accessibility</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webrespo.html#accessibility"
+                                    >Accessibility Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#importance-of-accessibility-and-good-html-structure"
+                                    >Importance of Accessibility and Good HTML
+                                    Structure</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-accessible-tables-and-forms"
+                                    >Working with Accessible Tables and Forms</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webrespo.html#introduction-to-aria"
+                                    >Introduction to ARIA</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webrespo.html#working-with-accessible-media-elements"
+                                    >Working with Accessible Media Elements</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
+                </li>
 
-                <details class="menu-nested-details">
-                    <summary>Basic HTML Review</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webreview.html#basic-html-review">Basic HTML Review Overview</a></li>
-                        <li><a href="webreview.html#html-basics">HTML Basics</a></li>
-                        <li><a href="webreview.html#common-html-elements">Common HTML Elements</a></li>
-                        <li><a href="webreview.html#identifiers-and-grouping">Identifiers and Grouping</a></li>
-                        <li><a href="webreview.html#special-characters-and-linking">Special Characters and Linking</a></li>
-                        <li><a href="webreview.html#boilerplate-and-encoding">Boilerplate and Encoding</a></li>
-                        <li><a href="webreview.html#seo-and-social-sharing">SEO and Social Sharing</a></li>
-                        <li><a href="webreview.html#media-elements-and-optimization">Media Elements and Optimization</a></li>
-                        <li><a href="webreview.html#multimedia-integration">Multimedia Integration</a></li>
-                        <li><a href="webreview.html#target-attribute-types">Target Attribute Types</a></li>
-                        <li><a href="webreview.html#absolute-vs-relative-paths">Absolute vs. Relative Paths</a></li>
-                        <li><a href="webreview.html#link-states">Link States</a></li>
-                    </ul>
-                </details>
+                <li class="global-area-card">
+                    <a href="webreview.html" class="global-area-link"
+                        >Web Response Course Review</a
+                    >
+                    <p class="global-area-note">
+                        Concise freeCodeCamp HTML review summaries and
+                        interactive code examples.
+                    </p>
 
-                <details class="menu-nested-details">
-                    <summary>Semantic HTML Review</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webreview.html#semantic-html-review">Semantic HTML Review Overview</a></li>
-                        <li><a href="webreview.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
-                        <li><a href="webreview.html#semantic-html-elements">Semantic HTML Elements</a></li>
-                    </ul>
-                </details>
+                    <details class="menu-nested-details">
+                        <summary>Basic HTML Review</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webreview.html#basic-html-review"
+                                    >Basic HTML Review Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#html-basics"
+                                    >HTML Basics</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#common-html-elements"
+                                    >Common HTML Elements</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#identifiers-and-grouping"
+                                    >Identifiers and Grouping</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#special-characters-and-linking"
+                                    >Special Characters and Linking</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#boilerplate-and-encoding"
+                                    >Boilerplate and Encoding</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#seo-and-social-sharing"
+                                    >SEO and Social Sharing</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#media-elements-and-optimization"
+                                    >Media Elements and Optimization</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#multimedia-integration"
+                                    >Multimedia Integration</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#target-attribute-types"
+                                    >Target Attribute Types</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#absolute-vs-relative-paths"
+                                    >Absolute vs. Relative Paths</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#link-states"
+                                    >Link States</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-                <details class="menu-nested-details">
-                    <summary>HTML Tables and Forms Review</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webreview.html#html-tables-and-forms-review">HTML Tables and Forms Review Overview</a></li>
-                        <li><a href="webreview.html#html-form-elements-and-attributes">HTML Form Elements and Attributes</a></li>
-                        <li><a href="webreview.html#working-with-html-table-elements-and-attributes">Working with HTML Table Elements and Attributes</a></li>
-                        <li><a href="webreview.html#working-with-html-tools">Working with HTML Tools</a></li>
-                    </ul>
-                </details>
+                    <details class="menu-nested-details">
+                        <summary>Semantic HTML Review</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a href="webreview.html#semantic-html-review"
+                                    >Semantic HTML Review Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#importance-of-semantic-html"
+                                    >Importance of Semantic HTML</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#semantic-html-elements"
+                                    >Semantic HTML Elements</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-                <details class="menu-nested-details">
-                    <summary>HTML Accessibility Review</summary>
-                    <ul class="menu-topic-list">
-                        <li><a href="webreview.html#html-accessibility-review">HTML Accessibility Review Overview</a></li>
-                        <li><a href="webreview.html#introduction-to-accessibility">Introduction to Accessibility</a></li>
-                        <li><a href="webreview.html#assistive-technology-for-accessibility">Assistive Technology for Accessibility</a></li>
-                        <li><a href="webreview.html#accessibility-auditing-tools">Accessibility Auditing Tools</a></li>
-                        <li><a href="webreview.html#accessibility-best-practices">Accessibility Best Practices</a></li>
-                        <li><a href="webreview.html#wai-aria-roles-and-attributes">WAI-ARIA, Roles, and Attributes</a></li>
-                    </ul>
-                </details>
-            </li>
+                    <details class="menu-nested-details">
+                        <summary>HTML Tables and Forms Review</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a
+                                    href="webreview.html#html-tables-and-forms-review"
+                                    >HTML Tables and Forms Review Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#html-form-elements-and-attributes"
+                                    >HTML Form Elements and Attributes</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#working-with-html-table-elements-and-attributes"
+                                    >Working with HTML Table Elements and
+                                    Attributes</a
+                                >
+                            </li>
+                            <li>
+                                <a href="webreview.html#working-with-html-tools"
+                                    >Working with HTML Tools</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
 
-            <li class="global-area-card">
-                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
-                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
-            </li>
+                    <details class="menu-nested-details">
+                        <summary>HTML Accessibility Review</summary>
+                        <ul class="menu-topic-list">
+                            <li>
+                                <a
+                                    href="webreview.html#html-accessibility-review"
+                                    >HTML Accessibility Review Overview</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#introduction-to-accessibility"
+                                    >Introduction to Accessibility</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#assistive-technology-for-accessibility"
+                                    >Assistive Technology for Accessibility</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#accessibility-auditing-tools"
+                                    >Accessibility Auditing Tools</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#accessibility-best-practices"
+                                    >Accessibility Best Practices</a
+                                >
+                            </li>
+                            <li>
+                                <a
+                                    href="webreview.html#wai-aria-roles-and-attributes"
+                                    >WAI-ARIA, Roles, and Attributes</a
+                                >
+                            </li>
+                        </ul>
+                    </details>
+                </li>
 
-            <li class="global-area-card">
-                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
-                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
-            </li>
+                <li class="global-area-card">
+                    <a
+                        href="computer-hardware-guide.html"
+                        class="global-area-link"
+                        >Computer Hardware Guide</a
+                    >
+                    <p class="global-area-note">
+                        Internal computer components, external peripherals, and
+                        component comparisons.
+                    </p>
+                </li>
 
-            <li class="global-area-card">
-                <a href="conversions.html" class="global-area-link">Number Conversions</a>
-                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
-            </li>
-        </ul>
-    </nav>
+                <li class="global-area-card">
+                    <a href="build-guide.html" class="global-area-link"
+                        >PC Build Guide</a
+                    >
+                    <p class="global-area-note">
+                        Component planning, workspace prep, step-by-step
+                        assembly, and post-build setup.
+                    </p>
+                </li>
 
-    <main>
-        <section class="card-section">
-            <h1><center>G1 TECH 101 FOUNDATION</center></h1>
-            <p>
-               <strong> <em>G1 TECH 101 FOUNDATION</em></strong> is an educational website that organizes web development and computer hardware fundamentals into five focused learning areas.
-            </p>
-            <p>
-                Choose any section below or open the <strong>Menu</strong> in the top right corner to start reading:
-            </p> 
+                <li class="global-area-card">
+                    <a href="conversions.html" class="global-area-link"
+                        >Number Conversions</a
+                    >
+                    <p class="global-area-note">
+                        Decimal, Binary arithmetic, Octal, and Hexadecimal
+                        conversion guides.
+                    </p>
+                </li>
+            </ul>
+        </nav>
 
-        
-            
-            
+        <main>
             <section class="card-section">
-                <h2>WEB RESPONSE COURSE &lt;/&gt;</h2>
+                <h1><center>G1 TECH 101 FOUNDATION</center></h1>
                 <p>
-                    The Web Response Course is a freeCodeCamp-based learning resource covering HTML and CSS theory in an organized and simplified presentation. It is an independent study reference and is not an official freeCodeCamp product.
+                    <strong> <em>G1 TECH 101 FOUNDATION</em></strong> is an
+                    educational website that organizes web development and
+                    computer hardware fundamentals into five focused learning
+                    areas.
                 </p>
                 <p>
-                    The current edition covers four complete HTML parts: Basic HTML, Semantic HTML, Forms and Tables, and Accessibility.
+                    Choose any section below or open the
+                    <strong>Menu</strong> in the top right corner to start
+                    reading:
                 </p>
-                <a href="webrespo.html" class="action-btn">Open Course</a>
-            </section>
-            <br>
-            
 
-            <section class="card-section">
-                <h2>WEB RESPONSE COURSE REVIEW</h2>
-                <p>
-                    The Web Response Course Review organizes the freeCodeCamp HTML review modules into a quick-study reference with interactive playgrounds covering Basic HTML Review, Semantic HTML Review, HTML Tables and Forms Review, and HTML Accessibility Review.
-                </p>
-                <a href="webreview.html" class="action-btn">Open Review</a>
-            </section>
-            <br>
-            
-    
-            <section class="card-section">
-                <h2>COMPUTER HARDWARE GUIDE</h2>
-                <p>
-                    The Computer Hardware Guide introduces what a computer does and breaks down the main internal components inside the case alongside external input, output, and storage peripherals.
-                </p>
-                <a href="computer-hardware-guide.html" class="action-btn">Open Guide</a>
-            </section>
-            <br>
-            
-    
-            <section class="card-section">
-                <h2>PC BUILD GUIDE</h2>
-                <p>
-                    The PC Build Guide walks through planning a balanced hardware configuration, preparing a static-safe workspace, assembling parts step by step, setting up BIOS and Windows, and adding protective accessories.
-                </p>
-                <a href="build-guide.html" class="action-btn">Open Guide</a>
-            </section>
-            <br>
-            
-    
-            <section class="card-section">
-                <h2>NUMBER CONVERSIONS</h2>
-                <p>
-                    The Number Conversions guide explains how computers represent values using Decimal (Base-10), Binary (Base-2), Octal (Base-8), and Hexadecimal (Base-16), complete with binary arithmetic rules and a 0&ndash;15 reference table.
-                </p>
-                <a href="conversions.html" class="action-btn">Open Guide</a>       
-            </section>
-        
-        </section>
-    </main>
+                <section class="card-section">
+                    <h2>WEB RESPONSE COURSE &lt;/&gt;</h2>
+                    <p>
+                        The Web Response Course is a freeCodeCamp-based learning
+                        resource covering HTML and CSS theory in an organized
+                        and simplified presentation. It is an independent study
+                        reference and is not an official freeCodeCamp product.
+                    </p>
+                    <p>
+                        The current edition covers four complete HTML parts:
+                        Basic HTML, Semantic HTML, Forms and Tables, and
+                        Accessibility.
+                    </p>
+                    <a href="webrespo.html" class="action-btn">Open Course</a>
+                </section>
+                <br />
 
-    <footer class="site-footer">
-        <p>G1 TECH 101 FOUNDATION &mdash; Educational Learning Resource</p>
-    </footer>
-</body>
+                <section class="card-section">
+                    <h2>WEB RESPONSE COURSE REVIEW</h2>
+                    <p>
+                        The Web Response Course Review organizes the
+                        freeCodeCamp HTML review modules into a quick-study
+                        reference with interactive playgrounds covering Basic
+                        HTML Review, Semantic HTML Review, HTML Tables and Forms
+                        Review, and HTML Accessibility Review.
+                    </p>
+                    <a href="webreview.html" class="action-btn">Open Review</a>
+                </section>
+                <br />
+
+                <section class="card-section">
+                    <h2>COMPUTER HARDWARE GUIDE</h2>
+                    <p>
+                        The Computer Hardware Guide introduces what a computer
+                        does and breaks down the main internal components inside
+                        the case alongside external input, output, and storage
+                        peripherals.
+                    </p>
+                    <a href="computer-hardware-guide.html" class="action-btn"
+                        >Open Guide</a
+                    >
+                </section>
+                <br />
+
+                <section class="card-section">
+                    <h2>PC BUILD GUIDE</h2>
+                    <p>
+                        The PC Build Guide walks through planning a balanced
+                        hardware configuration, preparing a static-safe
+                        workspace, assembling parts step by step, setting up
+                        BIOS and Windows, and adding protective accessories.
+                    </p>
+                    <a href="build-guide.html" class="action-btn">Open Guide</a>
+                </section>
+                <br />
+
+                <section class="card-section">
+                    <h2>NUMBER CONVERSIONS</h2>
+                    <p>
+                        The Number Conversions guide explains how computers
+                        represent values using Decimal (Base-10), Binary
+                        (Base-2), Octal (Base-8), and Hexadecimal (Base-16),
+                        complete with binary arithmetic rules and a 0&ndash;15
+                        reference table.
+                    </p>
+                    <a href="conversions.html" class="action-btn">Open Guide</a>
+                </section>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>G1 TECH 101 FOUNDATION &mdash; Educational Learning Resource</p>
+        </footer>
+    </body>
 </html>
