@@ -1,0 +1,697 @@
+﻿Skip to content
+
+
+
+
+Menu
+Profile
+Responsive Web Design Certification
+Continue Learning
+This course teaches the fundamentals of HTML and CSS, including modern layout, design, accessibility, and responsive web development. You'll build practical projects and gain the skills to create professional, user-friendly webpages.
+
+
+To earn your Responsive Web Design Certification:
+
+
+- Complete the five required projects to qualify for the certification exam.
+
+
+- Pass the Responsive Web Design Certification exam.
+
+
+Courses
+Submit search terms
+Search lessons in the curriculum
+
+
+HTML
+251 of 302 steps complete
+
+
+Computers
+7 of 16 steps complete
+
+
+CSS
+0 of 1234 steps complete
+
+
+Basic CSS
+0 of 122 steps complete
+
+
+What Is CSS?, Not started
+Theory
+Not Passed
+What Is CSS, and What Is Its Role on the Web?
+Not Passed
+What Is the Basic Anatomy of a CSS Rule?
+Not Passed
+What Is the Meta Viewport Element Used For?
+Not Passed
+What Are Some Default Browser Styles Applied to HTML?
+Not Passed
+What Are Inline, Internal, and External CSS, and When Should You Use Each One?
+Not Passed
+How Do Width and Height Work?
+Not Passed
+What Are the Different Types of CSS Combinators?
+Not Passed
+What Is the Difference Between Inline and Block-Level Elements in CSS?
+Not Passed
+How Does Inline-Block Work, and How Does It Differ from Inline and Block Elements?
+Not Passed
+What Are Margins and Padding, and How Do They Work?
+
+
+Design a Cafe Menu, Not started
+Workshop
+Design a Business Card, Not started
+Lab
+
+
+CSS Specificity, the Cascade Algorithm, and Inheritance, Not started
+Theory
+Not Passed
+What Is CSS Specificity, and the Specificity for Inline, Internal, and External CSS?
+Not Passed
+What Is the Universal Selector, and What Is Its Specificity?
+Not Passed
+What Is the Specificity for Type Selectors?
+Not Passed
+What Is the Specificity for Class Selectors?
+Not Passed
+What Is the Specificity for ID Selectors?
+Not Passed
+What Is the important Keyword, and What Are the Best Practices for Using It?
+Not Passed
+How Does the Cascade Algorithm Work at a High Level?
+Not Passed
+How Does Inheritance Work with CSS at a High Level?
+CSS Fundamentals Review, Not started
+Review
+CSS Fundamentals Quiz, Not started
+Quiz
+
+
+Styling Lists and Links, Not started
+Theory
+Not Passed
+How Do You Space List Items Using margin or line-height?
+Not Passed
+How Do the Different list-style Properties Work?
+Not Passed
+Why Are Default Link Styles Important for Usability on the Web?
+Not Passed
+How Do You Style the Different Link States?
+Build a Stylized To-Do List, Not started
+Lab
+
+
+Working with Backgrounds and Borders, Not started
+Theory
+Not Passed
+How Do Background Image Size, Repeat, Position, and Attachment Work?
+Not Passed
+What Is a Background Gradient, and How Does It Work?
+Not Passed
+What Are Some Accessibility Considerations for Backgrounds?
+Not Passed
+What Are the Different Ways You Can Add Borders Around Images?
+Design a Blog Post Card, Not started
+Lab
+Lists, Links, Backgrounds and Borders Review, Not started
+Review
+CSS Backgrounds and Borders Quiz, Not started
+Quiz
+
+
+Design
+0 of 23 steps complete
+
+
+User Interface Design Fundamentals, Not started
+Theory
+Not Passed
+What Are Common Design Terms to Help You Communicate with Designers?
+Not Passed
+How Do You Create Good Background and Foreground Contrast in Your Designs?
+Not Passed
+What Is the Importance of Good Visual Hierarchy in Design?
+Not Passed
+How Does Scale Work in Design?
+Not Passed
+How Does Alignment Work in Design?
+Not Passed
+What Is the Importance of Whitespace in Design?
+Not Passed
+What Are Best Practices for Working with Images in Your Designs?
+Not Passed
+What Is Progressive Enhancement?
+
+
+User-Centered Design, Not started
+Theory
+Not Passed
+What Is User-Centered Design?
+Not Passed
+What Are User Requirements, User Research, and Testing?
+Not Passed
+What Are Best Practices for Designing a Dark Mode Feature?
+Not Passed
+What Are Best Practices for Designing Breadcrumbs?
+Not Passed
+What Are Best Practices for Designing Cards?
+Not Passed
+What Are Best Practices for Designing Infinite Scrolls?
+Not Passed
+What Are Best Practices for Designing Modal Dialogs?
+Not Passed
+What Are Best Practices for Progress Indication on Forms, Registration, and Setup?
+Not Passed
+What Are Best Practices for Designing Shopping Carts?
+Not Passed
+What Is Progressive Disclosure?
+Not Passed
+What Is Deferred and Lazy Registration?
+
+
+Common Design Tools, Not started
+Theory
+Not Passed
+What Are Design Briefs and How Do Developers Work with Them?
+Not Passed
+What Are Some Common Tools Developers Should Know About That Are Used by Designers in the Industry?
+Design Fundamentals Review, Not started
+Review
+Design Fundamentals Quiz, Not started
+Quiz
+
+
+Absolute and Relative Units
+0 of 8 steps complete
+
+
+Working with Relative and Absolute Units, Not started
+Theory
+Not Passed
+What Are Absolute Units in CSS, and When Should You Use Them?
+Not Passed
+What Are Percentages in CSS, and When Should You Use Them?
+Not Passed
+What Are ems and rems in CSS, and When Should You Use Them?
+Not Passed
+What Are vh and vw Units, and When Should You Use Them?
+Not Passed
+What Is the calc() Function, and How Does It Work?
+Build an Event Flyer Page, Not started
+Lab
+CSS Relative and Absolute Units Review, Not started
+Review
+CSS Relative and Absolute Units Quiz, Not started
+Quiz
+
+
+Pseudo Classes and Elements
+0 of 74 steps complete
+
+
+Working with Pseudo-Classes and Pseudo-Elements in CSS, Not started
+Theory
+Not Passed
+What Are Pseudo-classes, and How Do They Work?
+Not Passed
+What Are Examples of Element User Action Pseudo-classes?
+Not Passed
+What Are Examples of Input Pseudo-classes?
+Not Passed
+What Are Examples of Location Pseudo-classes?
+Not Passed
+What Are Examples of Tree-structural Pseudo-classes?
+Not Passed
+What Are Examples of Functional Pseudo-classes?
+Not Passed
+What Are Pseudo-elements, and How Do They Work?
+
+
+Design a Greeting Card, Not started
+Workshop
+
+
+Design a Parent Teacher Conference Form, Not started
+Workshop
+Build a Job Application Form, Not started
+Lab
+CSS Pseudo-classes Review, Not started
+Review
+CSS Pseudo-classes Quiz, Not started
+Quiz
+
+
+Colors
+0 of 98 steps complete
+
+
+Working with Colors in CSS, Not started
+Theory
+Not Passed
+What Is Color Theory in Design?
+Not Passed
+What Are Named Colors in CSS, and When to Use Them?
+Not Passed
+What Is the RGB Color Model, and How Does the RGB Function Work in CSS?
+Not Passed
+What Is the HSL Color Model, and How Does the HSL Function Work in CSS?
+Not Passed
+What Are Hex Codes, and How Do They Work in CSS?
+Not Passed
+What Are Linear and Radial Gradients, and How Do They Work in CSS?
+
+
+Build a Set of Colored Markers, Not started
+Workshop
+Design a Set of Colored Boxes, Not started
+Lab
+CSS Colors Review, Not started
+Review
+CSS Colors Quiz, Not started
+Quiz
+
+
+Styling Forms
+0 of 84 steps complete
+
+
+Best Practices for Styling Forms, Not started
+Theory
+Not Passed
+What Are Some Best Practices for Styling Text Inputs?
+Not Passed
+When Should You Use appearance: none to Deal with Issues Styling Search Inputs and Checkboxes?
+Not Passed
+What Are Common Issues When Styling Special Input Elements?
+
+
+Design a Registration Form, Not started
+Workshop
+Design a Contact Form, Not started
+Lab
+
+
+Build a Game Settings Panel, Not started
+Workshop
+Design a Feature Selection Page, Not started
+Lab
+Styling Forms Review, Not started
+Review
+Styling Forms Quiz, Not started
+Quiz
+
+
+The Box Model
+0 of 54 steps complete
+
+
+Working with CSS Transforms, Overflow, and Filters, Not started
+Theory
+Not Passed
+What Is Overflow in CSS, and How Does It Work?
+Not Passed
+What Is the CSS Transform Property, and How Does It Work?
+Not Passed
+What Is the CSS Box Model, and How Does It Work?
+Not Passed
+What Is Margin Collapsing, and How Does It Work?
+Not Passed
+What Is the Difference Between content-box and border-box?
+Not Passed
+What Is a CSS Reset, and What Are Some Common Examples?
+Not Passed
+What Is the CSS Filter Property, and What Are Common Examples?
+
+
+Design a Rothko Painting, Not started
+Workshop
+Build a Confidential Email Page, Not started
+Lab
+CSS Layouts and Effects Review, Not started
+Review
+CSS Layout and Effects Quiz, Not started
+Quiz
+
+
+Flexbox
+0 of 70 steps complete
+
+
+Working with CSS Flexbox, Not started
+Theory
+Not Passed
+What Is CSS Flexbox, and When Should You Use It?
+Not Passed
+What Are Some Common Flex Properties, and How Do They Work?
+
+
+Build a Flexbox Photo Gallery, Not started
+Workshop
+
+
+Design a Set of Colorful Boxes, Not started
+Workshop
+Design a Pricing Plans Layout Page, Not started
+Lab
+CSS Flexbox Review, Not started
+Review
+CSS Flexbox Quiz, Not started
+Quiz
+Build a Page of Playing Cards, Not started
+Certification Project
+
+
+Typography
+0 of 78 steps complete
+
+
+Working with CSS Fonts, Not started
+Theory
+Not Passed
+What Are the Fundamentals of Typography?
+Not Passed
+What Are Some Best Practices for Working with Typography in Your Designs?
+Not Passed
+What Are Font Families and How Do They Work?
+Not Passed
+What Are Web Safe Fonts?
+Not Passed
+What Is the @font-face At-Rule, and How Does It Work?
+Not Passed
+How Do You Work with External Fonts Like Font Squirrel and Google Fonts?
+Not Passed
+What Is the text-shadow Property, and How Does It Work?
+
+
+Build a Nutritional Label, Not started
+Workshop
+Build a Newspaper Article, Not started
+Lab
+CSS Typography Review, Not started
+Review
+CSS Typography Quiz, Not started
+Quiz
+
+
+Accessibility
+0 of 72 steps complete
+
+
+Best Practices for Accessibility and CSS, Not started
+Theory
+Not Passed
+What Are Some Tools to Check for Good Color Contrast on Sites?
+Not Passed
+What Are Best Practices for Hiding Content So It Doesn't Become Inaccessible?
+
+
+Build a Quiz Webpage, Not started
+Workshop
+Build a Tribute Page, Not started
+Lab
+CSS Accessibility Review, Not started
+Review
+CSS Accessibility Quiz, Not started
+Quiz
+
+
+Positioning
+0 of 88 steps complete
+
+
+Understanding How to Work with Floats and Positioning in CSS, Not started
+Theory
+Not Passed
+What Are Common Use Cases for Using Floats, and How Do They Work?
+Not Passed
+What Is Relative Positioning, and How Does This Differ from the Default Static Positioning?
+Not Passed
+What Is Absolute Positioning, and How Does It Work?
+Not Passed
+What Is Fixed and Sticky Positioning, and How Does It Differ from Absolute Positioning?
+Not Passed
+What Is the Z-Index Property, and How Does It Work to Control the Stacking of Positioned Elements?
+
+
+Build a Cat Painting, Not started
+Workshop
+Build a House Painting, Not started
+Lab
+CSS Positioning Review, Not started
+Review
+CSS Positioning Quiz, Not started
+Quiz
+
+
+Attribute Selectors
+0 of 71 steps complete
+
+
+Working with Attribute Selectors, Not started
+Theory
+Not Passed
+What Is the Attribute Selector, and How Can It Be Used to Target Links with the href and title Attributes?
+Not Passed
+How to Use the Attribute Selector to Target Elements with the lang and data-lang Attributes?
+Not Passed
+How to Use the Attribute Selector to Target Ordered List Elements with the type Attribute?
+
+
+Build a Balance Sheet, Not started
+Workshop
+CSS Attribute Selectors Review, Not started
+Review
+CSS Attribute Selectors Quiz, Not started
+Quiz
+Build a Book Inventory App, Not started
+Certification Project
+
+
+Responsive Design
+0 of 37 steps complete
+
+
+Best Practices for Responsive Web Design, Not started
+Theory
+Not Passed
+What Is Responsive Web Design, and What Is Its Relationship to Tools Like CSS Grid and Flexbox?
+Not Passed
+How Do Media Queries Work, and What Are Some Common Media Types and Features?
+Not Passed
+What Are Media Breakpoints, and What Are Common Breakpoints in Modern Design?
+Not Passed
+What Is the Mobile First Approach in Responsive Web Design?
+
+
+Design a Piano, Not started
+Workshop
+Responsive Web Design Review, Not started
+Review
+Responsive Web Design Quiz, Not started
+Quiz
+Build a Technical Documentation Page, Not started
+Certification Project
+
+
+Variables
+0 of 120 steps complete
+
+
+Working with CSS Variables, Not started
+Theory
+Not Passed
+What Are CSS Custom Properties, and How Do They Work?
+Not Passed
+What Is the @property Rule, and How Does It Work with Fallbacks?
+
+
+Build a City Skyline, Not started
+Workshop
+Build an Availability Table, Not started
+Lab
+CSS Variables Review, Not started
+Review
+CSS Variables Quiz, Not started
+Quiz
+
+
+Grid
+0 of 91 steps complete
+
+
+Working with CSS Grid, Not started
+Theory
+Not Passed
+What Is CSS Grid, and How Does It Differ from Flexbox?
+Not Passed
+How Can You Create Flexible Grids with the fr Unit?
+Not Passed
+How Can You Create Gaps Between Tracks in a Grid?
+Not Passed
+How Can You Repeat Track Listings in a Grid Layout?
+Not Passed
+What Is the Difference Between an Implicit and Explicit Grid?
+Not Passed
+What Is the minmax() Function and How Does It Work?
+Not Passed
+How Do the grid-column and grid-row Properties Work?
+Not Passed
+How Can You Position Items on the Grid Using the grid-template-areas Property?
+
+
+Build a Magazine, Not started
+Workshop
+Design a Newspaper Layout, Not started
+Lab
+
+
+Debugging CSS, Not started
+Theory
+CSS Grid Review, Not started
+Review
+CSS Grid Quiz, Not started
+Quiz
+Build a Product Landing Page, Not started
+Certification Project
+
+
+Animations
+0 of 139 steps complete
+
+
+Animations and Accessibility, Not started
+Theory
+Not Passed
+What Are CSS Animations, and How Do They Work?
+Not Passed
+What Are Accessibility Concerns Around Using Animations, and How Can prefers-reduced-motion Help?
+
+
+Build an Animated Ferris Wheel, Not started
+Workshop
+Build a Moon Orbit, Not started
+Lab
+
+
+Build a Flappy Penguin, Not started
+Workshop
+Build a Personal Portfolio, Not started
+Lab
+CSS Animations Review, Not started
+Review
+CSS Animations Quiz, Not started
+Quiz
+CSS Review, Not started
+Review
+Responsive Web Design Certification Exam
+Exam
+Browse our other free certifications
+Recommended curriculum:
+Responsive Web Design Certification
+JavaScript Certification
+Front-End Development Libraries Certification
+Python Certification
+Relational Databases Certification
+Back-End Development and APIs Certification
+Certified Full-Stack Developer Curriculum
+Try the coding challenge of the day:
+Go to Today's Challenge
+Go to Daily Coding Challenge Archive
+Learn English for Developers:
+A
+2
+E
+N
+A2 English for Developers Certification (Beta)
+B
+1
+E
+N
+B1 English for Developers Certification (Beta)
+Learn Professional Spanish:
+A
+1
+E
+S
+A1 Professional Spanish Certification (Beta)
+Learn Professional Chinese:
+A
+1
+Z
+H
+A1 Professional Chinese Certification (Beta)
+Prepare for the developer interview job search:
+The Odin Project - freeCodeCamp Remix
+Coding Interview Prep
+Project Euler
+Rosetta Code
+Professional certifications:
+Free Foundational C# with Microsoft Certification
+Looking for older coursework? Check out our archive page.
+
+
+freeCodeCamp is a donor-supported tax-exempt 501(c)(3) charitable organization (United States Federal Tax Identification Number: 82-0779546).
+
+
+Our mission: to help people learn to code for free. We accomplish this by creating thousands of videos, articles, and interactive coding lessons - all freely available to the public.
+
+
+Donations to freeCodeCamp go toward our education initiatives, and help pay for servers, services, and staff.
+
+
+You can make a tax-deductible donation here.
+
+
+Trending Guides
+REST APIs
+Clean Code
+TypeScript
+JavaScript
+AI Chatbots
+Command Line
+GraphQL APIs
+CSS Transforms
+Access Control
+REST API Design
+PHP
+Java
+Linux
+React
+CI/CD
+Docker
+Golang
+Python
+Node.js
+Todo APIs
+JavaScript Classes
+Front-End Libraries
+Express and Node.js
+Python Code Examples
+Clustering in Python
+Software Architecture
+Programming Fundamentals
+Coding Career Preparation
+Full-Stack Developer Guide
+Python for JavaScript Devs
+Mobile App
+Download on the App Store
+Get it on Google Play
+Our Charity
+About
+Alumni Network
+Open Source
+Shop
+Support
+Sponsors
+Academic Honesty
+Code of Conduct
+Privacy Policy
+Terms of Service
+Copyright Policy
