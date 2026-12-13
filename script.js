@@ -23,6 +23,94 @@
         }, 20);
     }
 
+    function prepareAccordionPanel(panel) {
+        if (!panel) {
+            return null;
+        }
+        if (!panel.dataset.accordionReady) {
+            const inner = document.createElement('div');
+            inner.className = 'accordion-inner';
+            while (panel.firstChild) {
+                inner.appendChild(panel.firstChild);
+            }
+            panel.appendChild(inner);
+            panel.removeAttribute('hidden');
+            panel.dataset.accordionReady = 'true';
+        }
+        return panel;
+    }
+
+    function setAccordionState(btn, expanded) {
+        if (!btn) {
+            return;
+        }
+        const targetId = btn.getAttribute('aria-controls');
+        const panel = targetId ? document.getElementById(targetId) : null;
+        btn.setAttribute('aria-expanded', String(expanded));
+        if (panel) {
+            if (!expanded && !panel.dataset.accordionReady) {
+                panel.setAttribute('hidden', '');
+                panel.setAttribute('aria-hidden', 'true');
+                if ('inert' in panel) {
+                    panel.inert = true;
+                }
+                return;
+            }
+            const needsInitialOpenTransition = expanded && !panel.dataset.accordionReady;
+            prepareAccordionPanel(panel);
+            if (needsInitialOpenTransition) {
+                panel.setAttribute('data-open', 'false');
+                void panel.offsetHeight;
+            }
+            panel.setAttribute('data-open', expanded ? 'true' : 'false');
+            panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+            if ('inert' in panel) {
+                panel.inert = !expanded;
+            }
+        }
+    }
+
+    function copyTextToClipboard(text, buttonEl, fallbackSelectEl) {
+        const originalLabel = buttonEl.dataset.originalLabel || buttonEl.textContent || 'Copy';
+        buttonEl.dataset.originalLabel = originalLabel;
+
+        function confirmCopied() {
+            buttonEl.textContent = 'Copied!';
+            window.setTimeout(function () {
+                buttonEl.textContent = originalLabel;
+            }, 1500);
+        }
+
+        function legacyCopy() {
+            if (fallbackSelectEl && typeof fallbackSelectEl.select === 'function') {
+                fallbackSelectEl.select();
+                document.execCommand('copy');
+                confirmCopied();
+                return;
+            }
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.top = '-9999px';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                confirmCopied();
+            } finally {
+                document.body.removeChild(temp);
+            }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(confirmCopied).catch(legacyCopy);
+        } else {
+            legacyCopy();
+        }
+    }
+
     /* ----------------------------------------------------------------------
        1. GLOBAL MENU DRAWER ACCESSIBILITY & AUTO-DISMISS
        ---------------------------------------------------------------------- */
@@ -45,10 +133,10 @@
                 closedByNavigation = false;
                 const closeBtn = menuDrawer.querySelector('.close-btn');
                 if (closeBtn) {
-                    closeBtn.focus();
+                    closeBtn.focus({ preventScroll: true });
                 }
             } else if (!closedByNavigation) {
-                menuBtn.focus();
+                menuBtn.focus({ preventScroll: true });
             }
         });
 
@@ -57,24 +145,14 @@
         );
 
         menuToggleButtons.forEach(function (btn) {
-            const targetId = btn.getAttribute('aria-controls');
-            const panel = targetId ? document.getElementById(targetId) : null;
-            btn.setAttribute('aria-expanded', 'false');
-            if (panel) {
-                panel.hidden = true;
-            }
+            setAccordionState(btn, false);
         });
 
         menuDrawer.addEventListener('click', function (event) {
             const toggleBtn = event.target.closest('.menu-toggle-btn[aria-expanded][aria-controls]');
             if (toggleBtn && menuDrawer.contains(toggleBtn)) {
-                const targetId = toggleBtn.getAttribute('aria-controls');
-                const panel = targetId ? document.getElementById(targetId) : null;
-                if (panel) {
-                    const nextExpanded = toggleBtn.getAttribute('aria-expanded') !== 'true';
-                    toggleBtn.setAttribute('aria-expanded', String(nextExpanded));
-                    panel.hidden = !nextExpanded;
-                }
+                const nextExpanded = toggleBtn.getAttribute('aria-expanded') !== 'true';
+                setAccordionState(toggleBtn, nextExpanded);
                 return;
             }
 
@@ -84,6 +162,29 @@
             }
             closedByNavigation = true;
             menuDrawer.hidePopover();
+
+            if (link.hash) {
+                const targetId = decodeURIComponent(link.hash.slice(1));
+                const linkPath = link.pathname.split('/').pop() || 'index.html';
+                const currPath = window.location.pathname.split('/').pop() || 'index.html';
+                if (linkPath === currPath) {
+                    const targetEl = document.getElementById(targetId);
+                    if (targetEl) {
+                        event.preventDefault();
+                        window.requestAnimationFrame(function () {
+                            targetEl.scrollIntoView({
+                                behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                                block: 'start'
+                            });
+                            try {
+                                history.pushState(null, '', '#' + targetId);
+                            } catch (e) {
+                                /* ignore history errors */
+                            }
+                        });
+                    }
+                }
+            }
         });
 
         /* Highlight current page or hash target in menu on load */
@@ -117,15 +218,10 @@
         const partDetails = Array.from(toc.querySelectorAll('.toc-details'));
         const theoryItems = Array.from(toc.querySelectorAll('.toc-theory-list > li'));
 
-        /* Collapse all panels on initial load */
+        /* Collapse all panels on initial load with smooth grid-row accordion wrapper */
         if (isThreeLevelAccordion) {
             toggleButtons.forEach(function (btn) {
-                const targetId = btn.getAttribute('aria-controls');
-                const panel = targetId ? document.getElementById(targetId) : null;
-                btn.setAttribute('aria-expanded', 'false');
-                if (panel) {
-                    panel.hidden = true;
-                }
+                setAccordionState(btn, false);
             });
         } else {
             partDetails.forEach(function (detail) {
@@ -146,6 +242,8 @@
         filterInput.id = 'toc-filter';
         filterInput.type = 'search';
         filterInput.className = 'toc-filter-input';
+        filterInput.autocomplete = 'off';
+        filterInput.value = '';
         filterInput.placeholder = 'Filter topics (e.g., ARIA, flexbox, grid, meta)...';
 
         const toggleAllBtn = document.createElement('button');
@@ -157,12 +255,7 @@
         statusText.setAttribute('aria-live', 'polite');
 
         function setPanelState(btn, expanded) {
-            const targetId = btn.getAttribute('aria-controls');
-            const panel = targetId ? document.getElementById(targetId) : null;
-            btn.setAttribute('aria-expanded', String(expanded));
-            if (panel) {
-                panel.hidden = !expanded;
-            }
+            setAccordionState(btn, expanded);
         }
 
         function updateToggleButtonLabel() {
@@ -551,14 +644,15 @@
     }
 
     /* ----------------------------------------------------------------------
-       5. BACK-TO-TOP BUTTON FOR LONG PAGES
+       5. BACK-TO-TOC / TOP BUTTON FOR LONG PAGES
        ---------------------------------------------------------------------- */
     function initBackToTop() {
+        const toc = document.getElementById('course-toc');
         const backBtn = document.createElement('button');
         backBtn.type = 'button';
         backBtn.className = 'back-to-top-btn';
-        backBtn.textContent = '\u2191 Top';
-        backBtn.setAttribute('aria-label', 'Scroll back to top');
+        backBtn.textContent = toc ? '\u2191 Back to TOC' : '\u2191 Top';
+        backBtn.setAttribute('aria-label', toc ? 'Back to Table of Contents' : 'Scroll back to top');
 
         document.body.appendChild(backBtn);
 
@@ -570,14 +664,24 @@
         }
 
         backBtn.addEventListener('click', function () {
-            window.scrollTo({
-                top: 0,
-                behavior: prefersReducedMotion ? 'auto' : 'smooth'
-            });
-            const firstHeading = document.querySelector('main h1');
-            if (firstHeading) {
-                firstHeading.setAttribute('tabindex', '-1');
-                firstHeading.focus({ preventScroll: true });
+            if (toc) {
+                toc.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'start'
+                });
+                const tocHeading = toc.querySelector('h2') || toc;
+                tocHeading.setAttribute('tabindex', '-1');
+                tocHeading.focus({ preventScroll: true });
+            } else {
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
+                const firstHeading = document.querySelector('main h1');
+                if (firstHeading) {
+                    firstHeading.setAttribute('tabindex', '-1');
+                    firstHeading.focus({ preventScroll: true });
+                }
             }
         });
 
@@ -1041,22 +1145,38 @@
         const rawJs = options.js || '';
         const hasScripts = Boolean(options.hasScripts);
         const playgroundId = options.playgroundId || 'pg-0';
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
-        const baseCss =
-            '*, *::before, *::after { box-sizing: border-box; }\n' +
-            'html, body { background: #ffffff; color: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }\n' +
-            'body { margin: 0; padding: 14px; overflow-wrap: break-word; }\n' +
-            'img, video, audio, iframe, svg { max-width: 100%; }\n' +
-            'img, video { height: auto; }\n' +
-            'table { border-collapse: collapse; margin: 0.4rem 0; }\n' +
-            'th, td { border: 1px solid #94a3b8; padding: 0.4rem 0.65rem; text-align: left; }\n' +
-            'caption { font-weight: 700; margin-bottom: 0.35rem; text-align: left; }\n' +
-            'fieldset { border: 1px solid #94a3b8; border-radius: 4px; padding: 0.65rem 0.85rem; margin: 0 0 0.75rem 0; }\n' +
-            'legend { font-weight: 600; padding: 0 0.35rem; }\n' +
-            'pre { background: #f1f5f9; padding: 0.65rem; border-radius: 4px; overflow-x: auto; }\n' +
-            'blockquote { border-left: 3px solid #cbd5e1; margin: 0.5rem 0; padding-left: 0.85rem; color: #334155; }\n' +
-            'figure { margin: 0.5rem 0; }\n' +
-            'figcaption { margin-top: 0.35rem; font-size: 0.92rem; color: #334155; }';
+        const baseCss = isDark
+            ? '*, *::before, *::after { box-sizing: border-box; }\n' +
+              'html, body { background: #060d18; color: #e2e8f0; color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }\n' +
+              'body { margin: 0; padding: 14px; overflow-wrap: break-word; }\n' +
+              'a { color: #bfdbfe; }\n' +
+              'img, video, audio, iframe, svg { max-width: 100%; }\n' +
+              'img, video { height: auto; }\n' +
+              'table { border-collapse: collapse; margin: 0.4rem 0; }\n' +
+              'th, td { border: 1px solid #1a3561; padding: 0.4rem 0.65rem; text-align: left; }\n' +
+              'caption { font-weight: 700; margin-bottom: 0.35rem; text-align: left; color: #f8fafc; }\n' +
+              'fieldset { border: 1px solid #1a3561; border-radius: 4px; padding: 0.65rem 0.85rem; margin: 0 0 0.75rem 0; }\n' +
+              'legend { font-weight: 600; padding: 0 0.35rem; color: #f8fafc; }\n' +
+              'pre { background: #0d1a30; color: #e2e8f0; padding: 0.65rem; border-radius: 4px; overflow-x: auto; }\n' +
+              'blockquote { border-left: 3px solid #1a3561; margin: 0.5rem 0; padding-left: 0.85rem; color: #cbd5e1; }\n' +
+              'figure { margin: 0.5rem 0; }\n' +
+              'figcaption { margin-top: 0.35rem; font-size: 0.92rem; color: #cbd5e1; }'
+            : '*, *::before, *::after { box-sizing: border-box; }\n' +
+              'html, body { background: #ffffff; color: #0f172a; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }\n' +
+              'body { margin: 0; padding: 14px; overflow-wrap: break-word; }\n' +
+              'img, video, audio, iframe, svg { max-width: 100%; }\n' +
+              'img, video { height: auto; }\n' +
+              'table { border-collapse: collapse; margin: 0.4rem 0; }\n' +
+              'th, td { border: 1px solid #94a3b8; padding: 0.4rem 0.65rem; text-align: left; }\n' +
+              'caption { font-weight: 700; margin-bottom: 0.35rem; text-align: left; }\n' +
+              'fieldset { border: 1px solid #94a3b8; border-radius: 4px; padding: 0.65rem 0.85rem; margin: 0 0 0.75rem 0; }\n' +
+              'legend { font-weight: 600; padding: 0 0.35rem; }\n' +
+              'pre { background: #f1f5f9; padding: 0.65rem; border-radius: 4px; overflow-x: auto; }\n' +
+              'blockquote { border-left: 3px solid #cbd5e1; margin: 0.5rem 0; padding-left: 0.85rem; color: #334155; }\n' +
+              'figure { margin: 0.5rem 0; }\n' +
+              'figcaption { margin-top: 0.35rem; font-size: 0.92rem; color: #334155; }';
 
         const baseStyleTag = '<style data-g1-preview-base>\n' + baseCss + '\n</style>';
         const safeUserCss = rawCss.replace(/<\/style>/gi, '<\\/style>');
@@ -1188,24 +1308,88 @@
             const defaultTabAttr = (container.getAttribute('data-default-tab') || '').trim().toLowerCase();
             let activeRole = editors[defaultTabAttr] ? defaultTabAttr : editorOrder[0];
             let hasExecuted = false;
+            let lastRenderedSignature = null;
+            let isPlaygroundOpen = false;
+            let hasSyncedEditorVisuals = false;
+
+            /* Minimize entire playground (both code editor and live output) by default */
+            container.classList.add('is-playground-collapsed');
 
             /* Top Toolbar */
             const topbar = document.createElement('div');
             topbar.className = 'playground-topbar';
 
-            const tabsWrap = document.createElement('div');
-            tabsWrap.className = 'playground-tabs';
+            const topbarLeft = document.createElement('div');
+            topbarLeft.className = 'playground-topbar-left';
 
-            const tabButtons = {};
+            const badge = document.createElement('span');
+            badge.className = 'playground-mode-badge';
             if (editorOrder.length === 1) {
                 const singleMeta = roleMeta[editorOrder[0]] || { label: 'CODE' };
-                const badge = document.createElement('span');
-                badge.className = 'playground-mode-badge';
                 badge.textContent = singleMeta.label + ' Playground';
-                tabsWrap.appendChild(badge);
             } else {
+                badge.textContent = editorOrder.map(function (role) {
+                    return roleMeta[role].label;
+                }).join(' + ') + ' Playground';
+            }
+
+            const playgroundBodyId = playgroundId + '-body';
+            const playgroundToggleBtn = document.createElement('button');
+            playgroundToggleBtn.type = 'button';
+            playgroundToggleBtn.className = 'pg-code-toggle-btn pg-playground-toggle-btn';
+            playgroundToggleBtn.textContent = 'SHOW CODE \u2193';
+            playgroundToggleBtn.setAttribute('aria-expanded', 'false');
+            playgroundToggleBtn.setAttribute('aria-controls', playgroundBodyId);
+            playgroundToggleBtn.title = 'Show or hide code and live output';
+
+            topbarLeft.appendChild(badge);
+            topbar.appendChild(topbarLeft);
+            topbar.appendChild(playgroundToggleBtn);
+
+            const actionsWrap = document.createElement('div');
+            actionsWrap.className = 'playground-actions';
+
+            const runBtn = document.createElement('button');
+            runBtn.type = 'button';
+            runBtn.className = 'pg-btn pg-btn-run';
+            runBtn.textContent = 'Run';
+            runBtn.title = 'Run code (Ctrl+Enter)';
+
+            const resetBtn = document.createElement('button');
+            resetBtn.type = 'button';
+            resetBtn.className = 'pg-btn pg-btn-reset';
+            resetBtn.textContent = 'Reset';
+            resetBtn.title = 'Restore original code and output';
+
+            actionsWrap.appendChild(runBtn);
+            actionsWrap.appendChild(resetBtn);
+
+            /* Smooth Collapse Wrapper around BOTH Editor and Live Output */
+            const playgroundCollapse = document.createElement('div');
+            playgroundCollapse.className = 'playground-collapse';
+            playgroundCollapse.id = playgroundBodyId;
+            playgroundCollapse.setAttribute('aria-hidden', 'true');
+            if ('inert' in playgroundCollapse) {
+                playgroundCollapse.inert = true;
+            }
+
+            const playgroundInner = document.createElement('div');
+            playgroundInner.className = 'playground-collapse-inner';
+
+            /* Workspace */
+            const workspace = document.createElement('div');
+            workspace.className = 'playground-workspace';
+
+            const editorPane = document.createElement('div');
+            editorPane.className = 'playground-pane playground-editor-pane';
+
+            const tabButtons = {};
+            if (editorOrder.length > 1) {
+                const tabsWrap = document.createElement('div');
+                tabsWrap.className = 'playground-tabs';
                 tabsWrap.setAttribute('role', 'tablist');
                 tabsWrap.setAttribute('aria-label', 'Code files');
+
                 editorOrder.forEach(function (role) {
                     const meta = roleMeta[role];
                     const btn = document.createElement('button');
@@ -1229,71 +1413,19 @@
                     tabsWrap.appendChild(btn);
                     tabButtons[role] = btn;
                 });
+
+                editorPane.appendChild(tabsWrap);
             }
-
-            const actionsWrap = document.createElement('div');
-            actionsWrap.className = 'playground-actions';
-
-            const runBtn = document.createElement('button');
-            runBtn.type = 'button';
-            runBtn.className = 'pg-btn pg-btn-run';
-            runBtn.textContent = 'Run';
-            runBtn.title = 'Run code (Ctrl+Enter)';
-
-            const resetBtn = document.createElement('button');
-            resetBtn.type = 'button';
-            resetBtn.className = 'pg-btn pg-btn-reset';
-            resetBtn.textContent = 'Reset';
-            resetBtn.title = 'Restore original code and output';
-
-            const clearBtn = document.createElement('button');
-            clearBtn.type = 'button';
-            clearBtn.className = 'pg-btn pg-btn-clear';
-            clearBtn.textContent = 'Clear';
-            clearBtn.title = 'Clear active editor';
-
-            const copyBtn = document.createElement('button');
-            copyBtn.type = 'button';
-            copyBtn.className = 'pg-btn pg-btn-copy';
-            copyBtn.textContent = 'Copy';
-            copyBtn.title = 'Copy active code';
-
-            const expandBtn = document.createElement('button');
-            expandBtn.type = 'button';
-            expandBtn.className = 'pg-btn pg-btn-expand';
-            expandBtn.textContent = 'Expand';
-            expandBtn.setAttribute('aria-pressed', 'false');
-            expandBtn.title = 'Toggle full-width preview';
-
-            actionsWrap.appendChild(runBtn);
-            actionsWrap.appendChild(resetBtn);
-            actionsWrap.appendChild(clearBtn);
-            actionsWrap.appendChild(copyBtn);
-            actionsWrap.appendChild(expandBtn);
-
-            topbar.appendChild(tabsWrap);
-            topbar.appendChild(actionsWrap);
-
-            /* Workspace */
-            const workspace = document.createElement('div');
-            workspace.className = 'playground-workspace';
-
-            /* Editor pane */
-            const editorPane = document.createElement('div');
-            editorPane.className = 'playground-pane playground-editor-pane';
 
             const editorBar = document.createElement('div');
             editorBar.className = 'playground-pane-bar playground-pane-bar-code';
 
             const editorLabel = document.createElement('span');
             editorLabel.className = 'playground-pane-label';
-
-            const editorStatus = document.createElement('span');
-            editorStatus.className = 'playground-status-pill';
-            editorStatus.textContent = 'Original';
+            editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
 
             editorBar.appendChild(editorLabel);
-            editorBar.appendChild(editorStatus);
+            editorBar.appendChild(actionsWrap);
 
             const editorShell = document.createElement('div');
             editorShell.className = 'playground-editor-shell';
@@ -1362,7 +1494,7 @@
 
             const placeholderText = document.createElement('p');
             placeholderText.className = 'playground-placeholder-text';
-            placeholderText.textContent = 'Edit the code and click Run to preview live output.';
+            placeholderText.textContent = 'Loading live preview...';
 
             const placeholderRunBtn = document.createElement('button');
             placeholderRunBtn.type = 'button';
@@ -1388,8 +1520,11 @@
             workspace.appendChild(editorPane);
             workspace.appendChild(previewPane);
 
+            playgroundInner.appendChild(workspace);
+            playgroundCollapse.appendChild(playgroundInner);
+
             container.insertBefore(topbar, container.firstChild);
-            container.insertBefore(workspace, topbar.nextSibling);
+            container.insertBefore(playgroundCollapse, topbar.nextSibling);
 
             function setPreviewStatus(text, stateClass) {
                 previewStatus.textContent = text;
@@ -1409,30 +1544,20 @@
                 }
             }
 
-            playgroundRegistry.set(playgroundId, {
-                frame: previewFrame,
-                onSandboxMessage: appendConsoleLine
-            });
+            function getCodeSignature() {
+                const h = editors.html ? editors.html.textarea.value : '';
+                const c = editors.css ? editors.css.textarea.value : '';
+                const j = editors.js ? editors.js.textarea.value : '';
+                return h + '\u0000' + c + '\u0000' + j;
+            }
 
             function updateDirtyIndicators() {
-                let anyDirty = false;
                 editorOrder.forEach(function (role) {
                     const isDirty = editors[role].textarea.value !== editors[role].initialValue;
-                    if (isDirty) {
-                        anyDirty = true;
-                    }
                     if (tabButtons[role]) {
                         tabButtons[role].classList.toggle('is-dirty', isDirty);
                     }
                 });
-
-                if (anyDirty) {
-                    editorStatus.textContent = 'Modified';
-                    editorStatus.className = 'playground-status-pill is-dirty';
-                } else {
-                    editorStatus.textContent = 'Original';
-                    editorStatus.className = 'playground-status-pill';
-                }
             }
 
             function syncEditorVisuals() {
@@ -1440,6 +1565,7 @@
                 if (!current) {
                     return;
                 }
+                hasSyncedEditorVisuals = true;
                 const ta = current.textarea;
                 const value = ta.value;
                 const lineCount = value.split('\n').length;
@@ -1480,7 +1606,16 @@
                 syncEditorVisuals();
             }
 
-            function runPlayground() {
+            function runPlayground(options) {
+                const force = Boolean(options && options.force);
+                const silent = Boolean(options && options.silent);
+                const sig = getCodeSignature();
+
+                if (!force && hasExecuted && sig === lastRenderedSignature) {
+                    placeholder.hidden = true;
+                    return;
+                }
+
                 const htmlCode = editors.html ? editors.html.textarea.value : '';
                 const cssCode = editors.css ? editors.css.textarea.value : '';
                 const jsCode = editors.js ? editors.js.textarea.value : '';
@@ -1489,6 +1624,7 @@
                     /\bon[a-z]+\s*=/i.test(htmlCode);
 
                 hasExecuted = true;
+                lastRenderedSignature = sig;
                 placeholder.hidden = true;
                 consolePanel.textContent = '';
                 consolePanel.hidden = true;
@@ -1507,7 +1643,33 @@
                 });
 
                 setPreviewStatus('Rendered', 'is-rendered');
-                announce('Code executed. Output updated.');
+                if (!silent) {
+                    announce('Code executed. Output updated.');
+                }
+            }
+
+            function ensureAutoRendered() {
+                if (!hasExecuted) {
+                    runPlayground({ silent: true, force: false });
+                }
+            }
+
+            function togglePlayground(forceOpen) {
+                isPlaygroundOpen = typeof forceOpen === 'boolean' ? forceOpen : !isPlaygroundOpen;
+                if (isPlaygroundOpen) {
+                    if (!hasSyncedEditorVisuals) {
+                        syncEditorVisuals();
+                    }
+                    ensureAutoRendered();
+                }
+
+                container.classList.toggle('is-playground-collapsed', !isPlaygroundOpen);
+                playgroundToggleBtn.setAttribute('aria-expanded', String(isPlaygroundOpen));
+                playgroundToggleBtn.textContent = isPlaygroundOpen ? 'HIDE CODE \u2191' : 'SHOW CODE \u2193';
+                playgroundCollapse.setAttribute('aria-hidden', isPlaygroundOpen ? 'false' : 'true');
+                if ('inert' in playgroundCollapse) {
+                    playgroundCollapse.inert = !isPlaygroundOpen;
+                }
             }
 
             function resetPlayground() {
@@ -1530,66 +1692,29 @@
 
                 consolePanel.textContent = '';
                 consolePanel.hidden = true;
-                syncEditorVisuals();
-
-                if (hasExecuted) {
-                    runPlayground();
+                if (isPlaygroundOpen || hasSyncedEditorVisuals) {
+                    syncEditorVisuals();
                 } else {
-                    placeholder.hidden = false;
-                    previewFrame.removeAttribute('srcdoc');
-                    setPreviewStatus('Ready', '');
+                    editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
+                    updateDirtyIndicators();
                 }
 
-                announce('Playground reset to original code.');
+                if (isPlaygroundOpen || hasExecuted) {
+                    runPlayground({ force: true, silent: true });
+                }
+                announce('Playground reset to original code and output.');
             }
 
-            function clearActiveEditor() {
-                const current = editors[activeRole];
-                if (!current) {
-                    return;
+            const entryRecord = {
+                frame: previewFrame,
+                onSandboxMessage: appendConsoleLine,
+                refreshTheme: function () {
+                    if (hasExecuted) {
+                        runPlayground({ force: true, silent: true });
+                    }
                 }
-                current.textarea.value = '';
-                syncEditorVisuals();
-                if (hasExecuted) {
-                    setPreviewStatus('Pending Run', 'is-dirty');
-                }
-                current.textarea.focus();
-                announce(roleMeta[activeRole].label + ' editor cleared.');
-            }
-
-            function copyActiveCode() {
-                const current = editors[activeRole];
-                if (!current) {
-                    return;
-                }
-                const text = current.textarea.value;
-
-                function confirmCopied() {
-                    copyBtn.textContent = 'Copied!';
-                    window.setTimeout(function () {
-                        copyBtn.textContent = 'Copy';
-                    }, 1500);
-                }
-
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(confirmCopied).catch(function () {
-                        current.textarea.select();
-                        document.execCommand('copy');
-                        confirmCopied();
-                    });
-                } else {
-                    current.textarea.select();
-                    document.execCommand('copy');
-                    confirmCopied();
-                }
-            }
-
-            function toggleExpand() {
-                const nextExpanded = !container.classList.contains('is-expanded');
-                container.classList.toggle('is-expanded', nextExpanded);
-                expandBtn.setAttribute('aria-pressed', nextExpanded ? 'true' : 'false');
-                expandBtn.textContent = nextExpanded ? 'Compact' : 'Expand';
-            }
+            };
+            playgroundRegistry.set(playgroundId, entryRecord);
 
             Object.keys(tabButtons).forEach(function (role) {
                 tabButtons[role].addEventListener('click', function () {
@@ -1598,12 +1723,19 @@
                 });
             });
 
-            runBtn.addEventListener('click', runPlayground);
-            placeholderRunBtn.addEventListener('click', runPlayground);
+            playgroundToggleBtn.addEventListener('click', function () {
+                togglePlayground();
+            });
+            runBtn.addEventListener('click', function () {
+                if (!isPlaygroundOpen) {
+                    togglePlayground(true);
+                }
+                runPlayground({ force: true, silent: false });
+            });
+            placeholderRunBtn.addEventListener('click', function () {
+                runPlayground({ force: true, silent: false });
+            });
             resetBtn.addEventListener('click', resetPlayground);
-            clearBtn.addEventListener('click', clearActiveEditor);
-            copyBtn.addEventListener('click', copyActiveCode);
-            expandBtn.addEventListener('click', toggleExpand);
 
             editorOrder.forEach(function (role) {
                 const ta = editors[role].textarea;
@@ -1630,7 +1762,7 @@
                 ta.addEventListener('keydown', function (event) {
                     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
                         event.preventDefault();
-                        runPlayground();
+                        runPlayground({ force: true, silent: false });
                         return;
                     }
 
@@ -1666,15 +1798,453 @@
                     }
                 });
             });
+        });
 
-            syncEditorVisuals();
+        window.addEventListener('g1-theme-change', function () {
+            playgroundRegistry.forEach(function (entry) {
+                if (typeof entry.refreshTheme === 'function') {
+                    entry.refreshTheme();
+                }
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       7. SYNTAX REFERENCE PANELS (MINIMIZED BY DEFAULT, UNIFIED CODE DESIGN)
+       ---------------------------------------------------------------------- */
+    function initSyntaxReferences() {
+        const panels = Array.from(document.querySelectorAll('.static-code-panel.is-syntax-ref'));
+        if (!panels.length) {
+            return;
+        }
+
+        panels.forEach(function (panel, idx) {
+            const labelEl = panel.querySelector('.static-code-label');
+            const preEl = panel.querySelector('pre');
+            if (!preEl) {
+                return;
+            }
+            const codeEl = preEl.querySelector('code') || preEl;
+            const rawCode = codeEl.textContent || '';
+            const labelText = labelEl ? labelEl.textContent.trim() : 'SYNTAX REFERENCE';
+            const refBodyId = 'g1-ref-' + (idx + 1);
+            const isCssRef = panel.classList.contains('static-code-css') ||
+                /\bCSS\b|PSEUDO-CLASS|PSEUDO-ELEMENT|@FONT-FACE|GLOBAL BORDER-BOX/i.test(labelText);
+            const isJsRef = /\bJS\b|\bJAVASCRIPT\b/i.test(labelText);
+
+            let isExpanded = false;
+            let isHighlighted = false;
+
+            panel.classList.add('is-code-collapsed');
+
+            const topbar = document.createElement('div');
+            topbar.className = 'code-ref-topbar';
+
+            const topbarLeft = document.createElement('div');
+            topbarLeft.className = 'code-ref-topbar-left';
+
+            const badge = document.createElement('span');
+            badge.className = 'playground-mode-badge';
+            badge.textContent = labelText;
+
+            const toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'pg-code-toggle-btn code-ref-toggle-btn';
+            toggleBtn.textContent = 'SHOW CODE \u2193';
+            toggleBtn.setAttribute('aria-expanded', 'false');
+            toggleBtn.setAttribute('aria-controls', refBodyId);
+
+            topbarLeft.appendChild(badge);
+            topbar.appendChild(topbarLeft);
+            topbar.appendChild(toggleBtn);
+
+            const collapseWrap = document.createElement('div');
+            collapseWrap.className = 'code-ref-collapse';
+            collapseWrap.id = refBodyId;
+            collapseWrap.setAttribute('aria-hidden', 'true');
+            if ('inert' in collapseWrap) {
+                collapseWrap.inert = true;
+            }
+
+            const bodyWrap = document.createElement('div');
+            bodyWrap.className = 'code-ref-body';
+            bodyWrap.appendChild(preEl);
+            collapseWrap.appendChild(bodyWrap);
+
+            if (labelEl) {
+                labelEl.remove();
+            }
+            panel.appendChild(topbar);
+            panel.appendChild(collapseWrap);
+
+            toggleBtn.addEventListener('click', function () {
+                isExpanded = !isExpanded;
+                if (isExpanded && !isHighlighted) {
+                    isHighlighted = true;
+                    if (isCssRef) {
+                        renderHighlightedCss(codeEl, rawCode);
+                    } else if (isJsRef) {
+                        renderHighlightedJs(codeEl, rawCode);
+                    } else {
+                        renderHighlightedHtml(codeEl, rawCode);
+                    }
+                }
+
+                panel.classList.toggle('is-code-collapsed', !isExpanded);
+                toggleBtn.setAttribute('aria-expanded', String(isExpanded));
+                toggleBtn.textContent = isExpanded ? 'HIDE CODE \u2191' : 'SHOW CODE \u2193';
+                collapseWrap.setAttribute('aria-hidden', isExpanded ? 'false' : 'true');
+                if ('inert' in collapseWrap) {
+                    collapseWrap.inert = !isExpanded;
+                }
+            });
+        });
+    }
+
+    /* ----------------------------------------------------------------------
+       8. YOUTUBE FACADES & SINGLE-ACTIVE-PLAYER COORDINATION
+       ---------------------------------------------------------------------- */
+    function initYouTubePlayers() {
+        const containers = Array.from(document.querySelectorAll('.video-container'));
+        if (!containers.length) {
+            return;
+        }
+
+        const players = new Map();
+        let activePlayerId = null;
+
+        function formatTimestamp(seconds) {
+            const total = Number.parseInt(seconds, 10);
+            if (Number.isNaN(total) || total <= 0) {
+                return '';
+            }
+            const hrs = Math.floor(total / 3600);
+            const mins = Math.floor((total % 3600) / 60);
+            const secs = total % 60;
+            const secStr = secs < 10 ? '0' + secs : String(secs);
+            if (hrs > 0) {
+                const minStr = mins < 10 ? '0' + mins : String(mins);
+                return hrs + ':' + minStr + ':' + secStr;
+            }
+            return mins + ':' + secStr;
+        }
+
+        function sendCommand(entry, func, args) {
+            if (!entry || !entry.iframe || !entry.iframe.contentWindow) {
+                return;
+            }
+            try {
+                entry.iframe.contentWindow.postMessage(
+                    JSON.stringify({
+                        event: 'command',
+                        func: func,
+                        args: args || []
+                    }),
+                    '*'
+                );
+            } catch (err) {
+                /* Ignore cross-frame messaging errors if frame navigated away */
+            }
+        }
+
+        function pauseOtherPlayers(currentId) {
+            players.forEach(function (other, otherId) {
+                if (otherId !== currentId && other.loaded && other.iframe) {
+                    other.isPlaying = false;
+                    sendCommand(other, 'pauseVideo', []);
+                }
+            });
+        }
+
+        containers.forEach(function (container, idx) {
+            const origIframe = container.querySelector('iframe[src]');
+            if (!origIframe) {
+                return;
+            }
+
+            const rawSrc = origIframe.getAttribute('src') || '';
+            let parsedUrl;
+            try {
+                parsedUrl = new URL(rawSrc, window.location.href);
+            } catch (err) {
+                return;
+            }
+
+            if (!/youtube\.com$|youtube-nocookie\.com$/i.test(parsedUrl.hostname)) {
+                return;
+            }
+
+            const idMatch = parsedUrl.pathname.match(/\/embed\/([a-zA-Z0-9_-]{6,})/);
+            if (!idMatch) {
+                return;
+            }
+
+            const ytVideoId = idMatch[1];
+            const playerId = 'g1-yt-' + (idx + 1);
+            const videoTitle = origIframe.getAttribute('title') || 'Video lesson';
+            const startParam = parsedUrl.searchParams.get('start');
+            const startFormatted = formatTimestamp(startParam);
+
+            const entry = {
+                id: playerId,
+                container: container,
+                videoId: ytVideoId,
+                title: videoTitle,
+                baseUrl: parsedUrl,
+                iframe: null,
+                loaded: false,
+                isPlaying: false
+            };
+            players.set(playerId, entry);
+
+            const facade = document.createElement('button');
+            facade.type = 'button';
+            facade.className = 'yt-facade';
+            facade.setAttribute('aria-label', 'Play video: ' + videoTitle);
+            facade.setAttribute('data-yt-video-id', ytVideoId);
+            if (startParam !== null && startParam !== '') {
+                facade.setAttribute('data-yt-start', startParam);
+            }
+
+            const thumb = document.createElement('img');
+            thumb.className = 'yt-facade-thumb';
+            thumb.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(ytVideoId) + '/hqdefault.jpg';
+            thumb.alt = '';
+            thumb.loading = 'lazy';
+            thumb.decoding = 'async';
+            thumb.referrerPolicy = 'no-referrer';
+            thumb.addEventListener('error', function () {
+                thumb.hidden = true;
+            });
+
+            const scrim = document.createElement('span');
+            scrim.className = 'yt-facade-scrim';
+            scrim.setAttribute('aria-hidden', 'true');
+
+            const playIcon = document.createElement('span');
+            playIcon.className = 'yt-facade-play';
+            playIcon.setAttribute('aria-hidden', 'true');
+            const svgNs = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNs, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            svg.setAttribute('width', '28');
+            svg.setAttribute('height', '28');
+            svg.setAttribute('fill', 'currentColor');
+            const poly = document.createElementNS(svgNs, 'polygon');
+            poly.setAttribute('points', '8,5 19,12 8,19');
+            svg.appendChild(poly);
+            playIcon.appendChild(svg);
+
+            const meta = document.createElement('span');
+            meta.className = 'yt-facade-meta';
+
+            const titleSpan = document.createElement('span');
+            titleSpan.className = 'yt-facade-title';
+            titleSpan.textContent = videoTitle;
+
+            const badgeSpan = document.createElement('span');
+            badgeSpan.className = 'yt-facade-badge';
+            badgeSpan.textContent = startFormatted
+                ? ('Starts at ' + startFormatted + ' \u00B7 Play')
+                : 'Click to play';
+
+            meta.appendChild(titleSpan);
+            meta.appendChild(badgeSpan);
+
+            facade.appendChild(thumb);
+            facade.appendChild(scrim);
+            facade.appendChild(playIcon);
+            facade.appendChild(meta);
+
+            container.replaceChild(facade, origIframe);
+
+            facade.addEventListener('click', function () {
+                activePlayerId = playerId;
+                pauseOtherPlayers(playerId);
+
+                const playUrl = new URL(entry.baseUrl.toString());
+                playUrl.searchParams.set('autoplay', '1');
+                playUrl.searchParams.set('enablejsapi', '1');
+                playUrl.searchParams.set('rel', '0');
+                playUrl.searchParams.set('playsinline', '1');
+                if (window.location.origin && window.location.origin !== 'null') {
+                    playUrl.searchParams.set('origin', window.location.origin);
+                }
+
+                const iframe = document.createElement('iframe');
+                iframe.src = playUrl.toString();
+                iframe.title = videoTitle;
+                iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                iframe.setAttribute('data-yt-player-id', playerId);
+
+                entry.iframe = iframe;
+                entry.loaded = true;
+                entry.isPlaying = true;
+
+                iframe.addEventListener('load', function () {
+                    if (iframe.contentWindow) {
+                        try {
+                            iframe.contentWindow.postMessage(
+                                JSON.stringify({ event: 'listening', id: playerId, channel: 'widget' }),
+                                '*'
+                            );
+                        } catch (err) {
+                            /* Ignore */
+                        }
+                        sendCommand(entry, 'addEventListener', ['onStateChange']);
+                    }
+
+                    /* Guard against race when user activated another video while this iframe loaded */
+                    if (activePlayerId !== playerId) {
+                        entry.isPlaying = false;
+                        sendCommand(entry, 'pauseVideo', []);
+                    }
+                });
+
+                container.replaceChild(iframe, facade);
+                iframe.focus({ preventScroll: true });
+            });
+        });
+
+        /* Coordinate playback state updates from mounted YouTube players */
+        window.addEventListener('message', function (event) {
+            if (typeof event.data !== 'string' || event.data.charAt(0) !== '{') {
+                return;
+            }
+            let payload;
+            try {
+                payload = JSON.parse(event.data);
+            } catch (err) {
+                return;
+            }
+            if (!payload) {
+                return;
+            }
+
+            let senderEntry = null;
+            players.forEach(function (entry) {
+                if (entry.loaded && entry.iframe && event.source === entry.iframe.contentWindow) {
+                    senderEntry = entry;
+                }
+            });
+
+            if (!senderEntry && payload.id && players.has(payload.id)) {
+                senderEntry = players.get(payload.id);
+            }
+            if (!senderEntry) {
+                return;
+            }
+
+            const playerState = payload.event === 'onStateChange'
+                ? payload.info
+                : (payload.event === 'infoDelivery' && payload.info ? payload.info.playerState : undefined);
+
+            if (playerState === 1) {
+                activePlayerId = senderEntry.id;
+                senderEntry.isPlaying = true;
+                pauseOtherPlayers(senderEntry.id);
+            } else if (playerState === 2 || playerState === 0) {
+                senderEntry.isPlaying = false;
+            }
+        });
+
+        /* Fallback: if user interacts directly with a previously-loaded YouTube iframe, pause other loaded players */
+        window.addEventListener('blur', function () {
+            window.setTimeout(function () {
+                const activeEl = document.activeElement;
+                if (!activeEl || activeEl.tagName !== 'IFRAME') {
+                    return;
+                }
+                const pid = activeEl.getAttribute('data-yt-player-id');
+                if (pid && players.has(pid) && activePlayerId !== pid) {
+                    activePlayerId = pid;
+                    const entry = players.get(pid);
+                    entry.isPlaying = true;
+                    pauseOtherPlayers(pid);
+                }
+            }, 0);
+        });
+    }
+
+    function initThemeToggle() {
+        const THEME_KEY = 'g1-theme';
+        const toggleButtons = document.querySelectorAll('.theme-toggle-btn');
+
+        const moonIconSvg =
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>' +
+            '</svg>';
+
+        const sunIconSvg =
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<circle cx="12" cy="12" r="4"></circle>' +
+            '<line x1="12" y1="2" x2="12" y2="5"></line>' +
+            '<line x1="12" y1="19" x2="12" y2="22"></line>' +
+            '<line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>' +
+            '<line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>' +
+            '<line x1="2" y1="12" x2="5" y2="12"></line>' +
+            '<line x1="19" y1="12" x2="22" y2="12"></line>' +
+            '<line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>' +
+            '<line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>' +
+            '</svg>';
+
+        function applyTheme(isDark, shouldAnnounce) {
+            if (isDark) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+
+            toggleButtons.forEach(function (btn) {
+                btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+                const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+                btn.setAttribute('aria-label', nextLabel);
+                btn.setAttribute('title', nextLabel);
+                btn.innerHTML = isDark ? sunIconSvg : moonIconSvg;
+            });
+
+            if (shouldAnnounce) {
+                announce(isDark ? 'Dark mode enabled.' : 'Light mode enabled.');
+            }
+        }
+
+        let initialDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        try {
+            const savedTheme = window.localStorage.getItem(THEME_KEY);
+            if (savedTheme === 'dark') {
+                initialDark = true;
+            } else if (savedTheme === 'light') {
+                initialDark = false;
+            }
+        } catch (err) {
+            /* Ignore storage access errors */
+        }
+
+        applyTheme(initialDark, false);
+
+        toggleButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
+                applyTheme(nextDark, true);
+                try {
+                    window.localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+                } catch (err) {
+                    /* Ignore storage access errors */
+                }
+                window.dispatchEvent(new CustomEvent('g1-theme-change', { detail: { dark: nextDark } }));
+            });
         });
     }
 
     /* Initialize all enhancements */
+    initThemeToggle();
     initGlobalMenu();
     initCourseToc();
     initCodePlaygrounds();
+    initSyntaxReferences();
+    initYouTubePlayers();
     initHardwareLightboxes();
     initBackToTop();
 
