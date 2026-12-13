@@ -3799,6 +3799,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                     <h4>What Is CSS, and What Is Its Role on the Web?</h4>
                     <p>Cascading Style Sheets (CSS) is a stylesheet language used to style HTML elements. While HTML provides the structure and content of a web page (like the foundation and frame of a house), CSS controls the visual presentation (like the paint, colors, fonts, spacing, and layout).</p>
                     <p>Separating content (HTML) from presentation (CSS) makes websites easier to maintain and update. CSS works by selecting HTML elements and applying style properties such as <code>color</code>, <code>font-size</code>, or <code>background-color</code>. It also powers responsive web design, allowing layouts and text sizes to adapt to desktops, tablets, and smartphones. Because CSS is &quot;cascading&quot;, styles can be inherited by child elements or overridden in a predictable hierarchy, and external <code>.css</code> files can style multiple HTML pages from a single file.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/AGDDdsiZ0Ko?start=0"
+                            title="CSS - Introduction - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="basic-anatomy-of-a-css-rule" class="question-theory">
@@ -3811,6 +3823,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
 }</code></pre>
                     </div>
                     <p>You can also apply the same styles to multiple selectors by separating them with commas in a selector list. Remember that ID selectors start with <code>#</code> (such as <code>#title</code>) and class selectors start with <code>.</code> (such as <code>.subheading</code>).</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/G8r00ZNopTE?start=0"
+                            title="CSS - Syntax - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="what-is-the-meta-viewport-element-used-for" class="question-theory">
@@ -3825,6 +3849,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><code>initial-scale=1.0</code> sets the starting zoom level to 100% without extra scaling.</li>
                     </ul>
                     <p>Avoid adding <code>user-scalable=no</code> because it disables zooming, which creates accessibility barriers for users with visual impairments who need to zoom in to read content.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/SElOdK2qTpI?start=0"
+                            title="Get your media queries working with the meta viewport HTML tag"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="default-browser-styles-applied-to-html" class="question-theory">
@@ -3837,6 +3873,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>Anchor (<code>&lt;a&gt;</code>):</strong> Styled in blue with an underline by default so links are easy to recognize.</li>
                         <li><strong>Lists (<code>&lt;ul&gt;</code> and <code>&lt;ol&gt;</code>):</strong> Indented to the right by default, with bullet points for unordered lists (<code>&lt;ul&gt;</code>) and numbers for ordered lists (<code>&lt;ol&gt;</code>).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aI89_vjlsSs?start=0"
+                            title="HTML &amp; CSS for Absolute Beginners: User Agent Styles"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="inline-internal-external-css" class="question-theory">
@@ -3847,14 +3895,50 @@ console.log("Welcome to freeCodeCamp");</textarea>
                     <div class="code-playground" data-lang="HTML">
                         <textarea class="playground-textarea" aria-label="HTML code editor for Inline CSS">&lt;p style="color: red;"&gt;This is a red paragraph.&lt;/p&gt;</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/uzF1Doc3cZQ?start=26"
+                            title="Get started with CSS in 8 minutes! (Inline CSS)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <h5>Internal CSS</h5>
                     <p>Internal CSS is written inside <code>&lt;style&gt;</code> tags in the <code>&lt;head&gt;</code> section of an HTML document. It applies to that single page only, which works for small single-page demos, though it does not reuse styles across multiple pages.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/uzF1Doc3cZQ?start=106"
+                            title="Get started with CSS in 8 minutes! (Internal CSS)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <h5>External CSS</h5>
                     <p>External CSS lives in a separate <code>.css</code> file and is connected to HTML with a <code>&lt;link&gt;</code> element in the <code>&lt;head&gt;</code> (using <code>rel=&quot;stylesheet&quot;</code> and <code>href=&quot;styles.css&quot;</code>). External CSS is the best choice for most projects because it keeps structure and styling separate and lets one stylesheet control many pages.</p>
                     <div class="static-code-panel static-code-html is-syntax-ref">
                         <div class="static-code-label">SYNTAX REFERENCE &mdash; LINK STYLESHEET</div>
                         <pre><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></pre>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Xdyig5C-oSU?start=0"
+                            title="What is the role of the link element in HTML and how can it be used to link to external stylesheets?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp Concepts</em>
+                    </p>
                 </section>
 
                 <section id="how-width-and-height-work" class="question-theory">
@@ -3864,6 +3948,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><code>min-width</code> and <code>min-height</code> set the smallest size an element can shrink to. If <code>min-width</code> or <code>min-height</code> is larger than <code>width</code> or <code>height</code> (for example, <code>width: 50px</code> with <code>min-width: 100px</code>), the minimum value wins.</li>
                         <li><code>max-width</code> and <code>max-height</code> set the largest size an element can grow to. If <code>max-width</code> or <code>max-height</code> is smaller than <code>width</code> or <code>height</code> (for example, <code>width: 600px</code> with <code>max-width: 500px</code>), the maximum value limits the element to <code>500px</code>.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/QctF-i4-GuM?start=0"
+                            title="Learn CSS height and width in 6 minutes!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="different-types-of-css-combinators" class="question-theory">
@@ -3884,6 +3980,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
   margin-bottom: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/swZFmJsU54s?start=110"
+                            title="Learn CSS combinators in 4 minutes! (Descendant Combinator)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <h5>Child Combinator (&gt;)</h5>
                     <p>Matches only direct children of a specified parent, ignoring deeper nested elements.</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
@@ -3902,6 +4010,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
   border-left: 4px solid #10b981;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/swZFmJsU54s?start=157"
+                            title="Learn CSS combinators in 4 minutes! (Child Combinator)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <h5>Next-Sibling Combinator (+)</h5>
                     <p>Matches an element that immediately follows a specified sibling element (sharing the same parent). For example, <code>h2 + p</code> targets a <code>&lt;p&gt;</code> right after an <code>&lt;h2&gt;</code>, or <code>img + figcaption</code> targets a <code>&lt;figcaption&gt;</code> right after an <code>&lt;img&gt;</code>.</p>
                     <h5>Subsequent-Sibling Combinator (~)</h5>
@@ -3926,6 +4046,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
   border-left: 4px solid #f59e0b;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/swZFmJsU54s?start=202"
+                            title="Learn CSS combinators in 4 minutes! (General &amp; Adjacent Sibling Combinators)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="inline-vs-block-level-elements-css" class="question-theory">
@@ -3935,11 +4067,35 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>Block-level elements (<code>display: block</code>):</strong> Start on a new line and stretch across the full available width of their container, stacking vertically. Examples include <code>&lt;div&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code>, and <code>&lt;section&gt;</code>.</li>
                         <li><strong>Inline elements (<code>display: inline</code>):</strong> Flow inside the current line of text without starting a new line, taking up only as much width as their content needs. Examples include <code>&lt;span&gt;</code>, <code>&lt;a&gt;</code>, and <code>&lt;img&gt;</code>.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/x_i2gga-sYg?start=32"
+                            title="Block, Inline, and Inline-Block explained | CSS Tutorial (Block and Inline Elements)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="how-inline-block-works" class="question-theory">
                     <h4>How Does Inline-Block Work, and How Does It Differ from Inline and Block Elements?</h4>
                     <p>Setting <code>display: inline-block</code> creates a hybrid behavior: the element stays inline next to surrounding content without forcing a new line, but unlike plain <code>inline</code> elements, you can set <code>width</code> and <code>height</code> on it just like a block element. If you remove <code>display: inline-block</code> from a <code>&lt;span&gt;</code>, its <code>width</code> and <code>height</code> properties are ignored and it shrinks back to fit only its text.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/x_i2gga-sYg?start=430"
+                            title="Block, Inline, and Inline-Block explained | CSS Tutorial (Inline-Block)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="what-are-margins-and-padding" class="question-theory">
@@ -3951,6 +4107,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>3 values:</strong> First sets top; second sets right and left; third sets bottom.</li>
                         <li><strong>4 values:</strong> Clockwise order for top, right, bottom, left (e.g., <code>padding: 10px 20px 30px 40px</code>).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=11151"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Margin &amp; Padding)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
 
@@ -3972,11 +4140,35 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>Internal CSS:</strong> Written in <code>&lt;style&gt;</code> inside <code>&lt;head&gt;</code>. Its specificity depends on the selectors used, not its location.</li>
                         <li><strong>External CSS:</strong> Linked via <code>&lt;link&gt;</code> in <code>&lt;head&gt;</code>. It shares the same specificity level as internal CSS. When internal and external rules have equal specificity, the one that appears later in the HTML document wins.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/c0kfcP_nD9E?start=81"
+                            title="CSS Specificity explained (External, Internal, and Inline Stylesheets)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="universal-selector-specificity" class="question-theory">
                     <h4>What Is the Universal Selector, and What Is Its Specificity?</h4>
                     <p>The universal selector (<code>*</code>) matches every element on the page and is commonly used to reset default browser margins and padding. It has the lowest specificity of any selector, contributing <code>(0, 0, 0, 0)</code>, so type, class, ID, and inline styles all override it.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/l1mER1bV0N0?start=35"
+                            title="Learn Every CSS Selector In 20 Minutes (Universal and Basic Selectors)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Web Dev Simplified</em>
+                    </p>
                 </section>
 
                 <section id="specificity-for-type-selectors" class="question-theory">
@@ -3991,21 +4183,69 @@ console.log("Welcome to freeCodeCamp");</textarea>
   padding-bottom: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=1332"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Type Selectors)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="specificity-for-class-selectors" class="question-theory">
                     <h4>What Is the Specificity for Class Selectors?</h4>
                     <p>Class selectors start with a period <code>.</code> followed by the class name (such as <code>.highlight</code>). Their specificity value is <code>(0, 0, 1, 0)</code>, so they override type selectors and the universal selector. Combining a type and class selector (such as <code>p.highlight</code>) increases specificity to <code>(0, 0, 1, 1)</code>.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/gM7Tngm3QXo?start=0"
+                            title="What are ids and classes and when should you use them?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp Concepts</em>
+                    </p>
                 </section>
 
                 <section id="specificity-for-id-selectors" class="question-theory">
                     <h4>What Is the Specificity for ID Selectors?</h4>
                     <p>ID selectors start with a hash symbol <code>#</code> followed by the unique ID name (such as <code>#unique</code>). Their specificity value is <code>(0, 1, 0, 0)</code>, overriding class selectors, type selectors, and the universal selector, though inline styles still outrank them. Each ID should be unique on a page.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ieTHC78giGQ?start=1021"
+                            title="CSS Full Course - Includes Flexbox and CSS Grid Tutorials (IDs and Specificity)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="what-is-the-important-keyword" class="question-theory">
                     <h4>What Is the important Keyword, and What Are the Best Practices for Using It?</h4>
                     <p>Adding <code>!important</code> after a CSS value and before the semicolon (for example, <code>color: green !important;</code>) gives that declaration the highest priority, overriding even inline styles and higher-specificity selectors. It does not change the selector's specificity value itself. Use <code>!important</code> sparingly (such as for overriding third-party library styles you cannot edit), because overusing it breaks the normal cascade and makes CSS hard to debug.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ieTHC78giGQ?start=1857"
+                            title="CSS Full Course - Includes Flexbox and CSS Grid Tutorials (!important Rule)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="how-the-cascade-algorithm-works" class="question-theory">
@@ -4017,11 +4257,35 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>Specificity:</strong> Between rules of equal origin and importance, the rule with higher selector specificity wins.</li>
                         <li><strong>Order of Appearance:</strong> If everything else is tied, the rule that appears later in the CSS file wins.</li>
                     </ol>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/c0kfcP_nD9E?start=28"
+                            title="CSS Specificity explained (The Cascade)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="how-inheritance-works-in-css" class="question-theory">
                     <h4>How Does Inheritance Work with CSS at a High Level?</h4>
                     <p>Inheritance passes certain CSS styles down from parent elements to their children in one direction (changing a child does not affect its parent). Text-related properties like <code>color</code>, <code>font-family</code>, and <code>line-height</code> are inherited by default. Layout properties like <code>margin</code>, <code>padding</code>, <code>border</code>, and <code>background</code> are not inherited by default, though you can force a child to copy its parent's value using the <code>inherit</code> keyword (for example, <code>padding: inherit;</code>).</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ieTHC78giGQ?start=1776"
+                            title="CSS Full Course - Includes Flexbox and CSS Grid Tutorials (Specificity and Inheritance)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
 
@@ -4050,6 +4314,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
   border-radius: 4px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/OXGznpKZ_sA?start=8197"
+                            title="CSS Tutorial – Full Course for Beginners (Chapter 8: List Styles)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="different-list-style-properties" class="question-theory">
@@ -4096,6 +4372,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
   padding: 8px 28px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/-AyiZNtT4JE?start=0"
+                            title="W3Schools CSS Lists Tutorial"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="why-default-link-styles-important" class="question-theory">
@@ -4106,6 +4394,18 @@ console.log("Welcome to freeCodeCamp");</textarea>
                         <li><strong>Tracking navigation history:</strong> Purple visited links help users remember which pages they have already opened.</li>
                     </ul>
                     <p>If you customize link styles, keep links clearly distinguishable from regular text, maintain a visible difference between visited and unvisited states, and ensure strong color contrast against the background.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/KM8J0J0DuQs?start=0"
+                            title="W3Schools CSS Links Tutorial"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="how-to-style-different-link-states" class="question-theory">
@@ -4150,6 +4450,18 @@ a:active {
   background-color: #fee2e2;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ztu_9h2ZJrA?start=0"
+                            title="What are the different link states and why are they important?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp Concepts</em>
+                    </p>
                 </section>
             </article>
 
@@ -4182,6 +4494,18 @@ a:active {
   background-position: center top;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/_oFWg_NlKdo?start=39"
+                            title="How to include a CSS background image"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="what-is-a-background-gradient" class="question-theory">
@@ -4203,6 +4527,18 @@ a:active {
   background: linear-gradient(to right, #1e3a8a, #f59e0b);
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/4kWHW7da4U8?start=64"
+                            title="CSS Gradients and repeating gradients (Linear Gradients)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <h5>Radial Gradients</h5>
                     <p><code>radial-gradient()</code> radiates outward from an origin in a <code>circle</code> or <code>ellipse</code> shape, with optional ending-shape size (<code>closest-side</code>, <code>closest-corner</code>, <code>farthest-side</code>, <code>farthest-corner</code>) and center position (such as <code>center</code>, <code>top left</code>, or <code>50% 50%</code>):</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
@@ -4219,6 +4555,18 @@ a:active {
   background: radial-gradient(circle at center, #fde68a, #3b82f6);
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/4kWHW7da4U8?start=171"
+                            title="CSS Gradients and repeating gradients (Radial Gradients)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="accessibility-considerations-for-backgrounds" class="question-theory">
@@ -4229,6 +4577,18 @@ a:active {
                         <li><strong>Do not rely on color alone:</strong> Pair colors (like red for errors or green for success) with icons or text labels so colorblind users still get the message.</li>
                         <li><strong>Background audio and auto-playing video:</strong> Avoid auto-playing background media that distracts users with cognitive disabilities, and always provide pause or mute controls if audio is present.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/e2nkq3h1P68?start=369"
+                            title="Learn Accessibility - Full a11y Tutorial (Text Contrast)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="different-ways-add-borders-around-images" class="question-theory">
@@ -4272,6 +4632,18 @@ a:active {
 .dotted-border { border-style: dotted; }
 .double-border { border-style: double; border-width: 5px; }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/pkNdQ7TmxIw?start=0"
+                            title="Learn CSS borders in 4 minutes!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4296,6 +4668,18 @@ a:active {
                         <li><strong>White Space (Negative Space):</strong> Empty space surrounding elements. It does not have to be white (it can be any background color or texture) and improves readability and hierarchy.</li>
                         <li><strong>UI (User Interface) and UX (User Experience):</strong> UI covers the visual and interactive elements users see on screen (buttons, menus, icons, text, links). UX is how users feel when using the product (whether it is intuitive, efficient, accessible, and enjoyable).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/c9Wg6Cb_YlU?start=87"
+                            title="UI / UX Design Tutorial – Wireframe, Mockup &amp; Design in Figma (Wireframing &amp; Design Terms)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="good-background-foreground-contrast" class="question-theory">
@@ -4305,16 +4689,52 @@ a:active {
                         <li><strong>WCAG Standards:</strong> For normal text, Web Content Accessibility Guidelines (WCAG) require at least <code>4.5:1</code> for AA (<code>3:1</code> for large text) and <code>7:1</code> for AAA (<code>4.5:1</code> for large text).</li>
                         <li><strong>Adjusting Contrast:</strong> You can improve contrast by changing <strong>hue</strong> (the base color), <strong>saturation</strong> (color intensity), or <strong>lightness</strong> (how light or dark a color is, such as pairing <code>#8b0000</code> dark red text on <code>#add8e6</code> light blue background for a <code>6.55:1</code> ratio). Browser developer tools can check contrast ratios directly.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Hui87z2Vx8o?start=0"
+                            title="Web Accessibility Perspectives: Colors with Good Contrast"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>W3C Web Accessibility Initiative (WAI)</em>
+                    </p>
                 </section>
 
                 <section id="importance-of-good-visual-hierarchy" class="question-theory">
                     <h4>What Is the Importance of Good Visual Hierarchy in Design?</h4>
                     <p>Visual hierarchy guides a visitor's eyes through content in the order you intend. Even with semantic HTML, a page lacks clear flow if headings and paragraphs look the same size. Using distinct heading sizes, callout boxes, clear navigation/footer sections, and prominent Call to Action (CTA) buttons helps users find key details and improves conversions.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/0O7wh92y32Y?start=49"
+                            title="Hierarchy in design — the most important principle you can master"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Canva</em>
+                    </p>
                 </section>
 
                 <section id="how-scale-works-in-design" class="question-theory">
                     <h4>How Does Scale Work in Design?</h4>
                     <p>Scale refers to the size relationships between elements and how they adapt across screen sizes. Larger elements naturally draw more attention, helping establish hierarchy between headings and body text. Scale also matters for images (a banner that fits desktop may overwhelm mobile) and interactive controls (navigation links need enough size to be easily tapped on mobile screens).</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/iJna4uHdR5M?start=0"
+                            title="The Visual Principle of Scale in User Interface Design"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>NNgroup</em>
+                    </p>
                 </section>
 
                 <section id="how-alignment-works-in-design" class="question-theory">
@@ -4327,6 +4747,18 @@ a:active {
                         <li><strong>Justified alignment:</strong> Aligns text to both left and right margins, creating clean edges for articles.</li>
                         <li><strong>Vertical alignment:</strong> Aligns elements along a vertical axis, such as lining up form inputs (<code>name</code>, <code>email</code>, <code>message</code>) in a contact form.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/mpxjq66qj5M?start=0"
+                            title="Alignment in UI Design: Clean, Organized Layouts | Design Principles EP12"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Parallane</em>
+                    </p>
                 </section>
 
                 <section id="importance-of-whitespace-in-design" class="question-theory">
@@ -4339,11 +4771,35 @@ a:active {
                         <li><strong>Micro white space:</strong> Space between individual characters and lines of text, improving legibility.</li>
                         <li><strong>Law of Proximity:</strong> Elements placed close together appear related, while elements spaced far apart appear unrelated.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/FDFD2-poyGw?start=19"
+                            title="Graphic Design Principles Master-Class! (Ep 1 White Space)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Satori Graphics</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-working-with-images-design" class="question-theory">
                     <h4>What Are Best Practices for Working with Images in Your Designs?</h4>
                     <p>Use responsive images that scale cleanly to fit the screen size of the device viewing them (from mobile phones to large desktops) so visuals stay sharp, balanced, and properly proportioned across layouts.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/6U97U4EfUuk?start=0"
+                            title="Responsive images - Progressive Web App Training"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Chrome for Developers</em>
+                    </p>
                 </section>
 
                 <section id="what-is-progressive-enhancement" class="question-theory">
@@ -4356,6 +4812,18 @@ a:active {
                         <li>Respect the user's browser preferences.</li>
                     </ul>
                     <p>This approach improves accessibility, initial loading performance on slow connections, and SEO (since search engines can crawl the core HTML).</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aIKNZo5E9xI?start=0"
+                            title="Progressive Enhancement and CSS - Ire Aderinokun"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Devoxx</em>
+                    </p>
                 </section>
             </article>
 
@@ -4365,6 +4833,18 @@ a:active {
                 <section id="what-is-user-centered-design" class="question-theory">
                     <h4>What Is User-Centered Design?</h4>
                     <p>User-centered design puts the end user's needs, goals, preferences, and limitations at the center of every decision. Consider target demographics (for example, streamlined, distraction-free layouts for older audiences versus bold, eye-catching visuals for younger ones), align the page with user goals, track engagement with analytics tools (such as Google Analytics) to spot where users get stuck, and collect direct user feedback to keep improving.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/rmM0kRf8Dbk?start=0"
+                            title="Principles of Human-Centered Design (Don Norman)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>NNgroup</em>
+                    </p>
                 </section>
 
                 <section id="user-requirements-research-testing" class="question-theory">
@@ -4374,6 +4854,18 @@ a:active {
                         <li><strong>User Testing:</strong> Observing and collecting data as real people use your product, including <strong>A/B testing</strong> (releasing a new feature to a random subset of users and comparing analytics).</li>
                         <li><strong>User Requirements:</strong> Functional requirements (how the app must work) and non-functional requirements (how the app should behave), shaped by research, stakeholders, and industry standards, and updated over time.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/3JBbrn-YJYE?start=2047"
+                            title="UI UX Design Full Course 2027 | UX Research, Design Thinking &amp; User Interviews (UX Research Overview)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Simplilearn</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-dark-mode-feature" class="question-theory">
@@ -4384,11 +4876,35 @@ a:active {
                         <li><strong>Avoid pure black with pure white:</strong> Pure black (<code>#000000</code>) and pure white (<code>#ffffff</code>) can strain the eyes; prefer dark gray backgrounds with light gray text.</li>
                         <li><strong>Preserve brand identity:</strong> Brand logos and key buttons can remain at full saturation while surrounding UI surfaces stay desaturated.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/m0N02OTgG3o?start=0"
+                            title="DARK MODE UI DESIGN - COLOR PALETTE | HOW TO PICK THE RIGHT COLORS FOR DARK THEME?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>TemplateMonster</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-designing-breadcrumbs" class="question-theory">
                     <h4>What Are Best Practices for Designing Breadcrumbs?</h4>
                     <p>Breadcrumbs are navigation aids that show users where they sit in a site's hierarchy. Place breadcrumbs near the top of the page so they are easy to spot, and size them large enough to read comfortably without taking over too much space.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/-LH5eyufqH0?start=0"
+                            title="What are some best practices for indicating breadcrumbs?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Google Search Central</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-designing-cards" class="question-theory">
@@ -4400,6 +4916,18 @@ a:active {
                         <li><strong>Use high-quality media:</strong> Sharp images and videos build user trust in products and services.</li>
                         <li><strong>Apply color hierarchy:</strong> Use bright colors for key actions (like CTA buttons) and softer colors for secondary details.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/LBEkcNfG4iQ?start=0"
+                            title="9 PRO TIPS for UI card design"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>LogRocket</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-infinite-scrolls" class="question-theory">
@@ -4411,6 +4939,18 @@ a:active {
                         <li>Show a clear loading indicator so users know more content is arriving.</li>
                         <li>Keep the footer accessible so important links and information remain reachable.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/I4OpkS_1PBU?start=0"
+                            title="3 Alternatives to Infinite Scrolling"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>NNgroup</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-modal-dialogs" class="question-theory">
@@ -4421,6 +4961,18 @@ a:active {
                         <li><strong>Allow easy closing:</strong> Let users click outside the modal or click a clear close button to exit and return to their task.</li>
                         <li><strong>Highlight CTAs:</strong> Make primary Call-to-Action buttons easy to spot, and manage keyboard focus properly for accessibility.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/8_s-pyqvOUI?start=0"
+                            title="Use Cases of Modals in UI Design. UI/UX Tips and Tricks"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>IxDF - Interaction Design Foundation</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-progress-indication" class="question-theory">
@@ -4431,6 +4983,18 @@ a:active {
                         <li>Allow users to navigate back to earlier steps to review or edit answers.</li>
                         <li>Include clear step labels, section titles, or percentages rather than an unlabeled bar.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/GLQn3y2bRow?start=108"
+                            title="5 Common UI Design Patterns | Part 3 (Progress Bars)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Jesse Showalter</em>
+                    </p>
                 </section>
 
                 <section id="best-practices-shopping-carts" class="question-theory">
@@ -4441,16 +5005,52 @@ a:active {
                         <li><strong>Use a recognizable icon:</strong> Stick to familiar icons like a shopping cart, bag, or basket.</li>
                         <li><strong>Show the total and checkout CTA clearly:</strong> Display the total cost prominently with one standout checkout button in the brand's primary color.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ZObB0fRy2iM?start=0"
+                            title="Ecommerce Shopping Cart Usability: 8 Best Practices"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Pole Position Marketing</em>
+                    </p>
                 </section>
 
                 <section id="what-is-progressive-disclosure" class="question-theory">
                     <h4>What Is Progressive Disclosure?</h4>
                     <p>Progressive disclosure shows only the content relevant to a user's current task and hides advanced or secondary details until requested (such as an &quot;Advanced Search&quot; option or a &quot;More details&quot; button on a product). Keep essential information visible at all times and provide a single, clear access point for extra options so users are not confused.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/qlKWPNgPjmw?start=0"
+                            title="Progressive Disclosure"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>NNgroup</em>
+                    </p>
                 </section>
 
                 <section id="what-is-deferred-lazy-registration" class="question-theory">
                     <h4>What Is Deferred and Lazy Registration?</h4>
                     <p>Lazy registration lets visitors browse content, watch videos, or add items to a cart before creating an account. Letting users experience value first (and reassuring them that their data will be kept secure) increases sign-up rates compared to blocking access behind a mandatory registration wall.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/QDHbc125x0s?start=0"
+                            title="Login Walls"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>NNgroup</em>
+                    </p>
                 </section>
             </article>
 
@@ -4467,6 +5067,18 @@ a:active {
                         <li><strong>Project scope:</strong> Deliverables (mockups, final designs), timeline, and budget constraints.</li>
                     </ul>
                     <p>Developers use the approved design brief and designs to build, test, and debug the working product, often collaborating with teammates and a project manager.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/o8g6vqYa5vA?start=0"
+                            title="The Design Brief (Ep1/4) | Free Example | Design Insights"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Gareth David Studio</em>
+                    </p>
                 </section>
 
                 <section id="common-tools-used-by-designers" class="question-theory">
@@ -4479,6 +5091,18 @@ a:active {
                         <li><strong>Canva:</strong> Beginner-friendly design tool on web, desktop, Android, and iOS with templates for posters, presentations, social graphics, and basic web layouts.</li>
                         <li><strong>Other industry tools:</strong> Framer, InVision, Adobe Photoshop, Adobe Illustrator, and Miro.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/D56hs0Twfco?start=0"
+                            title="Figma Course - Web Design Tutorial for Beginners"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4525,6 +5149,18 @@ a:active {
 .pc { width: 8pc; }
 .pt { width: 90pt; }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/OXGznpKZ_sA?start=3073"
+                            title="CSS Tutorial – Full Course for Beginners (Chapter 4: Units &amp; Sizes)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="what-are-percentages-css" class="question-theory">
@@ -4536,6 +5172,18 @@ a:active {
                         <li><strong>Typography (<code>font-size</code>):</strong> Relative to the parent's font size (for example, <code>120%</code> makes text 20% larger than its parent).</li>
                     </ul>
                     <p>Be careful when nesting multiple percentage-sized elements, as proportions compound inside nested containers.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/srvUrASNj0s?start=556"
+                            title="Introduction To Responsive Web Design - HTML &amp; CSS Tutorial (CSS Units - Percentage)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="what-are-ems-and-rems-css" class="question-theory">
@@ -4545,6 +5193,18 @@ a:active {
                         <li><code>em</code>: Relative to the element's own <code>font-size</code> (or its parent's <code>font-size</code> when setting <code>font-size</code> itself). For example, if a paragraph has <code>font-size: 20px;</code> and <code>margin-bottom: 1.5em;</code>, its bottom margin is <code>30px</code> (<code>1.5 * 20px</code>). <code>em</code> is great for modular components like buttons or cards so padding and margins scale with the component's text size.</li>
                         <li><code>rem</code> (root em): Relative to the root <code>&lt;html&gt;</code> element's <code>font-size</code> (typically <code>16px</code> by default, so <code>1.2rem</code> equals <code>19.2px</code>). <code>rem</code> is preferred over <code>px</code> for typography because it scales proportionally when users increase their browser's default font size for accessibility.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/srvUrASNj0s?start=1374"
+                            title="Introduction To Responsive Web Design - HTML &amp; CSS Tutorial (The em and rem Units)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="what-are-vh-and-vw-units" class="question-theory">
@@ -4584,6 +5244,18 @@ a:active {
 .vh { height: 10vh; }
 .vw { width: 10vw; min-width: 55px; }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=7452"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Introduction to Types of Units)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="what-is-the-calc-function" class="question-theory">
@@ -4607,6 +5279,18 @@ a:active {
                         <li><strong>Multiplication:</strong> At least one operand must be unitless (<code>calc(5 * 50px)</code> is valid; <code>calc(5px * 50px)</code> is invalid).</li>
                         <li><strong>Division:</strong> Dividing by a unitless number keeps the unit (<code>calc(50% / 5)</code>), while dividing matching units (<code>calc(50% / 5%)</code>) yields a unitless number.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/x7EWFoRzAkk?start=0"
+                            title="Learn CSS Calc In 6 Minutes"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Web Dev Simplified</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4629,6 +5313,18 @@ a:active {
 }</code></pre>
                     </div>
                     <p>Common examples include <code>:active</code> (when clicked), <code>:hover</code> (when hovered), <code>:first-child</code> and <code>:last-child</code> (position inside a parent), <code>:visited</code> (already-visited links), <code>:disabled</code> (inactive form controls), <code>:focus</code>, <code>:first-of-type</code>, <code>:last-of-type</code>, <code>:nth-of-type</code>, <code>:modal</code>, <code>:enabled</code>, <code>:checked</code>, and <code>:required</code>.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/OXGznpKZ_sA?start=23601"
+                            title="CSS Tutorial – Full Course for Beginners (Chapter 19: Pseudo)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="element-user-action-pseudo-classes" class="question-theory">
@@ -4642,6 +5338,18 @@ a:active {
                         <li><code>:checked</code>: Styles selected checkboxes or radio buttons (often paired with <code>appearance: none</code> for custom designs).</li>
                         <li><strong>Other action pseudo-classes:</strong> <code>:focus-within</code> (parent matches when it or any descendant has focus), <code>:enabled</code>, <code>:disabled</code>, and <code>:target</code>.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Nrsy_2ogRfQ?start=60"
+                            title="Learn CSS pseudo-classes in 7 minutes! (User Action &amp; Link Pseudo-classes)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="input-pseudo-classes" class="question-theory">
@@ -4655,6 +5363,18 @@ a:active {
                         <li><code>:disabled</code>: Styles inputs with the <code>disabled</code> attribute (often paired with <code>background-color: lightgray;</code> and <code>cursor: not-allowed;</code>).</li>
                         <li><code>:autofill</code>, <code>:in-range</code>, and <code>:out-of-range</code>: Style browser-autofilled inputs or numeric inputs inside/outside their allowed range.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/fST4hhWE6y8?start=0"
+                            title="Stop Using :invalid and :valid Pseudo-Classes. Use THIS Instead!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>CSS Weekly</em>
+                    </p>
                 </section>
 
                 <section id="location-pseudo-classes" class="question-theory">
@@ -4667,6 +5387,18 @@ a:active {
                         <li><code>:local-link</code>: Designed for links pointing to the same document (currently not supported by browsers).</li>
                         <li><code>:target</code>: Styles the element whose <code>id</code> matches the current URL fragment (such as <code>#section1</code>), useful for highlighting active sections in in-page navigation.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/dXH9D1B2JSA?start=0"
+                            title="Learn CSS :any-link Selector In 2 Minutes !"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Code Canvas</em>
+                    </p>
                 </section>
 
                 <section id="tree-structural-pseudo-classes" class="question-theory">
@@ -4702,6 +5434,18 @@ body {
                         <li><code>:first-child</code>, <code>:last-child</code>, and <code>:only-child</code>: Match the first, last, or sole child inside a parent.</li>
                         <li><code>:first-of-type</code>, <code>:last-of-type</code>, <code>:nth-of-type(n)</code>, and <code>:only-of-type</code>: Match elements by their position among siblings of the same HTML tag type.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Nrsy_2ogRfQ?start=275"
+                            title="Learn CSS pseudo-classes in 7 minutes! (Nth-child &amp; Structural Selectors)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="functional-pseudo-classes" class="question-theory">
@@ -4713,6 +5457,18 @@ body {
                         <li><code>:has()</code>: Styles a parent element based on whether it contains or matches a specific child or state (for example, styling an <code>&lt;article&gt;</code> only if it contains an <code>&lt;h2&gt;</code>).</li>
                         <li><code>:not()</code>: Selects elements in a group while excluding one or more specified exceptions.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/3ncFpP8GP4g?start=37"
+                            title="The new CSS pseudo-classes explained - :is() :where() :has()"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="what-are-pseudo-elements" class="question-theory">
@@ -4731,6 +5487,18 @@ body {
                         <li><code>::marker</code>: Styles the bullet or number of <code>&lt;li&gt;</code> list items.</li>
                         <li><strong>Other pseudo-elements:</strong> <code>::placeholder</code>, <code>::spelling-error</code>, and <code>::selection</code>.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/_LxYNxeWpBo?start=0"
+                            title="Learn CSS pseudo-elements in 5 minutes!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4763,11 +5531,35 @@ body {
                         <li><strong>Monochromatic scheme:</strong> Uses variations of a single base hue by adjusting lightness, darkness, and saturation for unity with subtle contrast.</li>
                     </ul>
                     <p>Use color consistently to support branding, establish visual hierarchy, highlight key controls (like buttons), and maintain accessible contrast.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/2QTHs7QSR9o?start=48"
+                            title="Color Theory for Beginners | FREE COURSE (The Color Wheel &amp; Harmonies)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Envato</em>
+                    </p>
                 </section>
 
                 <section id="what-are-named-colors-css" class="question-theory">
                     <h4>What Are Named Colors in CSS, and When to Use Them?</h4>
                     <p>Named colors are 140 predefined keywords recognized by browsers (such as <code>red</code>, <code>blue</code>, <code>navy</code>, <code>tomato</code>, <code>aqua</code>, <code>fuchsia</code>, and <code>lightgray</code>). They are quick to write and easy to read during prototyping or simple layouts, though their fixed list of 140 names is too limited when a design requires exact brand shades.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/q0uWmobMf6I?start=0"
+                            title="CSS - Colors Introduction - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="rgb-color-model-and-function" class="question-theory">
@@ -4789,6 +5581,18 @@ body {
 }</textarea>
                     </div>
                     <p>To add transparency, use <code>rgba(red, green, blue, alpha)</code>, where <code>alpha</code> ranges from <code>0</code> (fully transparent) to <code>1</code> (fully opaque), such as <code>0.5</code> for 50% transparency.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/6tbUo6PXc88?start=0"
+                            title="CSS - Colors RGB &amp; RGBA - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="hsl-color-model-and-function" class="question-theory">
@@ -4810,6 +5614,18 @@ body {
 }</textarea>
                     </div>
                     <p>Older comma-separated syntax <code>hsl(hue, saturation, lightness)</code> is also supported. To add transparency in modern CSS, use a slash <code>/</code> before the alpha value (for example, <code>hsl(0 100% 50% / 0.5)</code> or <code>50%</code>); the legacy <code>hsla(hue, saturation, lightness, alpha)</code> function works too. HSL makes creating lighter tints and darker shades easy because you can keep the same hue and adjust only lightness or saturation.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Vilk0BFQZ4Y?start=0"
+                            title="CSS - Colors HSL - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="what-are-hex-codes-css" class="question-theory">
@@ -4830,6 +5646,18 @@ body {
                         <li><code>#FF5733</code> mixes <code>FF</code> red, <code>57</code> green, and <code>33</code> blue for reddish-orange.</li>
                         <li><strong>Shorthand hex:</strong> When both characters in each pair match, you can write three characters instead of six (for example, <code>#FFF</code> equals <code>#FFFFFF</code>, and <code>#000</code> equals <code>#000000</code>).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/LLmCr_201GU?start=0"
+                            title="CSS - Colors Hex - W3Schools.com"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>w3schools.com</em>
+                    </p>
                 </section>
 
                 <section id="linear-and-radial-gradients-css" class="question-theory">
@@ -4840,6 +5668,18 @@ body {
                         <li><strong>Radial gradients (<code>radial-gradient()</code>):</strong> Radiate outward from a central point in a <code>circle</code> or <code>ellipse</code> shape, with optional size and position (such as <code>top left</code>).</li>
                     </ul>
                     <p>Always verify that text placed over a gradient maintains sufficient contrast for readability.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=6737"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Gradients)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4860,12 +5700,36 @@ body {
                         <li><strong>Keep focus indicators obvious:</strong> When customizing borders or outlines, keep a clear <code>:focus</code> indicator (such as a bold border) so keyboard users know which field is active.</li>
                         <li><strong>Make error states distinct:</strong> Validation error styles must stand out clearly and look visibly different from the <code>:focus</code> state.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nuDpLN2dazU?start=50"
+                            title="Form Styling Essentials | The basics to modern CSS tips &amp; tricks (Inheriting Font &amp; Form Layout)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="when-to-use-appearance-none" class="question-theory">
                     <h4>When Should You Use appearance: none to Deal with Issues Styling Search Inputs and Checkboxes?</h4>
                     <p>Browsers apply built-in styling to form controls (for example, WebKit browsers like Safari add a default search icon and cancel button to search inputs, and browsers render their own checkbox and radio button graphics). Setting <code>appearance: none;</code> strips default browser styling so you can build consistent cross-platform designs, enlarge mobile tap targets, or improve contrast.</p>
                     <p>Whenever you use <code>appearance: none;</code>, make sure you explicitly provide custom <code>:focus</code> and error indicators so accessibility is never lost.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nuDpLN2dazU?start=650"
+                            title="Form Styling Essentials | The basics to modern CSS tips &amp; tricks (Styling Specific Elements)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="common-issues-styling-special-inputs" class="question-theory">
@@ -4876,6 +5740,18 @@ body {
                         <li><strong>Complex pseudo-element structure:</strong> Targeting the right internal parts is difficult, and manual overrides risk hiding focus/selected indicators or breaking picker functionality.</li>
                     </ul>
                     <p>Because of these challenges, many developers use JavaScript libraries or custom UI components instead of styling native date or color pickers directly.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/MZq5zFSpUlo?start=0"
+                            title="Style Radio Buttons with CSS"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Before Semicolon</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -4913,6 +5789,18 @@ body {
   overflow: auto;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/d7cH8geV2dY?start=0"
+                            title="Learn CSS overflow in 3 minutes!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="css-transform" class="question-theory">
@@ -4965,6 +5853,18 @@ body {
                         <li><strong>Hiding content properly:</strong> Do not hide content merely by moving it off-screen with <code>transform</code>; use <code>display: none;</code> or <code>visibility: hidden;</code> so screen readers and keyboard users skip it properly.</li>
                         <li><strong>Target size:</strong> Keep transformed buttons and links easy to click or tap.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aii2itPgRVs?start=0"
+                            title="Learn CSS transform in 4 minutes"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="css-box-model-detail" class="question-theory">
@@ -4989,6 +5889,18 @@ body {
   text-align: center;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nLqcavL4_m0?start=0"
+                            title="What is the CSS box model and how does it work?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp Concepts</em>
+                    </p>
                 </section>
 
                 <section id="css-margin-collapsing" class="question-theory">
@@ -5000,6 +5912,18 @@ body {
                         <li><strong>Parent and first/last child:</strong> If no border, padding, inline content, or clearance separates a parent's margin from its child's margin, they collapse into the larger value. Adding even <code>1px</code> of padding or a border to the parent prevents collapsing.</li>
                         <li><strong>Empty blocks:</strong> An element with no content, padding, or border collapses its own top and bottom margins into the larger single value.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Edw1WTOV6gs?start=0"
+                            title="CSS margin collapse explained"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Coder Coder</em>
+                    </p>
                 </section>
 
                 <section id="css-content-box-vs-border-box" class="question-theory">
@@ -5038,6 +5962,18 @@ body {
   background-color: #ecfdf5;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/WlGQdgy-M6w?start=80"
+                            title="box-sizing: border-box explained (content-box vs border-box)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="css-reset" class="question-theory">
@@ -5048,6 +5984,18 @@ body {
                         <li><strong>Third-party CSS resets:</strong> Pre-built libraries like <strong>Normalize.css</strong> (which keeps helpful accessibility defaults while fixing cross-browser inconsistencies) and <strong>sanitize.css</strong> (which evolves alongside Normalize.css with modular stylesheets for forms and typography).</li>
                     </ul>
                     <p>Keep accessibility in mind so helpful focus or screen-reader styles are not accidentally stripped, and note that extra stylesheets add a small download cost.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/9AO5H6B3tZo?start=0"
+                            title="CSS Reset vs Normalize.CSS"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>TechSquidTV</em>
+                    </p>
                 </section>
 
                 <section id="css-filter" class="question-theory">
@@ -5099,6 +6047,18 @@ body {
                         <li><code>hue-rotate(deg)</code>: Shifts colors around the color wheel by degrees (such as <code>90deg</code>).</li>
                         <li><strong>Combining filters:</strong> Separate multiple filter functions with spaces (for example, <code>filter: contrast(120%) brightness(110%) sepia(20%);</code>). Use filters thoughtfully so readability and accessibility are preserved.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/qyUz1iF8E6Y?start=0"
+                            title="I never thought of using CSS filters like this"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5152,6 +6112,18 @@ body {
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nbsz6muQRT4?start=1651"
+                            title="Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (display: flex &amp; flex-direction)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-common-flex-properties" class="question-theory">
@@ -5161,6 +6133,18 @@ body {
                         <li><code>flex-wrap</code>: Controls whether items wrap onto new lines when they exceed the container's width: <code>nowrap</code> (default, shrinks items onto one line), <code>wrap</code> (wraps items onto new lines), or <code>wrap-reverse</code> (wraps in reverse order).</li>
                         <li><code>flex-flow</code>: Shorthand combining <code>flex-direction</code> and <code>flex-wrap</code> (for example, <code>column wrap-reverse</code>).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nbsz6muQRT4?start=2041"
+                            title="Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (flex-wrap &amp; flex-flow)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <h5>justify-content (Main Axis Alignment)</h5>
                     <p>Aligns and distributes flex items along the main axis:</p>
                     <ul>
@@ -5227,6 +6211,18 @@ body {
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nbsz6muQRT4?start=2937"
+                            title="Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (justify-content Property)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <h5>align-items (Cross Axis Alignment)</h5>
                     <p>Aligns items along the perpendicular cross axis:</p>
                     <ul>
@@ -5267,8 +6263,32 @@ body {
   background-color: #b45309;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nbsz6muQRT4?start=3706"
+                            title="Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (align-items Property)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <h5>align-self (Individual Item Override)</h5>
                     <p>Applied to a single flex item to override the container's <code>align-items</code> setting using <code>stretch</code>, <code>center</code>, <code>flex-start</code>, or <code>flex-end</code>.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/nbsz6muQRT4?start=4704"
+                            title="Learn CSS Flexbox in 2 Hours – Tutorial for Beginners (align-self Property)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5307,6 +6327,18 @@ body {
                         <li><strong>Leading:</strong> Vertical space between lines of text, measured from one baseline to the next.</li>
                         <li><strong>Readability and Hierarchy:</strong> Use comfortable line lengths (neither too narrow nor too wide), larger/bold headings, italics/underlines for emphasis, spacing, and strong color contrast to guide readers through the page.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/AXpxZMRM1EY?start=0"
+                            title="The ULTIMATE Guide To Typography For Beginners"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>DesignSpo</em>
+                    </p>
                 </section>
 
                 <section id="css-best-practices-typography" class="question-theory">
@@ -5317,6 +6349,18 @@ body {
                         <li><strong>Build visual hierarchy:</strong> Use larger font sizes for main headings, smaller sizes for subheadings, and generous whitespace around text.</li>
                         <li><strong>Follow WCAG contrast and responsive testing:</strong> Maintain accessible text-to-background contrast ratios, allow users to resize text, avoid overly decorative body fonts, and test fonts across screen sizes in browser DevTools.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/wn4gBoAzTmA?start=0"
+                            title="Typography: What is Kerning, Tracking and Leading?"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Envato</em>
+                    </p>
                 </section>
 
                 <section id="css-font-families" class="question-theory">
@@ -5329,6 +6373,18 @@ body {
   font-size: 18px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=9033"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Font Families)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-web-safe-fonts" class="question-theory">
@@ -5338,6 +6394,18 @@ body {
                         <li><strong>Web-safe Sans-Serif:</strong> <code>Arial</code>, <code>Verdana</code>, <code>Trebuchet MS</code> (easy to read on screens).</li>
                         <li><strong>Web-safe Serif:</strong> <code>Times New Roman</code>, <code>Georgia</code> (traditional print feel, with Georgia optimized for screen readability).</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ieTHC78giGQ?start=493"
+                            title="CSS Full Course - Includes Flexbox and CSS Grid Tutorials (Font Families and Fallbacks)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-font-face-at-rule" class="question-theory">
@@ -5363,6 +6431,18 @@ body {
        url("path/to/font.woff") format("woff");
 }</code></pre>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/zK-yy6C2Nck?start=396"
+                            title="Self-hosting fonts explained (including Google fonts) // @font-face tutorial (@font-face Rules)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="css-external-fonts" class="question-theory">
@@ -5387,8 +6467,32 @@ body {
                         <div class="static-code-label">SYNTAX REFERENCE &mdash; CSS @IMPORT</div>
                         <pre><code>@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&amp;display=swap');</code></pre>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/MnyCbILmtOY?start=170"
+                            title="Learn CSS fonts in 7 minutes! (Google Fonts)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <h5>Font Squirrel</h5>
                     <p>Font Squirrel provides free commercial-use fonts with specimens, glyph previews, and a <strong>Webfont Kit</strong> tab (to confirm <code>@font-face</code> embedding rights, pick subsets/formats like WOFF, and download a zip containing font files, license, and setup instructions).</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/P6GGTNEN9tI?start=0"
+                            title="(19/36) Moving Beyond Web-safe Fonts with @font-face and Font Squirrel"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Code Cascade</em>
+                    </p>
                 </section>
 
                 <section id="css-text-shadow" class="question-theory">
@@ -5430,6 +6534,18 @@ body {
   text-shadow: 2px 2px 0 #fbbf24, 4px 4px 0 #0d9488;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/Yqs_61ub1Ng?start=0"
+                            title="Learn CSS shadows in 3 minutes! (text-shadow)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5448,6 +6564,18 @@ body {
                         <li><strong>WebAIM's Color Contrast Checker:</strong> An online tool where you enter foreground and background hex codes (for example, <code>#FFFFFF</code> and <code>#333333</code>) to check if they pass WCAG AA and AAA contrast ratios.</li>
                         <li><strong>TPGi Colour Contrast Analyzer:</strong> A free desktop app with an eyedropper color picker to inspect live web pages and a Color Blindness Simulator to test how designs look for users with color vision deficiencies.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/p_e5l1-nmI8?start=0"
+                            title="Using the WebAIM Contrast Checker"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Rosemary Barker</em>
+                    </p>
                 </section>
 
                 <section id="css-hiding-content-accessibility" class="question-theory">
@@ -5490,6 +6618,18 @@ body {
 &lt;p hidden&gt;This paragraph is hidden from both sighted users and screen readers&lt;/p&gt;
 &lt;p&gt;This is a normal paragraph&lt;/p&gt;</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/9kXJiNieciE?start=0"
+                            title="freeCodeCamp, Make Elements Only Visible to a Screen Reader by Using Custom CSS, Accessible Website"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>We Will Code</em>
+                    </p>
                     <h5>Additional Accessibility Notes from CSS Accessibility Review</h5>
                     <ul>
                         <li><code>max()</code> <strong>function:</strong> <code>max()</code> picks the largest value from a comma-separated list (for example, sizing an <code>&lt;img&gt;</code> to <code>250px</code> when viewport width is under <code>1000px</code>, or <code>25vw</code> above <code>1000px</code>).</li>
@@ -5528,6 +6668,18 @@ section {
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/e2nkq3h1P68?start=3581"
+                            title="Learn Accessibility - Full a11y Tutorial (Text Size, Headings &amp; Accessibility)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5592,6 +6744,18 @@ float: right;</code></pre>
                         <li><code>display: block</code> turns it into a block-level element.</li>
                         <li><code>clear: both</code> clears floated elements on both the left and right sides above it.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/oJe8G5XT_v4?start=0"
+                            title="Learn CSS float in 4 minutes!"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="css-relative-vs-static" class="question-theory">
@@ -5621,6 +6785,18 @@ float: right;</code></pre>
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/G4AWXOr4W-k?start=42"
+                            title="Learn CSS positions in 6 minutes! (Relative Positioning)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="css-absolute-positioning" class="question-theory">
@@ -5652,6 +6828,18 @@ float: right;</code></pre>
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/G4AWXOr4W-k?start=197"
+                            title="Learn CSS positions in 6 minutes! (Absolute Positioning)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                 </section>
 
                 <section id="css-fixed-and-sticky-positioning" class="question-theory">
@@ -5678,6 +6866,18 @@ float: right;</code></pre>
   margin-top: 52px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/G4AWXOr4W-k?start=118"
+                            title="Learn CSS positions in 6 minutes! (Fixed Positioning)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Bro Code</em>
+                    </p>
                     <p>Sticky positioning (<code>position: sticky</code>) acts as a hybrid of relative and fixed positioning. The element stays in the normal document flow at first, behaving like a relatively positioned element. Once the user scrolls past a defined threshold (such as <code>top: 30px</code>), it sticks to the viewport and behaves like a fixed element.</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
                         <textarea class="playground-textarea" data-role="html" aria-label="HTML code editor for Sticky Positioning">&lt;link rel="stylesheet" href="styles.css"&gt;
@@ -5695,6 +6895,18 @@ float: right;</code></pre>
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/8MaCTDkoVd8?start=0"
+                            title="You probably want position: sticky instead of fixed"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <h5>Key Differences</h5>
                     <ul>
                         <li><code>position: absolute</code> removes the element from the normal flow and positions it relative to the nearest positioned ancestor (or initial containing block); it scrolls with its container.</li>
@@ -5770,6 +6982,18 @@ float: right;</code></pre>
 }</textarea>
                     </div>
                     <p>In this pattern, <code>.container</code> is set to <code>position: relative</code>, and the nested boxes use <code>position: absolute</code> with distinct <code>z-index</code> values to layer them on top of each other.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/uS8l4YRXbaw?start=0"
+                            title="Solve your z-index issues | z-index and stacking context explained"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5815,6 +7039,18 @@ a[title] {
   text-decoration: underline wavy;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=40"
+                            title="CSS Attribute Selectors (Select Exact Matches)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <p>3. Combining multiple attribute selectors (<code>a[href][title]</code>):</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
                         <textarea class="playground-textarea" data-role="html" aria-label="HTML code editor for a[href][title] attribute selector">&lt;link rel="stylesheet" href="styles.css"&gt;
@@ -5856,6 +7092,18 @@ a[class~="primary"] {
   font-weight: 700;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=105"
+                            title="CSS Attribute Selectors (Select Any Match ~=)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <p>5. Matching values that start with a prefix (<code>[attr^=value]</code>, such as <code>a[href^="https://"]</code>):</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
                         <textarea class="playground-textarea" data-role="html" aria-label="HTML code editor for href^=https attribute selector">&lt;link rel="stylesheet" href="styles.css"&gt;
@@ -5870,6 +7118,18 @@ a[href^="https://"] {
   font-weight: 700;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=315"
+                            title="CSS Attribute Selectors (Select Starting String ^=)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <p>6. Matching values that end with a suffix (<code>[attr$=value]</code>, such as <code>a[href$=".com"]</code> or <code>.jpg</code>):</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
                         <textarea class="playground-textarea" data-role="html" aria-label="HTML code editor for href$=.jpg attribute selector">&lt;link rel="stylesheet" href="styles.css"&gt;
@@ -5884,6 +7144,18 @@ a[href$=".jpg"] {
   font-weight: 700;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=395"
+                            title="CSS Attribute Selectors (Select Ending String $=)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                     <p>7. Matching values that contain a substring anywhere (<code>[attr*=value]</code>, such as <code>a[href*="https"]</code>):</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
                         <textarea class="playground-textarea" data-role="html" aria-label="HTML code editor for href*=https attribute selector">&lt;link rel="stylesheet" href="styles.css"&gt;
@@ -5900,6 +7172,18 @@ a[href*="https"] {
   border-radius: 4px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=565"
+                            title="CSS Attribute Selectors (All Occurrences of a Substring *=)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="css-attr-lang-and-data-lang" class="question-theory">
@@ -5931,6 +7215,18 @@ p[lang="fr"] {
   margin-bottom: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/TWqpa-hfIdw?start=190"
+                            title="CSS Attribute Selectors (Prefix Selectors)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
 
                 <section id="css-attr-ol-type" class="question-theory">
@@ -5963,6 +7259,18 @@ ol[type="i"] {
   color: #047857;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=3570"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Attribute Selectors)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -5986,6 +7294,18 @@ ol[type="i"] {
                     </ul>
                     <h5>Responsive Design, Flexbox, and CSS Grid</h5>
                     <p>Flexbox and CSS Grid are modern CSS layout tools that make responsive design easier and require less code than older float or table layouts. They are often used together: Flexbox handles one-dimensional component layouts, while CSS Grid handles two-dimensional page structures and multi-column arrangements that shift across screen sizes (such as 1 column on small screens, 2 columns on medium screens, and 3 columns on large screens). CSS functions like <code>calc()</code> also help mix relative and fixed units in flexible layouts.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/srvUrASNj0s?start=179"
+                            title="Introduction To Responsive Web Design - HTML &amp; CSS Tutorial (Starting to Think Responsively)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-media-queries" class="question-theory">
@@ -5998,6 +7318,18 @@ ol[type="i"] {
   /* CSS rules go here */
 }</code></pre>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aook54SsfhY?start=1270"
+                            title="Learn CSS Media Queries by Building 3 Projects - Full Course (@media Rule &amp; Media Types)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <h5>Common Media Types</h5>
                     <ul>
                         <li><code>all</code>: Matches all devices (default when no media type is specified).</li>
@@ -6026,6 +7358,18 @@ ol[type="i"] {
   }
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aook54SsfhY?start=1479"
+                            title="Learn CSS Media Queries by Building 3 Projects - Full Course (Max-Width &amp; Min-Width)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <ul>
                         <li><code>aspect-ratio</code>:</li>
                     </ul>
@@ -6106,6 +7450,18 @@ ol[type="i"] {
   }
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/BeySzvnE6Ew?start=104"
+                            title="User-Defined Dark/Light Mode (CSS ONLY) | UI Design Theme (prefers-color-scheme)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>codeSTACKr</em>
+                    </p>
                     <h5>Combining Conditions and the Cascade</h5>
                     <p>Use <code>and</code> to require multiple conditions together, <code>not</code> or <code>only</code> to negate or isolate queries, and a comma-separated list for a logical OR:</p>
                     <div class="code-playground" data-mode="html-css" data-default-tab="css">
@@ -6129,6 +7485,18 @@ ol[type="i"] {
   }
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/aook54SsfhY?start=1355"
+                            title="Learn CSS Media Queries by Building 3 Projects - Full Course (Combining Conditions with and)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                     <p>Media queries do not increase CSS specificity; they simply group conditional rules, so the normal CSS cascade still applies inside them.</p>
                 </section>
 
@@ -6151,6 +7519,18 @@ ol[type="i"] {
                         <li><strong>Extra extra large:</strong> &gt;= <code>1400px</code></li>
                     </ul>
                     <p>These values are starting guidelines rather than strict rules; breakpoints should be chosen based on your content and design needs, and modern responsive design favors fluid adaptation over abrupt jumps.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/srvUrASNj0s?start=13130"
+                            title="Introduction To Responsive Web Design - HTML &amp; CSS Tutorial (Breakpoints)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-mobile-first" class="question-theory">
@@ -6163,6 +7543,18 @@ ol[type="i"] {
                         <li><strong>SEO alignment:</strong> Search engines like Google predominantly use mobile-first indexing to rank pages.</li>
                         <li><strong>Challenges:</strong> Starting on small screens can feel constraining when conceptualizing complex desktop features, and stakeholders used to desktop mockups may need convincing.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/srvUrASNj0s?start=11268"
+                            title="Introduction To Responsive Web Design - HTML &amp; CSS Tutorial (Thinking Mobile First)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -6218,6 +7610,18 @@ ol[type="i"] {
 }</textarea>
                     </div>
                     <p>While modern browsers support CSS custom properties well, older browsers may not recognize them, so keep fallbacks in mind when supporting legacy environments.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/GF8aoDqebsQ?start=192"
+                            title="CSS Variables / Custom Properties (full course) (Creating &amp; Using Custom Properties)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-at-property-rule" class="question-theory">
@@ -6262,6 +7666,18 @@ ol[type="i"] {
   --grad-stop: #f59e0b;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/sd34qnxSeoU?start=80"
+                            title="@property Is One Of The Coolest New CSS Features (@property Registration &amp; Animation)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Web Dev Simplified</em>
+                    </p>
                     <h5>Working with Fallbacks</h5>
                     <p>Fallbacks with <code>@property</code> work on two levels:</p>
                     <ol>
@@ -6279,6 +7695,18 @@ ol[type="i"] {
   font-weight: 700;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/sd34qnxSeoU?start=366"
+                            title="@property Is One Of The Coolest New CSS Features (Defining Types &amp; Initial Values)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Web Dev Simplified</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -6322,6 +7750,18 @@ ol[type="i"] {
                         <li><strong>Approach:</strong> Flexbox is content-first (items size and wrap around content), whereas Grid is layout-first (you define the track structure and place items precisely into rows and columns).</li>
                         <li><strong>Combining both:</strong> Many layouts use CSS Grid for the overall page structure and Flexbox to align items inside individual grid cells or components.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/t6CBKf8K_Ac?start=3457"
+                            title="CSS Grid Course (Grid vs. Flexbox)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-fr-unit" class="question-theory">
@@ -6372,6 +7812,18 @@ ol[type="i"] {
 .fixed { background-color: #f59e0b; color: #0f172a; font-size: 11px; }
 .flex { background-color: #2563eb; color: #ffffff; }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=15210"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Template Columns, Rows &amp; fr Units)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-gaps" class="question-theory">
@@ -6408,6 +7860,18 @@ ol[type="i"] {
                         <div class="static-code-label">SYNTAX REFERENCE &mdash; GAP SHORTHAND</div>
                         <pre><code>gap: row-value optional-column-value;</code></pre>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=16090"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Row &amp; Column Gaps)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-repeat" class="question-theory">
@@ -6437,6 +7901,18 @@ ol[type="i"] {
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/t6CBKf8K_Ac?start=483"
+                            title="CSS Grid Course (Fraction Units and repeat())"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-implicit-vs-explicit" class="question-theory">
@@ -6473,6 +7949,18 @@ ol[type="i"] {
                         <li><strong>Behavior:</strong> Explicit grids stay as defined; implicit grids expand automatically for extra or out-of-bounds items.</li>
                         <li><strong>Use case:</strong> Explicit grids suit predictable upfront layouts; implicit grids suit dynamic content where item counts vary.</li>
                     </ul>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/8_153Zz4YI8?start=0"
+                            title="CSS GRID: Implicit vs Explicit Tracks — 5 of 25"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Wes Bos</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-minmax" class="question-theory">
@@ -6508,6 +7996,18 @@ ol[type="i"] {
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/t6CBKf8K_Ac?start=1398"
+                            title="CSS Grid Course (Auto-fit and minmax())"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-column-and-row" class="question-theory">
@@ -6550,6 +8050,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
   border-radius: 6px;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/1Rs2ND1ryYc?start=16393"
+                            title="CSS Tutorial - Zero to Hero (Complete Course) (Column &amp; Row Lines)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-grid-template-areas" class="question-theory">
@@ -6586,6 +8098,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
 .main    { grid-area: main;    background: #f1f5f9; padding: 16px; }
 .footer  { grid-area: footer;  background: #334155; color: #fff; padding: 10px; }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/t6CBKf8K_Ac?start=1108"
+                            title="CSS Grid Course (Template Areas)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
 
@@ -6610,6 +8134,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
 }</textarea>
                     </div>
                     <p>In the example above, the missing semicolon after <code>height: 110px</code> breaks the following <code>background-color</code> declaration until fixed.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/ndeClnyHSo8?start=0"
+                            title="Debugging CSS, no extensions required - Using your devtools"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Kevin Powell</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -6661,6 +8197,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
                         <li><code>animation-play-state</code>: Lets you pause or resume the animation.</li>
                     </ul>
                     <p>Animations should be used thoughtfully, as excessive motion can hurt performance or cause accessibility issues.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/OXGznpKZ_sA?start=28205"
+                            title="CSS Tutorial – Full Course for Beginners (Chapter 22: Animations)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
 
                 <section id="css-animations-reduced-motion" class="question-theory">
@@ -6714,6 +8262,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
 }</textarea>
                     </div>
                     <p>When using animations, avoid large unexpected movements, avoid rapid flashing, and provide reduced-motion alternatives or pause controls so all users can interact comfortably.</p>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/UlvYj_N33DI?start=0"
+                            title="How to Make CSS Animations Accessible with prefers-reduced-motion"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>Accessible Ariel</em>
+                    </p>
                 </section>
             </article>
             <a href="#course-toc" class="back-to-toc">&uarr; Back to Table of Contents</a>
@@ -6841,6 +8401,18 @@ grid-column: &lt;start-line&gt; / &lt;end-line&gt;;</code></pre>
   color: #0f172a;
 }</textarea>
                     </div>
+                    <div class="video-container">
+                        <iframe
+                            src="https://www.youtube.com/embed/OXGznpKZ_sA?start=32243"
+                            title="CSS Tutorial – Full Course for Beginners (Chapter 24: Final Project)"
+                            loading="lazy"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <p class="video-attribution">
+                        <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                        <em>freeCodeCamp.org</em>
+                    </p>
                 </section>
             </article>
 
