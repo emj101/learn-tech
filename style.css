@@ -3462,3 +3462,112 @@ html[data-theme="dark"] .site-footer {
     background: linear-gradient(to top, #1a3561 0%, #0d1a30 58%, #000000 100%);
     border-bottom-color: #1a3561;
 }
+
+/* ==========================================================================
+   SMOOTH UPWARD-RISING DARK MODE TRANSITION
+   ========================================================================== */
+html.theme-snap-freeze *,
+html.theme-snap-freeze *::before,
+html.theme-snap-freeze *::after {
+    transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html.theme-anim-to-dark::view-transition-old(root) {
+    z-index: 1;
+}
+
+html.theme-anim-to-dark::view-transition-new(root) {
+    z-index: 2;
+    animation: g1-theme-rise-up 0.68s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.theme-anim-to-light::view-transition-new(root) {
+    z-index: 1;
+}
+
+html.theme-anim-to-light::view-transition-old(root) {
+    z-index: 2;
+    animation: g1-theme-lower-down 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes g1-theme-rise-up {
+    from {
+        clip-path: inset(100% 0 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes g1-theme-lower-down {
+    from {
+        clip-path: inset(0 0 0 0);
+    }
+    to {
+        clip-path: inset(100% 0 0 0);
+    }
+}
+
+/* Fallback rising overlay for browsers without View Transitions API */
+.theme-rise-curtain {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    pointer-events: none;
+    will-change: transform, opacity;
+    transform: translateY(100%);
+    animation: g1-theme-curtain-rise 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.theme-rise-curtain.is-to-dark {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(26, 53, 97, 0.88) 8%,
+        #0d1a30 22%,
+        #060d18 62%,
+        #000000 100%
+    );
+}
+
+.theme-rise-curtain.is-to-light {
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(241, 245, 249, 0.9) 10%,
+        #f1f5f9 26%,
+        #ffffff 100%
+    );
+}
+
+@keyframes g1-theme-curtain-rise {
+    0% {
+        transform: translateY(100%);
+        opacity: 1;
+    }
+    62% {
+        transform: translateY(0%);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(0%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+
+    .theme-rise-curtain {
+        display: none !important;
+    }
+}

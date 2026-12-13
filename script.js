@@ -2224,16 +2224,97 @@
 
         applyTheme(initialDark, false);
 
+        let activeTransition = null;
+        const reducedMotionQuery = window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+
+        function commitTheme(nextDark) {
+            applyTheme(nextDark, true);
+            try {
+                window.localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
+            } catch (err) {
+                /* Ignore storage access errors */
+            }
+            window.dispatchEvent(new CustomEvent('g1-theme-change', { detail: { dark: nextDark } }));
+        }
+
+        function clearTransitionClasses() {
+            document.documentElement.classList.remove(
+                'theme-anim-to-dark',
+                'theme-anim-to-light',
+                'theme-snap-freeze'
+            );
+        }
+
+        function runFallbackCurtain(nextDark) {
+            const existingCurtain = document.querySelector('.theme-rise-curtain');
+            if (existingCurtain) {
+                existingCurtain.remove();
+            }
+
+            const curtain = document.createElement('div');
+            curtain.className = 'theme-rise-curtain ' + (nextDark ? 'is-to-dark' : 'is-to-light');
+            curtain.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(curtain);
+
+            window.setTimeout(function () {
+                commitTheme(nextDark);
+            }, 340);
+
+            const cleanup = function () {
+                if (curtain.parentNode) {
+                    curtain.parentNode.removeChild(curtain);
+                }
+            };
+            curtain.addEventListener('animationend', cleanup, { once: true });
+            window.setTimeout(cleanup, 800);
+        }
+
         toggleButtons.forEach(function (btn) {
             btn.addEventListener('click', function () {
                 const nextDark = document.documentElement.getAttribute('data-theme') !== 'dark';
-                applyTheme(nextDark, true);
-                try {
-                    window.localStorage.setItem(THEME_KEY, nextDark ? 'dark' : 'light');
-                } catch (err) {
-                    /* Ignore storage access errors */
+                const isReduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+
+                if (isReduced) {
+                    clearTransitionClasses();
+                    commitTheme(nextDark);
+                    return;
                 }
-                window.dispatchEvent(new CustomEvent('g1-theme-change', { detail: { dark: nextDark } }));
+
+                if (typeof document.startViewTransition === 'function') {
+                    if (activeTransition && typeof activeTransition.skipTransition === 'function') {
+                        activeTransition.skipTransition();
+                    }
+                    clearTransitionClasses();
+                    document.documentElement.classList.add(
+                        'theme-snap-freeze',
+                        nextDark ? 'theme-anim-to-dark' : 'theme-anim-to-light'
+                    );
+
+                    try {
+                        const transition = document.startViewTransition(function () {
+                            commitTheme(nextDark);
+                        });
+                        activeTransition = transition;
+                        if (transition && transition.finished && typeof transition.finished.finally === 'function') {
+                            transition.finished.finally(function () {
+                                if (activeTransition === transition) {
+                                    activeTransition = null;
+                                }
+                                clearTransitionClasses();
+                            });
+                        } else {
+                            window.setTimeout(clearTransitionClasses, 750);
+                        }
+                    } catch (err) {
+                        clearTransitionClasses();
+                        commitTheme(nextDark);
+                    }
+                    return;
+                }
+
+                runFallbackCurtain(nextDark);
             });
         });
     }
