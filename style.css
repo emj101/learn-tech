@@ -3571,3 +3571,69 @@ html.theme-anim-to-light::view-transition-old(root) {
         display: none !important;
     }
 }
+
+/* REVIEW ASSIGNMENT BLOCK */
+.review-assignment-box {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    background-color: var(--code-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.review-assignment-note {
+    margin-bottom: 0.85rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-align: center;
+}
+
+.review-assignment-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.review-assignment-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.review-assignment-btn:hover,
+.review-assignment-btn:focus-visible {
+    background-color: #f8fafc;
+    border-color: var(--primary-dark);
+}
+
+html[data-theme="dark"] .review-assignment-box {
+    background-color: #0d1a30;
+    border-color: #132749;
+}
+
+html[data-theme="dark"] .review-assignment-note {
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .review-assignment-btn {
+    background-color: #060d18;
+    border-color: #1a3561;
+    color: #e2e8f0;
+}
+
+html[data-theme="dark"] .review-assignment-btn:hover,
+html[data-theme="dark"] .review-assignment-btn:focus-visible {
+    background-color: #132749;
+    border-color: #38bdf8;
+    color: #ffffff;
+}
