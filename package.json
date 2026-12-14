@@ -1,0 +1,15 @@
+{
+  "name": "indevphase-learn-tech",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IndevPhase is an educational web development reviewer featuring learning materials and resources to help learners understand HTML, CSS, JavaScript, and essential web development concepts.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js",
+    "lint": "node --check server.js && node --check script.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

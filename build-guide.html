@@ -1,920 +1,921 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IndevPhase - PC Build Guide</title>
-    <link rel="icon" type="image/png"  sizes="64x64" href="images/tablogo.png" />
-    <script>(function(){try{if(localStorage.getItem('g1-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
-    <link rel="stylesheet" href="style.css" />
-    <script src="script.js" defer></script>
-    <style> html { scroll-behavior: smooth; }</style>
-    <meta name="description" content="IndevPhase is an educational web development reviewer featuring learning materials and resources to help learners understand HTML, CSS, JavaScript, and essential web development concepts.">
-    
-    <meta name="robots" content="index, follow">
-    
-    <link rel="canonical"
-    href="https://indivphase.vercel.app/">
-    
-    <meta property="og:site_name" content="IndevPhase">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="IndevPhase – Web Development Learning Reviewer">
-    <meta property="og:description"
-    content="Explore web development learning materials and review essential HTML, CSS, and JavaScript concepts with IndevPhase.">
-    <meta property="og:url" content="https://indivphase.vercel.app/">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="IndevPhase – Web Development Learning Reviewer">
-    <meta name="twitter:description" content="Learn and review HTML, CSS, JavaScript, and essential web development concepts with IndevPhase.">
-</head>
-<body>
-    <header class="site-header">
-        <a href="index.html" class="brand-link">
-            <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
-        </a>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>IndevPhase - PC Build Guide</title>
+        <link rel="icon" type="image/png"  sizes="64x64" href="images/tablogo.png" />
+        <script>(function(){try{if(localStorage.getItem('g1-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+        <link rel="stylesheet" href="style.css?v=2" />
+        <script src="script.js?v=3" defer></script>
+        <style> html { scroll-behavior: smooth; }</style>
+        <meta name="description" content="IndevPhase is an educational web development reviewer featuring learning materials and resources to help learners understand HTML, CSS, JavaScript, and essential web development concepts.">
 
-        <div class="header-controls">
-            <button type="button" class="icon-btn theme-toggle-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            </button>
+        <meta name="robots" content="index, follow">
 
-            <a href="index.html" class="icon-btn" aria-label="Home">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 10.5 12 3l9 7.5"></path>
-                    <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
-                </svg>
+        <link rel="canonical"
+            href="https://indivphase.vercel.app/"
+        >
+
+        <meta property="og:site_name" content="IndevPhase">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="IndevPhase – Web Development Learning Reviewer">
+        <meta property="og:description"
+            content="Explore web development learning materials and review essential HTML, CSS, and JavaScript concepts with IndevPhase."
+        >
+        <meta property="og:url" content="https://indivphase.vercel.app/">
+
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="IndevPhase – Web Development Learning Reviewer">
+        <meta name="twitter:description" content="Learn and review HTML, CSS, JavaScript, and essential web development concepts with IndevPhase.">
+    </head>
+    <body>
+        <header class="site-header">
+            <a href="index.html" class="brand-link">
+                <img src="images/logo.png" alt="G1 Tech 101 Foundation logo" />
             </a>
 
-            <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-                
-            </button>
-        </div>
-    </header>
+            <div class="header-controls">
+                <button type="button" class="icon-btn theme-toggle-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
 
-    <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
-        <div class="global-menu-header">
-            <span class="global-menu-title">Learning Areas</span>
-            <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
-        </div>
+                <a href="index.html" class="icon-btn" aria-label="Home">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10.5 12 3l9 7.5"></path>
+                        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+                    </svg>
+                </a>
 
-        <ul class="global-menu-list">
-            <li class="global-area-card">
-                <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
-                <p class="global-area-note">Unified HTML, CSS, and Review curriculum with interactive examples and references.</p>
+                <button type="button" class="menu-btn" popovertarget="global-menu" aria-label="Toggle website navigation menu">
+                    <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
 
-                <ul class="menu-main-list">
-                    <li class="menu-main-item">
-                        <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-html">
-                            <span class="menu-toggle-label">HTML</span>
-                            <span class="menu-toggle-meta">
-                                <span class="menu-count-badge">4 CATEGORIES</span>
-                                <span class="menu-chevron" aria-hidden="true"></span>
-                            </span>
-                        </button>
-                        <div id="menu-panel-html" class="menu-level-panel" hidden>
-                            <ul class="menu-cat-list">
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-basic">
-                                    <span class="menu-toggle-label">1. Basic HTML</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">8 modules</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-html-basic" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
-                                        <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
-                                        <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
-                                        <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
-                                        <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
-                                        <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
-                                        <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
-                                        <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
-                                        <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-semantic">
-                                    <span class="menu-toggle-label">2. Semantic HTML</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">4 modules</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-html-semantic" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
-                                        <li><a href="webrespo.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
-                                        <li><a href="webrespo.html#understanding-nuanced-semantic-elements">Understanding Nuanced Semantic Elements</a></li>
-                                        <li><a href="webrespo.html#working-with-text-and-time-semantic-elements">Working with Text and Time Semantic Elements</a></li>
-                                        <li><a href="webrespo.html#working-with-specialized-semantic-elements">Working with Specialized Semantic Elements</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-forms">
-                                    <span class="menu-toggle-label">3. Forms and Tables</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">3 modules</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-html-forms" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
-                                        <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
-                                        <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
-                                        <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-accessibility">
-                                    <span class="menu-toggle-label">4. Accessibility</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">4 modules</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-html-accessibility" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
-                                        <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
-                                        <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
-                                        <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
-                                        <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="menu-main-item">
-                        <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-css">
-                            <span class="menu-toggle-label">CSS</span>
-                            <span class="menu-toggle-meta">
-                                <span class="menu-count-badge">16 CATEGORIES</span>
-                                <span class="menu-chevron" aria-hidden="true"></span>
-                            </span>
-                        </button>
-                        <div id="menu-panel-css" class="menu-level-panel" hidden>
-                            <ul class="menu-cat-list">
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-basic-css">
-                                    <span class="menu-toggle-label">1. Basic CSS</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">26</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-basic-css" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-basic-css">Basic CSS Overview</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">What Is CSS?</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#what-is-css-and-its-role">What Is CSS, and What Is Its Role on the Web?</a></li>
-                                        <li><a href="webrespo.html#basic-anatomy-of-a-css-rule">What Is the Basic Anatomy of a CSS Rule?</a></li>
-                                        <li><a href="webrespo.html#what-is-the-meta-viewport-element-used-for">What Is the Meta Viewport Element Used For?</a></li>
-                                        <li><a href="webrespo.html#default-browser-styles-applied-to-html">What Are Some Default Browser Styles Applied to HTML?</a></li>
-                                        <li><a href="webrespo.html#inline-internal-external-css">What Are Inline, Internal, and External CSS, and When Should You Use Each One?</a></li>
-                                        <li><a href="webrespo.html#how-width-and-height-work">How Do Width and Height Work?</a></li>
-                                        <li><a href="webrespo.html#different-types-of-css-combinators">What Are the Different Types of CSS Combinators?</a></li>
-                                        <li><a href="webrespo.html#inline-vs-block-level-elements-css">What Is the Difference Between Inline and Block-Level Elements in CSS?</a></li>
-                                        <li><a href="webrespo.html#how-inline-block-works">How Does Inline-Block Work, and How Does It Differ from Inline and Block Elements?</a></li>
-                                        <li><a href="webrespo.html#what-are-margins-and-padding">What Are Margins and Padding, and How Do They Work?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">CSS Specificity, the Cascade Algorithm, and Inheritance</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-specificity-inline-internal-external">What Is CSS Specificity, and the Specificity for Inline, Internal, and External CSS?</a></li>
-                                        <li><a href="webrespo.html#universal-selector-specificity">What Is the Universal Selector, and What Is Its Specificity?</a></li>
-                                        <li><a href="webrespo.html#specificity-for-type-selectors">What Is the Specificity for Type Selectors?</a></li>
-                                        <li><a href="webrespo.html#specificity-for-class-selectors">What Is the Specificity for Class Selectors?</a></li>
-                                        <li><a href="webrespo.html#specificity-for-id-selectors">What Is the Specificity for ID Selectors?</a></li>
-                                        <li><a href="webrespo.html#what-is-the-important-keyword">What Is the important Keyword, and What Are the Best Practices for Using It?</a></li>
-                                        <li><a href="webrespo.html#how-the-cascade-algorithm-works">How Does the Cascade Algorithm Work at a High Level?</a></li>
-                                        <li><a href="webrespo.html#how-inheritance-works-in-css">How Does Inheritance Work with CSS at a High Level?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Styling Lists and Links</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#space-list-items-margin-line-height">How Do You Space List Items Using margin or line-height?</a></li>
-                                        <li><a href="webrespo.html#different-list-style-properties">How Do the Different list-style Properties Work?</a></li>
-                                        <li><a href="webrespo.html#why-default-link-styles-important">Why Are Default Link Styles Important for Usability on the Web?</a></li>
-                                        <li><a href="webrespo.html#how-to-style-different-link-states">How Do You Style the Different Link States?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Working with Backgrounds and Borders</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#background-image-size-repeat-position-attachment">How Do Background Image Size, Repeat, Position, and Attachment Work?</a></li>
-                                        <li><a href="webrespo.html#what-is-a-background-gradient">What Is a Background Gradient, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#accessibility-considerations-for-backgrounds">What Are Some Accessibility Considerations for Backgrounds?</a></li>
-                                        <li><a href="webrespo.html#different-ways-add-borders-around-images">What Are the Different Ways You Can Add Borders Around Images?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-design">
-                                    <span class="menu-toggle-label">2. Design</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">21</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-design" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-design">Design Overview</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">User Interface Design Fundamentals</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#common-design-terms">What Are Common Design Terms to Help You Communicate with Designers?</a></li>
-                                        <li><a href="webrespo.html#good-background-foreground-contrast">How Do You Create Good Background and Foreground Contrast in Your Designs?</a></li>
-                                        <li><a href="webrespo.html#importance-of-good-visual-hierarchy">What Is the Importance of Good Visual Hierarchy in Design?</a></li>
-                                        <li><a href="webrespo.html#how-scale-works-in-design">How Does Scale Work in Design?</a></li>
-                                        <li><a href="webrespo.html#how-alignment-works-in-design">How Does Alignment Work in Design?</a></li>
-                                        <li><a href="webrespo.html#importance-of-whitespace-in-design">What Is the Importance of Whitespace in Design?</a></li>
-                                        <li><a href="webrespo.html#best-practices-working-with-images-design">What Are Best Practices for Working with Images in Your Designs?</a></li>
-                                        <li><a href="webrespo.html#what-is-progressive-enhancement">What Is Progressive Enhancement?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">User-Centered Design</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#what-is-user-centered-design">What Is User-Centered Design?</a></li>
-                                        <li><a href="webrespo.html#user-requirements-research-testing">What Are User Requirements, User Research, and Testing?</a></li>
-                                        <li><a href="webrespo.html#best-practices-dark-mode-feature">What Are Best Practices for Designing a Dark Mode Feature?</a></li>
-                                        <li><a href="webrespo.html#best-practices-designing-breadcrumbs">What Are Best Practices for Designing Breadcrumbs?</a></li>
-                                        <li><a href="webrespo.html#best-practices-designing-cards">What Are Best Practices for Designing Cards?</a></li>
-                                        <li><a href="webrespo.html#best-practices-infinite-scrolls">What Are Best Practices for Designing Infinite Scrolls?</a></li>
-                                        <li><a href="webrespo.html#best-practices-modal-dialogs">What Are Best Practices for Designing Modal Dialogs?</a></li>
-                                        <li><a href="webrespo.html#best-practices-progress-indication">What Are Best Practices for Progress Indication on Forms, Registration, and Setup?</a></li>
-                                        <li><a href="webrespo.html#best-practices-shopping-carts">What Are Best Practices for Designing Shopping Carts?</a></li>
-                                        <li><a href="webrespo.html#what-is-progressive-disclosure">What Is Progressive Disclosure?</a></li>
-                                        <li><a href="webrespo.html#what-is-deferred-lazy-registration">What Is Deferred and Lazy Registration?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Common Design Tools</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#what-are-design-briefs">What Are Design Briefs and How Do Developers Work with Them?</a></li>
-                                        <li><a href="webrespo.html#common-tools-used-by-designers">What Are Some Common Tools Developers Should Know About That Are Used by Designers in the Industry?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-absolute-and-relative-units">
-                                    <span class="menu-toggle-label">3. Absolute and Relative Units</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">5</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-absolute-and-relative-units" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-absolute-and-relative-units">Absolute and Relative Units Overview</a></li>
-                                        <li><a href="webrespo.html#what-are-absolute-units-css">What Are Absolute Units in CSS, and When Should You Use Them?</a></li>
-                                        <li><a href="webrespo.html#what-are-percentages-css">What Are Percentages in CSS, and When Should You Use Them?</a></li>
-                                        <li><a href="webrespo.html#what-are-ems-and-rems-css">What Are ems and rems in CSS, and When Should You Use Them?</a></li>
-                                        <li><a href="webrespo.html#what-are-vh-and-vw-units">What Are vh and vw Units, and When Should You Use Them?</a></li>
-                                        <li><a href="webrespo.html#what-is-the-calc-function">What Is the calc() Function, and How Does It Work?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-pseudo-classes-and-elements">
-                                    <span class="menu-toggle-label">4. Pseudo Classes and Elements</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">7</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-pseudo-classes-and-elements" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-pseudo-classes-and-elements">Pseudo Classes and Elements Overview</a></li>
-                                        <li><a href="webrespo.html#what-are-pseudo-classes">What Are Pseudo-classes, and How Do They Work?</a></li>
-                                        <li><a href="webrespo.html#element-user-action-pseudo-classes">What Are Examples of Element User Action Pseudo-classes?</a></li>
-                                        <li><a href="webrespo.html#input-pseudo-classes">What Are Examples of Input Pseudo-classes?</a></li>
-                                        <li><a href="webrespo.html#location-pseudo-classes">What Are Examples of Location Pseudo-classes?</a></li>
-                                        <li><a href="webrespo.html#tree-structural-pseudo-classes">What Are Examples of Tree-structural Pseudo-classes?</a></li>
-                                        <li><a href="webrespo.html#functional-pseudo-classes">What Are Examples of Functional Pseudo-classes?</a></li>
-                                        <li><a href="webrespo.html#what-are-pseudo-elements">What Are Pseudo-elements, and How Do They Work?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-colors">
-                                    <span class="menu-toggle-label">5. Colors</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">6</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-colors" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-colors">Colors Overview</a></li>
-                                        <li><a href="webrespo.html#what-is-color-theory-in-design">What Is Color Theory in Design?</a></li>
-                                        <li><a href="webrespo.html#what-are-named-colors-css">What Are Named Colors in CSS, and When to Use Them?</a></li>
-                                        <li><a href="webrespo.html#rgb-color-model-and-function">What Is the RGB Color Model, and How Does the RGB Function Work in CSS?</a></li>
-                                        <li><a href="webrespo.html#hsl-color-model-and-function">What Is the HSL Color Model, and How Does the HSL Function Work in CSS?</a></li>
-                                        <li><a href="webrespo.html#what-are-hex-codes-css">What Are Hex Codes, and How Do They Work in CSS?</a></li>
-                                        <li><a href="webrespo.html#linear-and-radial-gradients-css">What Are Linear and Radial Gradients, and How Do They Work in CSS?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-styling-forms">
-                                    <span class="menu-toggle-label">6. Styling Forms</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">3</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-styling-forms" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-styling-forms">Styling Forms Overview</a></li>
-                                        <li><a href="webrespo.html#best-practices-styling-text-inputs">What Are Some Best Practices for Styling Text Inputs?</a></li>
-                                        <li><a href="webrespo.html#when-to-use-appearance-none">When Should You Use appearance: none to Deal with Issues Styling Search Inputs and Checkboxes?</a></li>
-                                        <li><a href="webrespo.html#common-issues-styling-special-inputs">What Are Common Issues When Styling Special Input Elements?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-the-box-model">
-                                    <span class="menu-toggle-label">7. The Box Model</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">7</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-the-box-model" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-the-box-model">The Box Model Overview</a></li>
-                                        <li><a href="webrespo.html#css-overflow">What Is Overflow in CSS, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-transform">What Is the CSS Transform Property, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-box-model-detail">What Is the CSS Box Model, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-margin-collapsing">What Is Margin Collapsing, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-content-box-vs-border-box">What Is the Difference Between content-box and border-box?</a></li>
-                                        <li><a href="webrespo.html#css-reset">What Is a CSS Reset, and What Are Some Common Examples?</a></li>
-                                        <li><a href="webrespo.html#css-filter">What Is the CSS Filter Property, and What Are Common Examples?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-flexbox">
-                                    <span class="menu-toggle-label">8. Flexbox</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">2</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-flexbox" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-flexbox">Flexbox Overview</a></li>
-                                        <li><a href="webrespo.html#css-flexbox-overview">What Is CSS Flexbox, and When Should You Use It?</a></li>
-                                        <li><a href="webrespo.html#css-common-flex-properties">What Are Some Common Flex Properties, and How Do They Work?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-typography">
-                                    <span class="menu-toggle-label">9. Typography</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">7</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-typography" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-typography">Typography Overview</a></li>
-                                        <li><a href="webrespo.html#css-fundamentals-of-typography">What Are the Fundamentals of Typography?</a></li>
-                                        <li><a href="webrespo.html#css-best-practices-typography">What Are Some Best Practices for Working with Typography in Your Designs?</a></li>
-                                        <li><a href="webrespo.html#css-font-families">What Are Font Families and How Do They Work?</a></li>
-                                        <li><a href="webrespo.html#css-web-safe-fonts">What Are Web Safe Fonts?</a></li>
-                                        <li><a href="webrespo.html#css-font-face-at-rule">What Is the @font-face At-Rule, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-external-fonts">How Do You Work with External Fonts Like Font Squirrel and Google Fonts?</a></li>
-                                        <li><a href="webrespo.html#css-text-shadow">What Is the text-shadow Property, and How Does It Work?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-accessibility">
-                                    <span class="menu-toggle-label">10. Accessibility</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">2</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-accessibility" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-accessibility">Accessibility Overview</a></li>
-                                        <li><a href="webrespo.html#css-contrast-checking-tools">What Are Some Tools to Check for Good Color Contrast on Sites?</a></li>
-                                        <li><a href="webrespo.html#css-hiding-content-accessibility">What Are Best Practices for Hiding Content So It Doesn't Become Inaccessible?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-positioning">
-                                    <span class="menu-toggle-label">11. Positioning</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">5</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-positioning" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-positioning">Positioning Overview</a></li>
-                                        <li><a href="webrespo.html#css-floats">What Are Common Use Cases for Using Floats, and How Do They Work?</a></li>
-                                        <li><a href="webrespo.html#css-relative-vs-static">What Is Relative Positioning, and How Does This Differ from the Default Static Positioning?</a></li>
-                                        <li><a href="webrespo.html#css-absolute-positioning">What Is Absolute Positioning, and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-fixed-and-sticky-positioning">What Is Fixed and Sticky Positioning, and How Does It Differ from Absolute Positioning?</a></li>
-                                        <li><a href="webrespo.html#css-z-index">What Is the Z-Index Property, and How Does It Work to Control the Stacking of Positioned Elements?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-attribute-selectors">
-                                    <span class="menu-toggle-label">12. Attribute Selectors</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">3</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-attribute-selectors" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-attribute-selectors">Attribute Selectors Overview</a></li>
-                                        <li><a href="webrespo.html#css-attr-href-and-title">What Is the Attribute Selector, and How Can It Be Used to Target Links with the href and title Attributes?</a></li>
-                                        <li><a href="webrespo.html#css-attr-lang-and-data-lang">How to Use the Attribute Selector to Target Elements with the lang and data-lang Attributes?</a></li>
-                                        <li><a href="webrespo.html#css-attr-ol-type">How to Use the Attribute Selector to Target Ordered List Elements with the type Attribute?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-responsive-design">
-                                    <span class="menu-toggle-label">13. Responsive Design</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">4</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-responsive-design" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-responsive-design">Responsive Design Overview</a></li>
-                                        <li><a href="webrespo.html#css-rwd-overview">What Is Responsive Web Design, and What Is Its Relationship to Tools Like CSS Grid and Flexbox?</a></li>
-                                        <li><a href="webrespo.html#css-media-queries">How Do Media Queries Work, and What Are Some Common Media Types and Features?</a></li>
-                                        <li><a href="webrespo.html#css-media-breakpoints">What Are Media Breakpoints, and What Are Common Breakpoints in Modern Design?</a></li>
-                                        <li><a href="webrespo.html#css-mobile-first">What Is the Mobile First Approach in Responsive Web Design?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-variables">
-                                    <span class="menu-toggle-label">14. Variables</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">2</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-variables" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-variables">Variables Overview</a></li>
-                                        <li><a href="webrespo.html#css-custom-properties">What Are CSS Custom Properties, and How Do They Work?</a></li>
-                                        <li><a href="webrespo.html#css-at-property-rule">What Is the @property Rule, and How Does It Work with Fallbacks?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-grid">
-                                    <span class="menu-toggle-label">15. Grid</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">9</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-grid" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-grid">Grid Overview</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Working with CSS Grid</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-grid-vs-flexbox">What Is CSS Grid, and How Does It Differ from Flexbox?</a></li>
-                                        <li><a href="webrespo.html#css-grid-fr-unit">How Can You Create Flexible Grids with the fr Unit?</a></li>
-                                        <li><a href="webrespo.html#css-grid-gaps">How Can You Create Gaps Between Tracks in a Grid?</a></li>
-                                        <li><a href="webrespo.html#css-grid-repeat">How Can You Repeat Track Listings in a Grid Layout?</a></li>
-                                        <li><a href="webrespo.html#css-grid-implicit-vs-explicit">What Is the Difference Between an Implicit and Explicit Grid?</a></li>
-                                        <li><a href="webrespo.html#css-grid-minmax">What Is the minmax() Function and How Does It Work?</a></li>
-                                        <li><a href="webrespo.html#css-grid-column-and-row">How Do the grid-column and grid-row Properties Work?</a></li>
-                                        <li><a href="webrespo.html#css-grid-template-areas">How Can You Position Items on the Grid Using the grid-template-areas Property?</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Debugging CSS</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-debugging-devtools-validators">How Can You Use the DevTools Inspection Tool and CSS Validators to Debug Your CSS?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            <li>
-                                <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-animations">
-                                    <span class="menu-toggle-label">16. Animations</span>
-                                    <span class="menu-toggle-meta">
-                                        <span class="menu-count-badge">2</span>
-                                        <span class="menu-chevron" aria-hidden="true"></span>
-                                    </span>
-                                </button>
-                                <div id="menu-panel-css-animations" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#css-animations">Animations Overview</a></li>
-                                        <li><a href="webrespo.html#css-animations-overview">What Are CSS Animations, and How Do They Work?</a></li>
-                                        <li><a href="webrespo.html#css-animations-reduced-motion">What Are Accessibility Concerns Around Using Animations, and How Can prefers-reduced-motion Help?</a></li>
-                                    </ul>
-                                </div>
-                            </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <li class="menu-main-item">
-                        <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-review">
-                            <span class="menu-toggle-label">REVIEW</span>
-                            <span class="menu-toggle-meta">
-                                <span class="menu-count-badge">3 CATEGORIES</span>
-                                <span class="menu-chevron" aria-hidden="true"></span>
-                            </span>
-                        </button>
-                        <div id="menu-panel-review" class="menu-level-panel" hidden>
-                            <ul class="menu-cat-list">
-                                <li>
-                                    <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-html">
-                                        <span class="menu-toggle-label">1. HTML Review</span>
-                                        <span class="menu-toggle-meta">
-                                            <span class="menu-count-badge">21</span>
-                                            <span class="menu-chevron" aria-hidden="true"></span>
-                                        </span>
-                                    </button>
-                                    <div id="menu-panel-review-html" class="menu-cat-panel" hidden>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#html-review">HTML Review Overview</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Basic HTML Review</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#basic-html-review">Basic HTML Review Overview</a></li>
-                                        <li><a href="webrespo.html#html-basics">HTML Basics</a></li>
-                                        <li><a href="webrespo.html#common-html-elements">Common HTML Elements</a></li>
-                                        <li><a href="webrespo.html#identifiers-and-grouping">Identifiers and Grouping</a></li>
-                                        <li><a href="webrespo.html#special-characters-and-linking">Special Characters and Linking</a></li>
-                                        <li><a href="webrespo.html#boilerplate-and-encoding">Boilerplate and Encoding</a></li>
-                                        <li><a href="webrespo.html#seo-and-social-sharing">SEO and Social Sharing</a></li>
-                                        <li><a href="webrespo.html#media-elements-and-optimization">Media Elements and Optimization</a></li>
-                                        <li><a href="webrespo.html#multimedia-integration">Multimedia Integration</a></li>
-                                        <li><a href="webrespo.html#target-attribute-types">Target Attribute Types</a></li>
-                                        <li><a href="webrespo.html#absolute-vs-relative-paths">Absolute vs. Relative Paths</a></li>
-                                        <li><a href="webrespo.html#link-states">Link States</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">Semantic HTML Review</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review Overview</a></li>
-                                        <li><a href="webrespo.html#review-importance-of-semantic-html">Importance of Semantic HTML</a></li>
-                                        <li><a href="webrespo.html#semantic-html-elements">Semantic HTML Elements</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">HTML Tables and Forms Review</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#html-tables-and-forms-review">HTML Tables and Forms Review Overview</a></li>
-                                        <li><a href="webrespo.html#html-form-elements-and-attributes">HTML Form Elements and Attributes</a></li>
-                                        <li><a href="webrespo.html#working-with-html-table-elements-and-attributes">Working with HTML Table Elements and Attributes</a></li>
-                                        <li><a href="webrespo.html#review-working-with-html-tools">Working with HTML Tools</a></li>
-                                    </ul>
-                                    <span class="menu-group-heading">HTML Accessibility Review</span>
-                                    <ul class="menu-topic-list">
-                                        <li><a href="webrespo.html#html-accessibility-review">HTML Accessibility Review Overview</a></li>
-                                        <li><a href="webrespo.html#introduction-to-accessibility">Introduction to Accessibility</a></li>
-                                        <li><a href="webrespo.html#assistive-technology-for-accessibility">Assistive Technology for Accessibility</a></li>
-                                        <li><a href="webrespo.html#accessibility-auditing-tools">Accessibility Auditing Tools</a></li>
-                                        <li><a href="webrespo.html#accessibility-best-practices">Accessibility Best Practices</a></li>
-                                        <li><a href="webrespo.html#wai-aria-roles-and-attributes">WAI-ARIA, Roles, and Attributes</a></li>
-                                    </ul>
-                                    </div>
-                                </li>
-
-                                <li>
-                                    <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-css">
-                                        <span class="menu-toggle-label">2. CSS Review</span>
-                                        <span class="menu-toggle-meta">
-                                            <span class="menu-count-badge">67</span>
-                                            <span class="menu-chevron" aria-hidden="true"></span>
-                                        </span>
-                                    </button>
-                                    <div id="menu-panel-review-css" class="menu-cat-panel" hidden>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review">CSS Review Overview</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Basic CSS &amp; Specificity</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-basics">CSS Basics</a></li>
-                                            <li><a href="webrespo.html#css-review-inline-internal-external">Inline, Internal, and External CSS</a></li>
-                                            <li><a href="webrespo.html#css-review-width-height">Working With the width and height Properties</a></li>
-                                            <li><a href="webrespo.html#css-review-combinators">Different Types of CSS Combinators</a></li>
-                                            <li><a href="webrespo.html#css-review-display-elements">Inline, Block, and Inline-Block Level Elements</a></li>
-                                            <li><a href="webrespo.html#css-review-margin-padding">Margin and Padding</a></li>
-                                            <li><a href="webrespo.html#css-review-specificity">CSS Specificity</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Design &amp; Units</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-design-terminology">Design Terminology</a></li>
-                                            <li><a href="webrespo.html#css-review-ui-fundamentals">UI Design Fundamentals</a></li>
-                                            <li><a href="webrespo.html#css-review-design-best-practices">Design Best Practices</a></li>
-                                            <li><a href="webrespo.html#css-review-design-tools">Common Design Tools</a></li>
-                                            <li><a href="webrespo.html#css-review-absolute-units">Absolute Units</a></li>
-                                            <li><a href="webrespo.html#css-review-relative-units">Relative Units</a></li>
-                                            <li><a href="webrespo.html#css-review-calc-function">calc Function</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Pseudo-classes, Colors &amp; Forms</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-user-action-pseudo-classes">User Action Pseudo-classes</a></li>
-                                            <li><a href="webrespo.html#css-review-input-pseudo-classes">Input Pseudo-classes</a></li>
-                                            <li><a href="webrespo.html#css-review-location-pseudo-classes">Location Pseudo-classes</a></li>
-                                            <li><a href="webrespo.html#css-review-tree-structural-pseudo-classes">Tree-structural Pseudo-classes</a></li>
-                                            <li><a href="webrespo.html#css-review-functional-pseudo-classes">Functional Pseudo-classes</a></li>
-                                            <li><a href="webrespo.html#css-review-pseudo-elements">Pseudo-elements</a></li>
-                                            <li><a href="webrespo.html#css-review-color-theory">Color Theory</a></li>
-                                            <li><a href="webrespo.html#css-review-colors-in-css">Different Ways to Work with Colors in CSS</a></li>
-                                            <li><a href="webrespo.html#css-review-box-shadow">box-shadow Property</a></li>
-                                            <li><a href="webrespo.html#css-review-gradients">Linear and Radial Gradients</a></li>
-                                            <li><a href="webrespo.html#css-review-styling-inputs">Best Practices for Styling Inputs</a></li>
-                                            <li><a href="webrespo.html#css-review-appearance-none">Using appearance: none for Inputs</a></li>
-                                            <li><a href="webrespo.html#css-review-datetime-color-inputs">Common Issues Styling datetime-local and color Properties</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Box Model, Flexbox &amp; Typography</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-overflow">CSS Overflow Property</a></li>
-                                            <li><a href="webrespo.html#css-review-transform">CSS Transform Property</a></li>
-                                            <li><a href="webrespo.html#css-review-box-model">The Box Model</a></li>
-                                            <li><a href="webrespo.html#css-review-margin-collapse">Margin Collapse</a></li>
-                                            <li><a href="webrespo.html#css-review-box-sizing">The content-box and border-box Property Values</a></li>
-                                            <li><a href="webrespo.html#css-review-reset">CSS Reset</a></li>
-                                            <li><a href="webrespo.html#css-review-filter">CSS Filter Property</a></li>
-                                            <li><a href="webrespo.html#css-review-flexbox-model">Introduction to CSS Flexbox and Flex Model</a></li>
-                                            <li><a href="webrespo.html#css-review-flex-direction">The flex-direction Property</a></li>
-                                            <li><a href="webrespo.html#css-review-flex-wrap">The flex-wrap Property</a></li>
-                                            <li><a href="webrespo.html#css-review-justify-content">The justify-content Property</a></li>
-                                            <li><a href="webrespo.html#css-review-align-items">The align-items Property</a></li>
-                                            <li><a href="webrespo.html#css-review-typography">Introduction to Typography</a></li>
-                                            <li><a href="webrespo.html#css-review-font-family">CSS font-family Property</a></li>
-                                            <li><a href="webrespo.html#css-review-web-safe-fonts">Web Safe Fonts</a></li>
-                                            <li><a href="webrespo.html#css-review-font-face">At-rules and the @font-face At-rule</a></li>
-                                            <li><a href="webrespo.html#css-review-external-fonts">Working With External Fonts</a></li>
-                                            <li><a href="webrespo.html#css-review-text-shadow">text-shadow Property</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Accessibility &amp; Attribute Selectors</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-contrast-tools">Color Contrast Tools</a></li>
-                                            <li><a href="webrespo.html#css-review-accessibility-tree">Accessibility Tree</a></li>
-                                            <li><a href="webrespo.html#css-review-max-function">max() Function</a></li>
-                                            <li><a href="webrespo.html#css-review-accessibility-best-practices">Best Practices with CSS and Accessibility</a></li>
-                                            <li><a href="webrespo.html#css-review-hiding-content-attributes">Hiding Content with HTML Attributes</a></li>
-                                            <li><a href="webrespo.html#css-review-placeholder-accessibility">Accessibility Issue of the placeholder Attribute</a></li>
-                                            <li><a href="webrespo.html#css-review-attribute-selectors-links">Working with Different Attribute Selectors and Links</a></li>
-                                            <li><a href="webrespo.html#css-review-lang-data-lang">Targeting Elements with the lang and data-lang Attribute</a></li>
-                                            <li><a href="webrespo.html#css-review-ol-type">Working with the Attribute Selector, Ordered List Elements and the type Attribute</a></li>
-                                        </ul>
-                                        <span class="menu-group-heading">Positioning, Responsive, Variables, Grid &amp; Animations</span>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#css-review-floats">Working With Floats</a></li>
-                                            <li><a href="webrespo.html#css-review-static-relative-absolute">Static, Relative and Absolute Positioning</a></li>
-                                            <li><a href="webrespo.html#css-review-fixed-sticky">Fixed and Sticky Positioning</a></li>
-                                            <li><a href="webrespo.html#css-review-z-index">Working With the z-index Property</a></li>
-                                            <li><a href="webrespo.html#css-review-responsive-web-design">Responsive Web Design</a></li>
-                                            <li><a href="webrespo.html#css-review-media-queries">Media Queries</a></li>
-                                            <li><a href="webrespo.html#css-review-media-breakpoints">Common Media Breakpoints</a></li>
-                                            <li><a href="webrespo.html#css-review-mobile-first">Mobile first approach</a></li>
-                                            <li><a href="webrespo.html#css-review-custom-properties">CSS Custom Properties (CSS Variables)</a></li>
-                                            <li><a href="webrespo.html#css-review-at-property">The @property Rule</a></li>
-                                            <li><a href="webrespo.html#css-review-grid-basics">CSS Grid Basics</a></li>
-                                            <li><a href="webrespo.html#css-review-animation-basics">CSS Animation Basics</a></li>
-                                            <li><a href="webrespo.html#css-review-prefers-reduced-motion">Accessibility and the prefers-reduced-motion Media Query</a></li>
-                                        </ul>
-                                    </div>
-                                </li>
-
-                                <li>
-                                    <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-computer-basics">
-                                        <span class="menu-toggle-label">3. Computer Basics Review</span>
-                                        <span class="menu-toggle-meta">
-                                            <span class="menu-count-badge">3</span>
-                                            <span class="menu-chevron" aria-hidden="true"></span>
-                                        </span>
-                                    </button>
-                                    <div id="menu-panel-review-computer-basics" class="menu-cat-panel" hidden>
-                                        <ul class="menu-topic-list">
-                                            <li><a href="webrespo.html#computer-basics-review">Computer Basics Review Overview</a></li>
-                                            <li><a href="webrespo.html#cb-understanding-computer-internet-tooling">Understanding Computer, Internet, and Developer Tooling Basics</a></li>
-                                            <li><a href="webrespo.html#cb-working-with-files-and-media">Working With Files, File Systems, and Media Formats</a></li>
-                                            <li><a href="webrespo.html#cb-browsing-the-web-effectively">Browsing the Web Effectively</a></li>
-                                        </ul>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-                </ul>
-            </li>
-
-            <li class="global-area-card">
-                <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
-                <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
-            </li>
-
-            <li class="global-area-card">
-                <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
-                <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
-            </li>
-
-            <li class="global-area-card">
-                <a href="conversions.html" class="global-area-link">Number Conversions</a>
-                <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
-            </li>
-        </ul>
-    </nav>
-
-    <main>
-        <section class="intro-box">
-            <h1>PC Build Guide</h1>
-            <p>Building a custom PC is an empowering and cost-effective DIY experience. Whether you are assembling a high-performance gaming, video editing, graphics design, or daily computing, following a structured workflow ensures a smooth and safe assembly process.</p>
-        </section>
-
-        <section>
-            <h2>Step 1: Define Your Goals &amp; Choose Components</h2>
-            <p>Determine what you will use your computer for before purchasing hardware. Your workload guides component selection and budget allocation. You can use online planning tools like <a href="https://pcpartpicker.com/" target="_blank" rel="noopener noreferrer">PCPartPicker</a> to check hardware compatibility and plan your build.</p>
-
-            <h3>Example: Balanced Mid-Range Build Specifications</h3>
-            <p>This balanced mid-range configuration handles 1080p/1440p gaming, multitasking, photo editing in Photoshop, and video rendering cleanly:</p>
-
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Component</th>
-                            <th scope="col">Recommended Specs</th>
-                            <th scope="col">Estimated Price (USD / PHP)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Central Processing Unit (CPU)</strong></td>
-                            <td>AMD Ryzen 5 5600 / Intel Core i5-12400F</td>
-                            <td>$130 / &#8369;7,400</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Motherboard</strong></td>
-                            <td>ASUS ROG Strix B550 / B660 Chipset</td>
-                            <td>$110 / &#8369;6,300</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Random Access Memory (RAM)</strong></td>
-                            <td>16GB (2x8GB) DDR4 3200MHz Dual-Channel</td>
-                            <td>$45 / &#8369;2,600</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Graphics Processing Unit (GPU)</strong></td>
-                            <td>NVIDIA GeForce RTX 4060 8GB</td>
-                            <td>$290 / &#8369;16,500</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Power Supply Unit (PSU)</strong></td>
-                            <td>Corsair 650W 80+ Bronze Certified PSU</td>
-                            <td>$65 / &#8369;3,700</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Storage Drive (SSD)</strong></td>
-                            <td>1TB NVMe M.2 Solid State Drive</td>
-                            <td>$60 / &#8369;3,400</td>
-                        </tr>
-                        <tr>
-                            <td><strong>PC Case / Chassis</strong></td>
-                            <td>Mid-Tower Airflow Case with Mesh Front &amp; Tempered Glass</td>
-                            <td>$55 / &#8369;3,100</td>
-                        </tr>
-                    </tbody>
-                </table>
+                </button>
             </div>
-        </section>
+        </header>
 
-        <section>
-            <h2>Step 2: Prepare Your Workspace</h2>
-            <p>Proper preparation prevents component damage from static discharge or physical drops:</p>
-            <ul class="check-list">
-                <li>Ensure your workspace is clean, flat, well-lit, and roomy.</li>
-                <li>Avoid assembling directly on carpet to prevent static electricity build-up. Work on a wooden, plastic, or rubberized table.</li>
-                <li>Keep liquids, food, and clutter far away from sensitive electronic hardware.</li>
-                <li>Gather your tools before starting: a magnetic #2 Phillips screwdriver, zip ties, and an anti-static wrist strap or mat.</li>
+        <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
+            <div class="global-menu-header">
+                <span class="global-menu-title">Learning Areas</span>
+                <button type="button" class="close-btn" popovertarget="global-menu" popovertargetaction="hide" aria-label="Close navigation menu">&times;</button>
+            </div>
+
+            <ul class="global-menu-list">
+                <li class="global-area-card">
+                    <a href="webrespo.html" class="global-area-link">Web Response Course &lt;/&gt;</a>
+                    <p class="global-area-note">Unified HTML, CSS, and Review curriculum with interactive examples and references.</p>
+
+                    <ul class="menu-main-list">
+                        <li class="menu-main-item">
+                            <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-html">
+                                <span class="menu-toggle-label">HTML</span>
+                                <span class="menu-toggle-meta">
+                                    <span class="menu-count-badge">4 CATEGORIES</span>
+                                    <span class="menu-chevron" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                            <div id="menu-panel-html" class="menu-level-panel" hidden>
+                                <ul class="menu-cat-list">
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-basic">
+                                            <span class="menu-toggle-label">1. Basic HTML</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">8 modules</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-html-basic" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#basic-html">Basic HTML Overview</a></li>
+                                                <li><a href="webrespo.html#understanding-html-attributes">Understanding HTML Attributes</a></li>
+                                                <li><a href="webrespo.html#understanding-the-html-boilerplate">Understanding the HTML Boilerplate</a></li>
+                                                <li><a href="webrespo.html#html-fundamentals">HTML Fundamentals</a></li>
+                                                <li><a href="webrespo.html#understanding-how-html-affects-seo">Understanding How HTML Affects SEO</a></li>
+                                                <li><a href="webrespo.html#working-with-audio-and-video-elements">Working with Audio and Video Elements</a></li>
+                                                <li><a href="webrespo.html#working-with-images-and-svgs">Working with Images and SVGs</a></li>
+                                                <li><a href="webrespo.html#working-with-the-iframe-element">Working with the iframe Element</a></li>
+                                                <li><a href="webrespo.html#working-with-links">Working with Links</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-semantic">
+                                            <span class="menu-toggle-label">2. Semantic HTML</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">4 modules</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-html-semantic" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#semantic-html">Semantic HTML Overview</a></li>
+                                                <li><a href="webrespo.html#importance-of-semantic-html">Importance of Semantic HTML</a></li>
+                                                <li><a href="webrespo.html#understanding-nuanced-semantic-elements">Understanding Nuanced Semantic Elements</a></li>
+                                                <li><a href="webrespo.html#working-with-text-and-time-semantic-elements">Working with Text and Time Semantic Elements</a></li>
+                                                <li><a href="webrespo.html#working-with-specialized-semantic-elements">Working with Specialized Semantic Elements</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-forms">
+                                            <span class="menu-toggle-label">3. Forms and Tables</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">3 modules</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-html-forms" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#forms-and-tables">Forms and Tables Overview</a></li>
+                                                <li><a href="webrespo.html#working-with-forms">Working with Forms</a></li>
+                                                <li><a href="webrespo.html#working-with-tables">Working with Tables</a></li>
+                                                <li><a href="webrespo.html#working-with-html-tools">Working with HTML Tools</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-html-accessibility">
+                                            <span class="menu-toggle-label">4. Accessibility</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">4 modules</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-html-accessibility" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#accessibility">Accessibility Overview</a></li>
+                                                <li><a href="webrespo.html#importance-of-accessibility-and-good-html-structure">Importance of Accessibility and Good HTML Structure</a></li>
+                                                <li><a href="webrespo.html#working-with-accessible-tables-and-forms">Working with Accessible Tables and Forms</a></li>
+                                                <li><a href="webrespo.html#introduction-to-aria">Introduction to ARIA</a></li>
+                                                <li><a href="webrespo.html#working-with-accessible-media-elements">Working with Accessible Media Elements</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="menu-main-item">
+                            <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-css">
+                                <span class="menu-toggle-label">CSS</span>
+                                <span class="menu-toggle-meta">
+                                    <span class="menu-count-badge">16 CATEGORIES</span>
+                                    <span class="menu-chevron" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                            <div id="menu-panel-css" class="menu-level-panel" hidden>
+                                <ul class="menu-cat-list">
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-basic-css">
+                                            <span class="menu-toggle-label">1. Basic CSS</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">26</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-basic-css" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-basic-css">Basic CSS Overview</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">What Is CSS?</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#what-is-css-and-its-role">What Is CSS, and What Is Its Role on the Web?</a></li>
+                                                <li><a href="webrespo.html#basic-anatomy-of-a-css-rule">What Is the Basic Anatomy of a CSS Rule?</a></li>
+                                                <li><a href="webrespo.html#what-is-the-meta-viewport-element-used-for">What Is the Meta Viewport Element Used For?</a></li>
+                                                <li><a href="webrespo.html#default-browser-styles-applied-to-html">What Are Some Default Browser Styles Applied to HTML?</a></li>
+                                                <li><a href="webrespo.html#inline-internal-external-css">What Are Inline, Internal, and External CSS, and When Should You Use Each One?</a></li>
+                                                <li><a href="webrespo.html#how-width-and-height-work">How Do Width and Height Work?</a></li>
+                                                <li><a href="webrespo.html#different-types-of-css-combinators">What Are the Different Types of CSS Combinators?</a></li>
+                                                <li><a href="webrespo.html#inline-vs-block-level-elements-css">What Is the Difference Between Inline and Block-Level Elements in CSS?</a></li>
+                                                <li><a href="webrespo.html#how-inline-block-works">How Does Inline-Block Work, and How Does It Differ from Inline and Block Elements?</a></li>
+                                                <li><a href="webrespo.html#what-are-margins-and-padding">What Are Margins and Padding, and How Do They Work?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">CSS Specificity, the Cascade Algorithm, and Inheritance</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-specificity-inline-internal-external">What Is CSS Specificity, and the Specificity for Inline, Internal, and External CSS?</a></li>
+                                                <li><a href="webrespo.html#universal-selector-specificity">What Is the Universal Selector, and What Is Its Specificity?</a></li>
+                                                <li><a href="webrespo.html#specificity-for-type-selectors">What Is the Specificity for Type Selectors?</a></li>
+                                                <li><a href="webrespo.html#specificity-for-class-selectors">What Is the Specificity for Class Selectors?</a></li>
+                                                <li><a href="webrespo.html#specificity-for-id-selectors">What Is the Specificity for ID Selectors?</a></li>
+                                                <li><a href="webrespo.html#what-is-the-important-keyword">What Is the important Keyword, and What Are the Best Practices for Using It?</a></li>
+                                                <li><a href="webrespo.html#how-the-cascade-algorithm-works">How Does the Cascade Algorithm Work at a High Level?</a></li>
+                                                <li><a href="webrespo.html#how-inheritance-works-in-css">How Does Inheritance Work with CSS at a High Level?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Styling Lists and Links</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#space-list-items-margin-line-height">How Do You Space List Items Using margin or line-height?</a></li>
+                                                <li><a href="webrespo.html#different-list-style-properties">How Do the Different list-style Properties Work?</a></li>
+                                                <li><a href="webrespo.html#why-default-link-styles-important">Why Are Default Link Styles Important for Usability on the Web?</a></li>
+                                                <li><a href="webrespo.html#how-to-style-different-link-states">How Do You Style the Different Link States?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Working with Backgrounds and Borders</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#background-image-size-repeat-position-attachment">How Do Background Image Size, Repeat, Position, and Attachment Work?</a></li>
+                                                <li><a href="webrespo.html#what-is-a-background-gradient">What Is a Background Gradient, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#accessibility-considerations-for-backgrounds">What Are Some Accessibility Considerations for Backgrounds?</a></li>
+                                                <li><a href="webrespo.html#different-ways-add-borders-around-images">What Are the Different Ways You Can Add Borders Around Images?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-design">
+                                            <span class="menu-toggle-label">2. Design</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">21</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-design" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-design">Design Overview</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">User Interface Design Fundamentals</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#common-design-terms">What Are Common Design Terms to Help You Communicate with Designers?</a></li>
+                                                <li><a href="webrespo.html#good-background-foreground-contrast">How Do You Create Good Background and Foreground Contrast in Your Designs?</a></li>
+                                                <li><a href="webrespo.html#importance-of-good-visual-hierarchy">What Is the Importance of Good Visual Hierarchy in Design?</a></li>
+                                                <li><a href="webrespo.html#how-scale-works-in-design">How Does Scale Work in Design?</a></li>
+                                                <li><a href="webrespo.html#how-alignment-works-in-design">How Does Alignment Work in Design?</a></li>
+                                                <li><a href="webrespo.html#importance-of-whitespace-in-design">What Is the Importance of Whitespace in Design?</a></li>
+                                                <li><a href="webrespo.html#best-practices-working-with-images-design">What Are Best Practices for Working with Images in Your Designs?</a></li>
+                                                <li><a href="webrespo.html#what-is-progressive-enhancement">What Is Progressive Enhancement?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">User-Centered Design</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#what-is-user-centered-design">What Is User-Centered Design?</a></li>
+                                                <li><a href="webrespo.html#user-requirements-research-testing">What Are User Requirements, User Research, and Testing?</a></li>
+                                                <li><a href="webrespo.html#best-practices-dark-mode-feature">What Are Best Practices for Designing a Dark Mode Feature?</a></li>
+                                                <li><a href="webrespo.html#best-practices-designing-breadcrumbs">What Are Best Practices for Designing Breadcrumbs?</a></li>
+                                                <li><a href="webrespo.html#best-practices-designing-cards">What Are Best Practices for Designing Cards?</a></li>
+                                                <li><a href="webrespo.html#best-practices-infinite-scrolls">What Are Best Practices for Designing Infinite Scrolls?</a></li>
+                                                <li><a href="webrespo.html#best-practices-modal-dialogs">What Are Best Practices for Designing Modal Dialogs?</a></li>
+                                                <li><a href="webrespo.html#best-practices-progress-indication">What Are Best Practices for Progress Indication on Forms, Registration, and Setup?</a></li>
+                                                <li><a href="webrespo.html#best-practices-shopping-carts">What Are Best Practices for Designing Shopping Carts?</a></li>
+                                                <li><a href="webrespo.html#what-is-progressive-disclosure">What Is Progressive Disclosure?</a></li>
+                                                <li><a href="webrespo.html#what-is-deferred-lazy-registration">What Is Deferred and Lazy Registration?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Common Design Tools</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#what-are-design-briefs">What Are Design Briefs and How Do Developers Work with Them?</a></li>
+                                                <li><a href="webrespo.html#common-tools-used-by-designers">What Are Some Common Tools Developers Should Know About That Are Used by Designers in the Industry?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-absolute-and-relative-units">
+                                            <span class="menu-toggle-label">3. Absolute and Relative Units</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">5</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-absolute-and-relative-units" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-absolute-and-relative-units">Absolute and Relative Units Overview</a></li>
+                                                <li><a href="webrespo.html#what-are-absolute-units-css">What Are Absolute Units in CSS, and When Should You Use Them?</a></li>
+                                                <li><a href="webrespo.html#what-are-percentages-css">What Are Percentages in CSS, and When Should You Use Them?</a></li>
+                                                <li><a href="webrespo.html#what-are-ems-and-rems-css">What Are ems and rems in CSS, and When Should You Use Them?</a></li>
+                                                <li><a href="webrespo.html#what-are-vh-and-vw-units">What Are vh and vw Units, and When Should You Use Them?</a></li>
+                                                <li><a href="webrespo.html#what-is-the-calc-function">What Is the calc() Function, and How Does It Work?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-pseudo-classes-and-elements">
+                                            <span class="menu-toggle-label">4. Pseudo Classes and Elements</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">7</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-pseudo-classes-and-elements" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-pseudo-classes-and-elements">Pseudo Classes and Elements Overview</a></li>
+                                                <li><a href="webrespo.html#what-are-pseudo-classes">What Are Pseudo-classes, and How Do They Work?</a></li>
+                                                <li><a href="webrespo.html#element-user-action-pseudo-classes">What Are Examples of Element User Action Pseudo-classes?</a></li>
+                                                <li><a href="webrespo.html#input-pseudo-classes">What Are Examples of Input Pseudo-classes?</a></li>
+                                                <li><a href="webrespo.html#location-pseudo-classes">What Are Examples of Location Pseudo-classes?</a></li>
+                                                <li><a href="webrespo.html#tree-structural-pseudo-classes">What Are Examples of Tree-structural Pseudo-classes?</a></li>
+                                                <li><a href="webrespo.html#functional-pseudo-classes">What Are Examples of Functional Pseudo-classes?</a></li>
+                                                <li><a href="webrespo.html#what-are-pseudo-elements">What Are Pseudo-elements, and How Do They Work?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-colors">
+                                            <span class="menu-toggle-label">5. Colors</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">6</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-colors" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-colors">Colors Overview</a></li>
+                                                <li><a href="webrespo.html#what-is-color-theory-in-design">What Is Color Theory in Design?</a></li>
+                                                <li><a href="webrespo.html#what-are-named-colors-css">What Are Named Colors in CSS, and When to Use Them?</a></li>
+                                                <li><a href="webrespo.html#rgb-color-model-and-function">What Is the RGB Color Model, and How Does the RGB Function Work in CSS?</a></li>
+                                                <li><a href="webrespo.html#hsl-color-model-and-function">What Is the HSL Color Model, and How Does the HSL Function Work in CSS?</a></li>
+                                                <li><a href="webrespo.html#what-are-hex-codes-css">What Are Hex Codes, and How Do They Work in CSS?</a></li>
+                                                <li><a href="webrespo.html#linear-and-radial-gradients-css">What Are Linear and Radial Gradients, and How Do They Work in CSS?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-styling-forms">
+                                            <span class="menu-toggle-label">6. Styling Forms</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">3</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-styling-forms" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-styling-forms">Styling Forms Overview</a></li>
+                                                <li><a href="webrespo.html#best-practices-styling-text-inputs">What Are Some Best Practices for Styling Text Inputs?</a></li>
+                                                <li><a href="webrespo.html#when-to-use-appearance-none">When Should You Use appearance: none to Deal with Issues Styling Search Inputs and Checkboxes?</a></li>
+                                                <li><a href="webrespo.html#common-issues-styling-special-inputs">What Are Common Issues When Styling Special Input Elements?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-the-box-model">
+                                            <span class="menu-toggle-label">7. The Box Model</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">7</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-the-box-model" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-the-box-model">The Box Model Overview</a></li>
+                                                <li><a href="webrespo.html#css-overflow">What Is Overflow in CSS, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-transform">What Is the CSS Transform Property, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-box-model-detail">What Is the CSS Box Model, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-margin-collapsing">What Is Margin Collapsing, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-content-box-vs-border-box">What Is the Difference Between content-box and border-box?</a></li>
+                                                <li><a href="webrespo.html#css-reset">What Is a CSS Reset, and What Are Some Common Examples?</a></li>
+                                                <li><a href="webrespo.html#css-filter">What Is the CSS Filter Property, and What Are Common Examples?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-flexbox">
+                                            <span class="menu-toggle-label">8. Flexbox</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">2</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-flexbox" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-flexbox">Flexbox Overview</a></li>
+                                                <li><a href="webrespo.html#css-flexbox-overview">What Is CSS Flexbox, and When Should You Use It?</a></li>
+                                                <li><a href="webrespo.html#css-common-flex-properties">What Are Some Common Flex Properties, and How Do They Work?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-typography">
+                                            <span class="menu-toggle-label">9. Typography</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">7</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-typography" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-typography">Typography Overview</a></li>
+                                                <li><a href="webrespo.html#css-fundamentals-of-typography">What Are the Fundamentals of Typography?</a></li>
+                                                <li><a href="webrespo.html#css-best-practices-typography">What Are Some Best Practices for Working with Typography in Your Designs?</a></li>
+                                                <li><a href="webrespo.html#css-font-families">What Are Font Families and How Do They Work?</a></li>
+                                                <li><a href="webrespo.html#css-web-safe-fonts">What Are Web Safe Fonts?</a></li>
+                                                <li><a href="webrespo.html#css-font-face-at-rule">What Is the @font-face At-Rule, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-external-fonts">How Do You Work with External Fonts Like Font Squirrel and Google Fonts?</a></li>
+                                                <li><a href="webrespo.html#css-text-shadow">What Is the text-shadow Property, and How Does It Work?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-accessibility">
+                                            <span class="menu-toggle-label">10. Accessibility</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">2</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-accessibility" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-accessibility">Accessibility Overview</a></li>
+                                                <li><a href="webrespo.html#css-contrast-checking-tools">What Are Some Tools to Check for Good Color Contrast on Sites?</a></li>
+                                                <li><a href="webrespo.html#css-hiding-content-accessibility">What Are Best Practices for Hiding Content So It Doesn't Become Inaccessible?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-positioning">
+                                            <span class="menu-toggle-label">11. Positioning</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">5</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-positioning" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-positioning">Positioning Overview</a></li>
+                                                <li><a href="webrespo.html#css-floats">What Are Common Use Cases for Using Floats, and How Do They Work?</a></li>
+                                                <li><a href="webrespo.html#css-relative-vs-static">What Is Relative Positioning, and How Does This Differ from the Default Static Positioning?</a></li>
+                                                <li><a href="webrespo.html#css-absolute-positioning">What Is Absolute Positioning, and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-fixed-and-sticky-positioning">What Is Fixed and Sticky Positioning, and How Does It Differ from Absolute Positioning?</a></li>
+                                                <li><a href="webrespo.html#css-z-index">What Is the Z-Index Property, and How Does It Work to Control the Stacking of Positioned Elements?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-attribute-selectors">
+                                            <span class="menu-toggle-label">12. Attribute Selectors</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">3</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-attribute-selectors" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-attribute-selectors">Attribute Selectors Overview</a></li>
+                                                <li><a href="webrespo.html#css-attr-href-and-title">What Is the Attribute Selector, and How Can It Be Used to Target Links with the href and title Attributes?</a></li>
+                                                <li><a href="webrespo.html#css-attr-lang-and-data-lang">How to Use the Attribute Selector to Target Elements with the lang and data-lang Attributes?</a></li>
+                                                <li><a href="webrespo.html#css-attr-ol-type">How to Use the Attribute Selector to Target Ordered List Elements with the type Attribute?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-responsive-design">
+                                            <span class="menu-toggle-label">13. Responsive Design</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">4</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-responsive-design" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-responsive-design">Responsive Design Overview</a></li>
+                                                <li><a href="webrespo.html#css-rwd-overview">What Is Responsive Web Design, and What Is Its Relationship to Tools Like CSS Grid and Flexbox?</a></li>
+                                                <li><a href="webrespo.html#css-media-queries">How Do Media Queries Work, and What Are Some Common Media Types and Features?</a></li>
+                                                <li><a href="webrespo.html#css-media-breakpoints">What Are Media Breakpoints, and What Are Common Breakpoints in Modern Design?</a></li>
+                                                <li><a href="webrespo.html#css-mobile-first">What Is the Mobile First Approach in Responsive Web Design?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-variables">
+                                            <span class="menu-toggle-label">14. Variables</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">2</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-variables" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-variables">Variables Overview</a></li>
+                                                <li><a href="webrespo.html#css-custom-properties">What Are CSS Custom Properties, and How Do They Work?</a></li>
+                                                <li><a href="webrespo.html#css-at-property-rule">What Is the @property Rule, and How Does It Work with Fallbacks?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-grid">
+                                            <span class="menu-toggle-label">15. Grid</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">9</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-grid" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-grid">Grid Overview</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Working with CSS Grid</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-grid-vs-flexbox">What Is CSS Grid, and How Does It Differ from Flexbox?</a></li>
+                                                <li><a href="webrespo.html#css-grid-fr-unit">How Can You Create Flexible Grids with the fr Unit?</a></li>
+                                                <li><a href="webrespo.html#css-grid-gaps">How Can You Create Gaps Between Tracks in a Grid?</a></li>
+                                                <li><a href="webrespo.html#css-grid-repeat">How Can You Repeat Track Listings in a Grid Layout?</a></li>
+                                                <li><a href="webrespo.html#css-grid-implicit-vs-explicit">What Is the Difference Between an Implicit and Explicit Grid?</a></li>
+                                                <li><a href="webrespo.html#css-grid-minmax">What Is the minmax() Function and How Does It Work?</a></li>
+                                                <li><a href="webrespo.html#css-grid-column-and-row">How Do the grid-column and grid-row Properties Work?</a></li>
+                                                <li><a href="webrespo.html#css-grid-template-areas">How Can You Position Items on the Grid Using the grid-template-areas Property?</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Debugging CSS</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-debugging-devtools-validators">How Can You Use the DevTools Inspection Tool and CSS Validators to Debug Your CSS?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-css-animations">
+                                            <span class="menu-toggle-label">16. Animations</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">2</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-css-animations" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-animations">Animations Overview</a></li>
+                                                <li><a href="webrespo.html#css-animations-overview">What Are CSS Animations, and How Do They Work?</a></li>
+                                                <li><a href="webrespo.html#css-animations-reduced-motion">What Are Accessibility Concerns Around Using Animations, and How Can prefers-reduced-motion Help?</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="menu-main-item">
+                            <button type="button" class="menu-toggle-btn menu-main-toggle" aria-expanded="false" aria-controls="menu-panel-review">
+                                <span class="menu-toggle-label">REVIEW</span>
+                                <span class="menu-toggle-meta">
+                                    <span class="menu-count-badge">3 CATEGORIES</span>
+                                    <span class="menu-chevron" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                            <div id="menu-panel-review" class="menu-level-panel" hidden>
+                                <ul class="menu-cat-list">
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-html">
+                                            <span class="menu-toggle-label">1. HTML Review</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">21</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-review-html" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#html-review">HTML Review Overview</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Basic HTML Review</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#basic-html-review">Basic HTML Review Overview</a></li>
+                                                <li><a href="webrespo.html#html-basics">HTML Basics</a></li>
+                                                <li><a href="webrespo.html#common-html-elements">Common HTML Elements</a></li>
+                                                <li><a href="webrespo.html#identifiers-and-grouping">Identifiers and Grouping</a></li>
+                                                <li><a href="webrespo.html#special-characters-and-linking">Special Characters and Linking</a></li>
+                                                <li><a href="webrespo.html#boilerplate-and-encoding">Boilerplate and Encoding</a></li>
+                                                <li><a href="webrespo.html#seo-and-social-sharing">SEO and Social Sharing</a></li>
+                                                <li><a href="webrespo.html#media-elements-and-optimization">Media Elements and Optimization</a></li>
+                                                <li><a href="webrespo.html#multimedia-integration">Multimedia Integration</a></li>
+                                                <li><a href="webrespo.html#target-attribute-types">Target Attribute Types</a></li>
+                                                <li><a href="webrespo.html#absolute-vs-relative-paths">Absolute vs. Relative Paths</a></li>
+                                                <li><a href="webrespo.html#link-states">Link States</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Semantic HTML Review</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#semantic-html-review">Semantic HTML Review Overview</a></li>
+                                                <li><a href="webrespo.html#review-importance-of-semantic-html">Importance of Semantic HTML</a></li>
+                                                <li><a href="webrespo.html#semantic-html-elements">Semantic HTML Elements</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">HTML Tables and Forms Review</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#html-tables-and-forms-review">HTML Tables and Forms Review Overview</a></li>
+                                                <li><a href="webrespo.html#html-form-elements-and-attributes">HTML Form Elements and Attributes</a></li>
+                                                <li><a href="webrespo.html#working-with-html-table-elements-and-attributes">Working with HTML Table Elements and Attributes</a></li>
+                                                <li><a href="webrespo.html#review-working-with-html-tools">Working with HTML Tools</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">HTML Accessibility Review</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#html-accessibility-review">HTML Accessibility Review Overview</a></li>
+                                                <li><a href="webrespo.html#introduction-to-accessibility">Introduction to Accessibility</a></li>
+                                                <li><a href="webrespo.html#assistive-technology-for-accessibility">Assistive Technology for Accessibility</a></li>
+                                                <li><a href="webrespo.html#accessibility-auditing-tools">Accessibility Auditing Tools</a></li>
+                                                <li><a href="webrespo.html#accessibility-best-practices">Accessibility Best Practices</a></li>
+                                                <li><a href="webrespo.html#wai-aria-roles-and-attributes">WAI-ARIA, Roles, and Attributes</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-css">
+                                            <span class="menu-toggle-label">2. CSS Review</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">67</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-review-css" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review">CSS Review Overview</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Basic CSS &amp; Specificity</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-basics">CSS Basics</a></li>
+                                                <li><a href="webrespo.html#css-review-inline-internal-external">Inline, Internal, and External CSS</a></li>
+                                                <li><a href="webrespo.html#css-review-width-height">Working With the width and height Properties</a></li>
+                                                <li><a href="webrespo.html#css-review-combinators">Different Types of CSS Combinators</a></li>
+                                                <li><a href="webrespo.html#css-review-display-elements">Inline, Block, and Inline-Block Level Elements</a></li>
+                                                <li><a href="webrespo.html#css-review-margin-padding">Margin and Padding</a></li>
+                                                <li><a href="webrespo.html#css-review-specificity">CSS Specificity</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Design &amp; Units</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-design-terminology">Design Terminology</a></li>
+                                                <li><a href="webrespo.html#css-review-ui-fundamentals">UI Design Fundamentals</a></li>
+                                                <li><a href="webrespo.html#css-review-design-best-practices">Design Best Practices</a></li>
+                                                <li><a href="webrespo.html#css-review-design-tools">Common Design Tools</a></li>
+                                                <li><a href="webrespo.html#css-review-absolute-units">Absolute Units</a></li>
+                                                <li><a href="webrespo.html#css-review-relative-units">Relative Units</a></li>
+                                                <li><a href="webrespo.html#css-review-calc-function">calc Function</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Pseudo-classes, Colors &amp; Forms</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-user-action-pseudo-classes">User Action Pseudo-classes</a></li>
+                                                <li><a href="webrespo.html#css-review-input-pseudo-classes">Input Pseudo-classes</a></li>
+                                                <li><a href="webrespo.html#css-review-location-pseudo-classes">Location Pseudo-classes</a></li>
+                                                <li><a href="webrespo.html#css-review-tree-structural-pseudo-classes">Tree-structural Pseudo-classes</a></li>
+                                                <li><a href="webrespo.html#css-review-functional-pseudo-classes">Functional Pseudo-classes</a></li>
+                                                <li><a href="webrespo.html#css-review-pseudo-elements">Pseudo-elements</a></li>
+                                                <li><a href="webrespo.html#css-review-color-theory">Color Theory</a></li>
+                                                <li><a href="webrespo.html#css-review-colors-in-css">Different Ways to Work with Colors in CSS</a></li>
+                                                <li><a href="webrespo.html#css-review-box-shadow">box-shadow Property</a></li>
+                                                <li><a href="webrespo.html#css-review-gradients">Linear and Radial Gradients</a></li>
+                                                <li><a href="webrespo.html#css-review-styling-inputs">Best Practices for Styling Inputs</a></li>
+                                                <li><a href="webrespo.html#css-review-appearance-none">Using appearance: none for Inputs</a></li>
+                                                <li><a href="webrespo.html#css-review-datetime-color-inputs">Common Issues Styling datetime-local and color Properties</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Box Model, Flexbox &amp; Typography</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-overflow">CSS Overflow Property</a></li>
+                                                <li><a href="webrespo.html#css-review-transform">CSS Transform Property</a></li>
+                                                <li><a href="webrespo.html#css-review-box-model">The Box Model</a></li>
+                                                <li><a href="webrespo.html#css-review-margin-collapse">Margin Collapse</a></li>
+                                                <li><a href="webrespo.html#css-review-box-sizing">The content-box and border-box Property Values</a></li>
+                                                <li><a href="webrespo.html#css-review-reset">CSS Reset</a></li>
+                                                <li><a href="webrespo.html#css-review-filter">CSS Filter Property</a></li>
+                                                <li><a href="webrespo.html#css-review-flexbox-model">Introduction to CSS Flexbox and Flex Model</a></li>
+                                                <li><a href="webrespo.html#css-review-flex-direction">The flex-direction Property</a></li>
+                                                <li><a href="webrespo.html#css-review-flex-wrap">The flex-wrap Property</a></li>
+                                                <li><a href="webrespo.html#css-review-justify-content">The justify-content Property</a></li>
+                                                <li><a href="webrespo.html#css-review-align-items">The align-items Property</a></li>
+                                                <li><a href="webrespo.html#css-review-typography">Introduction to Typography</a></li>
+                                                <li><a href="webrespo.html#css-review-font-family">CSS font-family Property</a></li>
+                                                <li><a href="webrespo.html#css-review-web-safe-fonts">Web Safe Fonts</a></li>
+                                                <li><a href="webrespo.html#css-review-font-face">At-rules and the @font-face At-rule</a></li>
+                                                <li><a href="webrespo.html#css-review-external-fonts">Working With External Fonts</a></li>
+                                                <li><a href="webrespo.html#css-review-text-shadow">text-shadow Property</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Accessibility &amp; Attribute Selectors</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-contrast-tools">Color Contrast Tools</a></li>
+                                                <li><a href="webrespo.html#css-review-accessibility-tree">Accessibility Tree</a></li>
+                                                <li><a href="webrespo.html#css-review-max-function">max() Function</a></li>
+                                                <li><a href="webrespo.html#css-review-accessibility-best-practices">Best Practices with CSS and Accessibility</a></li>
+                                                <li><a href="webrespo.html#css-review-hiding-content-attributes">Hiding Content with HTML Attributes</a></li>
+                                                <li><a href="webrespo.html#css-review-placeholder-accessibility">Accessibility Issue of the placeholder Attribute</a></li>
+                                                <li><a href="webrespo.html#css-review-attribute-selectors-links">Working with Different Attribute Selectors and Links</a></li>
+                                                <li><a href="webrespo.html#css-review-lang-data-lang">Targeting Elements with the lang and data-lang Attribute</a></li>
+                                                <li><a href="webrespo.html#css-review-ol-type">Working with the Attribute Selector, Ordered List Elements and the type Attribute</a></li>
+                                            </ul>
+                                            <span class="menu-group-heading">Positioning, Responsive, Variables, Grid &amp; Animations</span>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#css-review-floats">Working With Floats</a></li>
+                                                <li><a href="webrespo.html#css-review-static-relative-absolute">Static, Relative and Absolute Positioning</a></li>
+                                                <li><a href="webrespo.html#css-review-fixed-sticky">Fixed and Sticky Positioning</a></li>
+                                                <li><a href="webrespo.html#css-review-z-index">Working With the z-index Property</a></li>
+                                                <li><a href="webrespo.html#css-review-responsive-web-design">Responsive Web Design</a></li>
+                                                <li><a href="webrespo.html#css-review-media-queries">Media Queries</a></li>
+                                                <li><a href="webrespo.html#css-review-media-breakpoints">Common Media Breakpoints</a></li>
+                                                <li><a href="webrespo.html#css-review-mobile-first">Mobile first approach</a></li>
+                                                <li><a href="webrespo.html#css-review-custom-properties">CSS Custom Properties (CSS Variables)</a></li>
+                                                <li><a href="webrespo.html#css-review-at-property">The @property Rule</a></li>
+                                                <li><a href="webrespo.html#css-review-grid-basics">CSS Grid Basics</a></li>
+                                                <li><a href="webrespo.html#css-review-animation-basics">CSS Animation Basics</a></li>
+                                                <li><a href="webrespo.html#css-review-prefers-reduced-motion">Accessibility and the prefers-reduced-motion Media Query</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <button type="button" class="menu-toggle-btn menu-cat-toggle" aria-expanded="false" aria-controls="menu-panel-review-computer-basics">
+                                            <span class="menu-toggle-label">3. Computer Basics Review</span>
+                                            <span class="menu-toggle-meta">
+                                                <span class="menu-count-badge">3</span>
+                                                <span class="menu-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="menu-panel-review-computer-basics" class="menu-cat-panel" hidden>
+                                            <ul class="menu-topic-list">
+                                                <li><a href="webrespo.html#computer-basics-review">Computer Basics Review Overview</a></li>
+                                                <li><a href="webrespo.html#cb-understanding-computer-internet-tooling">Understanding Computer, Internet, and Developer Tooling Basics</a></li>
+                                                <li><a href="webrespo.html#cb-working-with-files-and-media">Working With Files, File Systems, and Media Formats</a></li>
+                                                <li><a href="webrespo.html#cb-browsing-the-web-effectively">Browsing the Web Effectively</a></li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="global-area-card">
+                    <a href="computer-hardware-guide.html" class="global-area-link">Computer Hardware Guide</a>
+                    <p class="global-area-note">Internal computer components, external peripherals, and component comparisons.</p>
+                </li>
+
+                <li class="global-area-card">
+                    <a href="build-guide.html" class="global-area-link">PC Build Guide</a>
+                    <p class="global-area-note">Component planning, workspace prep, step-by-step assembly, and post-build setup.</p>
+                </li>
+
+                <li class="global-area-card">
+                    <a href="conversions.html" class="global-area-link">Number Conversions</a>
+                    <p class="global-area-note">Decimal, Binary arithmetic, Octal, and Hexadecimal conversion guides.</p>
+                </li>
             </ul>
-        </section>
+        </nav>
 
-        <section>
-            <h2>Step 3: Step-by-Step Assembly Guide</h2>
-            <p>Follow this general chronological order when physically mounting parts into your system:</p>
+        <main>
+            <section class="intro-box">
+                <h1>PC Build Guide</h1>
+                <p>Building a custom PC is an empowering and cost-effective DIY experience. Whether you are assembling a high-performance gaming, video editing, graphics design, or daily computing, following a structured workflow ensures a smooth and safe assembly process.</p>
+            </section>
 
-            <ol>
-                <li><strong>Prepare Motherboard &amp; Install CPU:</strong> Unbox the motherboard onto its cardboard box. Open the CPU socket latch, align the golden triangle corner on the processor, place it gently into the socket without touching pins, and secure the retention lever.</li>
-                <li><strong>Install Memory (RAM) &amp; M.2 SSD:</strong> Open DIMM slot clips on the motherboard, align memory stick notches, and press firmly on both ends until latches click. Insert the M.2 NVMe SSD into its slot at a 30-degree angle, press flat, and secure with the standoff screw.</li>
-                <li><strong>Mount CPU Cooler:</strong> Apply a pea-sized dot of thermal paste (if not pre-applied), seat the heatsink over the CPU, fasten mounting screws evenly in a cross pattern, and plug the fan cable into the CPU_FAN header.</li>
-                <li><strong>Install PSU &amp; Case Prep:</strong> Slide the power supply into the bottom PSU shroud of the case, screw it from the back, and thread necessary power cables into the routing grommets.</li>
-                <li><strong>Mount Motherboard in Chassis:</strong> Verify brass standoff alignment in the case, snap the rear I/O shield into place, align the motherboard, and fasten it down securely with chassis screws.</li>
-                <li><strong>Install GPU &amp; Connect All Cables:</strong> Remove PCIe slot covers, unlock the motherboard PCIe slot, press the graphics card until it latches, and fasten chassis screws. Plug in 24-pin motherboard power, 8-pin CPU power, PCIe GPU cables, front panel case headers (power button, audio, USB), and system fans.</li>
-            </ol>
+            <section>
+                <h2>Step 1: Define Your Goals &amp; Choose Components</h2>
+                <p>Determine what you will use your computer for before purchasing hardware. Your workload guides component selection and budget allocation. You can use online planning tools like <a href="https://pcpartpicker.com/" target="_blank" rel="noopener noreferrer">PCPartPicker</a> to check hardware compatibility and plan your build.</p>
 
-            <h3>Assembly Video Tutorial</h3>
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/PXaLc9AYIcg" title="How To Build A PC - Step by Step Guide" allowfullscreen></iframe>
-            </div>
-            <p class="video-attribution">
-                Video Source: TechSource - How To Build A PC (Step by Step Guide)
-            </p>
-        </section>
+                <h3>Example: Balanced Mid-Range Build Specifications</h3>
+                <p>This balanced mid-range configuration handles 1080p/1440p gaming, multitasking, photo editing in Photoshop, and video rendering cleanly:</p>
 
-        <section>
-            <h2>Step 4: Post-Build Setup &amp; Software Configuration</h2>
-            <p>After your physical hardware assembly is complete, turning on the system for the first time requires proper BIOS checks, firmware updates, operating system installation, and hardware driver optimization.</p>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Component</th>
+                                <th scope="col">Recommended Specs</th>
+                                <th scope="col">Estimated Price (USD / PHP)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Central Processing Unit (CPU)</strong></td>
+                                <td>AMD Ryzen 5 5600 / Intel Core i5-12400F</td>
+                                <td>$130 / &#8369;7,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Motherboard</strong></td>
+                                <td>ASUS ROG Strix B550 / B660 Chipset</td>
+                                <td>$110 / &#8369;6,300</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Random Access Memory (RAM)</strong></td>
+                                <td>16GB (2x8GB) DDR4 3200MHz Dual-Channel</td>
+                                <td>$45 / &#8369;2,600</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Graphics Processing Unit (GPU)</strong></td>
+                                <td>NVIDIA GeForce RTX 4060 8GB</td>
+                                <td>$290 / &#8369;16,500</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Power Supply Unit (PSU)</strong></td>
+                                <td>Corsair 650W 80+ Bronze Certified PSU</td>
+                                <td>$65 / &#8369;3,700</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Storage Drive (SSD)</strong></td>
+                                <td>1TB NVMe M.2 Solid State Drive</td>
+                                <td>$60 / &#8369;3,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>PC Case / Chassis</strong></td>
+                                <td>Mid-Tower Airflow Case with Mesh Front &amp; Tempered Glass</td>
+                                <td>$55 / &#8369;3,100</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
-            <ol>
-                <li><strong>First Boot &amp; BIOS Entry:</strong> Power on the system and repeatedly press the <code>Delete</code> or <code>F2</code> key to enter the BIOS/UEFI configuration screen. Monitor your CPU temperature to ensure cooling is operating correctly and verify that all installed memory sticks and NVMe storage drives are detected.</li>
-                <li><strong>Update Motherboard BIOS:</strong> Using a secondary computer and a USB flash drive, download the latest stable BIOS firmware from your motherboard manufacturer's support page. Use the built-in flash utility (such as ASUS EZ Flash) in the BIOS tools menu to update your system firmware for maximum hardware and RAM compatibility.</li>
-                <li><strong>Configure Memory Profiles (XMP / EXPO):</strong> Navigate to your performance or overclocking settings in the BIOS and enable <strong>Intel XMP</strong> or <strong>AMD EXPO / DOCP</strong>. This unlocks your RAM's rated high-speed frequency (e.g., 6000MHz) instead of running at the default stock speed. Save and reboot using <code>F10</code>.</li>
-                <li><strong>Install Windows Operating System:</strong> Insert your bootable Windows USB installation media, select it as the primary boot device, and proceed with the setup. Follow the on-screen prompts to select your target NVMe SSD. <em>(Note: If bypassing the online Microsoft account requirement during setup, you can press <code>Shift + F10</code> to open Command Prompt and run <code>oobe\bypassnro</code>)</em>.</li>
-                <li><strong>Install Hardware Drivers &amp; Updates:</strong> Once inside Windows, connect to the network and immediately check for Windows System Updates. Next, visit the official manufacturer websites to install the latest dedicated Graphics Card drivers (NVIDIA GeForce Experience or AMD Adrenalin), chipset drivers, and audio software.</li>
-                <li><strong>Set Monitor Refresh Rate:</strong> Right-click your desktop, open Display Settings &gt; Advanced Display, and ensure your high-refresh-rate monitor (e.g., 144Hz or higher) is set to its maximum native refresh rate.</li>
-            </ol>
+            <section>
+                <h2>Step 2: Prepare Your Workspace</h2>
+                <p>Proper preparation prevents component damage from static discharge or physical drops:</p>
+                <ul class="check-list">
+                    <li>Ensure your workspace is clean, flat, well-lit, and roomy.</li>
+                    <li>Avoid assembling directly on carpet to prevent static electricity build-up. Work on a wooden, plastic, or rubberized table.</li>
+                    <li>Keep liquids, food, and clutter far away from sensitive electronic hardware.</li>
+                    <li>Gather your tools before starting: a magnetic #2 Phillips screwdriver, zip ties, and an anti-static wrist strap or mat.</li>
+                </ul>
+            </section>
 
-            <h3>Post-Build Setup Video Guide:</h3>
-            <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/xhHtHMQygzE" title="What to do AFTER you build your PC... Updated for 2023" allowfullscreen></iframe>
-            </div>
-            <p class="video-attribution">
-                Video Source: JayzTwoCents - What to do AFTER you build your PC... Updated for 2023
-            </p>
-        </section>
+            <section>
+                <h2>Step 3: Step-by-Step Assembly Guide</h2>
+                <p>Follow this general chronological order when physically mounting parts into your system:</p>
 
-        <section id="step5">
-            <h2>Step 5: Essential Desktop Accessories &amp; Protection</h2>
-            <p>Complete your setup and safeguard your hardware against electrical fluctuations, clutter, and poor ergonomics with these recommended accessories:</p>
+                <ol>
+                    <li><strong>Prepare Motherboard &amp; Install CPU:</strong> Unbox the motherboard onto its cardboard box. Open the CPU socket latch, align the golden triangle corner on the processor, place it gently into the socket without touching pins, and secure the retention lever.</li>
+                    <li><strong>Install Memory (RAM) &amp; M.2 SSD:</strong> Open DIMM slot clips on the motherboard, align memory stick notches, and press firmly on both ends until latches click. Insert the M.2 NVMe SSD into its slot at a 30-degree angle, press flat, and secure with the standoff screw.</li>
+                    <li><strong>Mount CPU Cooler:</strong> Apply a pea-sized dot of thermal paste (if not pre-applied), seat the heatsink over the CPU, fasten mounting screws evenly in a cross pattern, and plug the fan cable into the CPU_FAN header.</li>
+                    <li><strong>Install PSU &amp; Case Prep:</strong> Slide the power supply into the bottom PSU shroud of the case, screw it from the back, and thread necessary power cables into the routing grommets.</li>
+                    <li><strong>Mount Motherboard in Chassis:</strong> Verify brass standoff alignment in the case, snap the rear I/O shield into place, align the motherboard, and fasten it down securely with chassis screws.</li>
+                    <li><strong>Install GPU &amp; Connect All Cables:</strong> Remove PCIe slot covers, unlock the motherboard PCIe slot, press the graphics card until it latches, and fasten chassis screws. Plug in 24-pin motherboard power, 8-pin CPU power, PCIe GPU cables, front panel case headers (power button, audio, USB), and system fans.</li>
+                </ol>
 
-            <div class="table-scroll">
-                <table>
-                    <thead>
-                        <tr>
-                            <th scope="col">Accessory Item</th>
-                            <th scope="col">Function &amp; Importance</th>
-                            <th scope="col">Estimated Price (USD / PHP)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Uninterruptible Power Supply (UPS)</strong></td>
-                            <td>Provides backup battery power during blackouts, allowing safe computer shutdown and protecting against sudden power loss.</td>
-                            <td>$85 / &#8369;4,800</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Automatic Voltage Regulator (AVR)</strong></td>
-                            <td>Regulates line voltage fluctuations, protecting sensitive PSU and motherboard circuitry from dangerous power surges.</td>
-                            <td>$25 / &#8369;1,400</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Anti-Static Mat &amp; Precision Tool Kit</strong></td>
-                            <td>Grounds your workspace to neutralize static build-up and provides specialized magnetic screwdrivers and prying tools.</td>
-                            <td>$30 / &#8369;1,700</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Custom Sleeved Cable Extension Kit</strong></td>
-                            <td>Replaces standard messy PSU cables with clean, color-matched braided extensions for organized interior cable management.</td>
-                            <td>$25 / &#8369;1,400</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Adjustable Monitor Desk Stand / Gas-Spring Arm</strong></td>
-                            <td>Elevates display monitors to eye level to improve ergonomics, reduce neck strain, and free up desktop surface space.</td>
-                            <td>$35 / &#8369;2,000</td>
-                        </tr>
-                        <tr>
-                            <td><strong>High-Speed Display Cables (HDMI 2.1 / DisplayPort 1.4)</strong></td>
-                            <td>Ensures lossy signal prevention and enables full high-refresh-rate bandwidth (144Hz+) between GPU and monitor.</td>
-                            <td>$12 / &#8369;680</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Custom PC Chassis / Case Accessories</strong></td>
-                            <td>Includes GPU support anti-sag brackets, magnetic dust filters, and vertical GPU mounting kits.</td>
-                            <td>$20 / &#8369;1,150</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+                <h3>Assembly Video Tutorial</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/PXaLc9AYIcg" title="How To Build A PC - Step by Step Guide" allowfullscreen></iframe>
+                </div>
+                <p class="video-attribution">
+                    Video Source: TechSource - How To Build A PC (Step by Step Guide)
+                </p>
+            </section>
 
-        <section class="intro-box">
-            <h2>Conclusion</h2>
-            <p>By following these steps and keeping up with modern trends in PC building, you can create a powerful and efficient system tailored perfectly to your needs.</p>
-        </section>
-    </main>
+            <section>
+                <h2>Step 4: Post-Build Setup &amp; Software Configuration</h2>
+                <p>After your physical hardware assembly is complete, turning on the system for the first time requires proper BIOS checks, firmware updates, operating system installation, and hardware driver optimization.</p>
 
-    
-</body>
+                <ol>
+                    <li><strong>First Boot &amp; BIOS Entry:</strong> Power on the system and repeatedly press the <code>Delete</code> or <code>F2</code> key to enter the BIOS/UEFI configuration screen. Monitor your CPU temperature to ensure cooling is operating correctly and verify that all installed memory sticks and NVMe storage drives are detected.</li>
+                    <li><strong>Update Motherboard BIOS:</strong> Using a secondary computer and a USB flash drive, download the latest stable BIOS firmware from your motherboard manufacturer's support page. Use the built-in flash utility (such as ASUS EZ Flash) in the BIOS tools menu to update your system firmware for maximum hardware and RAM compatibility.</li>
+                    <li><strong>Configure Memory Profiles (XMP / EXPO):</strong> Navigate to your performance or overclocking settings in the BIOS and enable <strong>Intel XMP</strong> or <strong>AMD EXPO / DOCP</strong>. This unlocks your RAM's rated high-speed frequency (e.g., 6000MHz) instead of running at the default stock speed. Save and reboot using <code>F10</code>.</li>
+                    <li><strong>Install Windows Operating System:</strong> Insert your bootable Windows USB installation media, select it as the primary boot device, and proceed with the setup. Follow the on-screen prompts to select your target NVMe SSD. <em>(Note: If bypassing the online Microsoft account requirement during setup, you can press <code>Shift + F10</code> to open Command Prompt and run <code>oobe\bypassnro</code>)</em>.</li>
+                    <li><strong>Install Hardware Drivers &amp; Updates:</strong> Once inside Windows, connect to the network and immediately check for Windows System Updates. Next, visit the official manufacturer websites to install the latest dedicated Graphics Card drivers (NVIDIA GeForce Experience or AMD Adrenalin), chipset drivers, and audio software.</li>
+                    <li><strong>Set Monitor Refresh Rate:</strong> Right-click your desktop, open Display Settings &gt; Advanced Display, and ensure your high-refresh-rate monitor (e.g., 144Hz or higher) is set to its maximum native refresh rate.</li>
+                </ol>
+
+                <h3>Post-Build Setup Video Guide:</h3>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/xhHtHMQygzE" title="What to do AFTER you build your PC... Updated for 2023" allowfullscreen></iframe>
+                </div>
+                <p class="video-attribution">
+                    Video Source: JayzTwoCents - What to do AFTER you build your PC... Updated for 2023
+                </p>
+            </section>
+
+            <section id="step5">
+                <h2>Step 5: Essential Desktop Accessories &amp; Protection</h2>
+                <p>Complete your setup and safeguard your hardware against electrical fluctuations, clutter, and poor ergonomics with these recommended accessories:</p>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Accessory Item</th>
+                                <th scope="col">Function &amp; Importance</th>
+                                <th scope="col">Estimated Price (USD / PHP)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Uninterruptible Power Supply (UPS)</strong></td>
+                                <td>Provides backup battery power during blackouts, allowing safe computer shutdown and protecting against sudden power loss.</td>
+                                <td>$85 / &#8369;4,800</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Automatic Voltage Regulator (AVR)</strong></td>
+                                <td>Regulates line voltage fluctuations, protecting sensitive PSU and motherboard circuitry from dangerous power surges.</td>
+                                <td>$25 / &#8369;1,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anti-Static Mat &amp; Precision Tool Kit</strong></td>
+                                <td>Grounds your workspace to neutralize static build-up and provides specialized magnetic screwdrivers and prying tools.</td>
+                                <td>$30 / &#8369;1,700</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custom Sleeved Cable Extension Kit</strong></td>
+                                <td>Replaces standard messy PSU cables with clean, color-matched braided extensions for organized interior cable management.</td>
+                                <td>$25 / &#8369;1,400</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adjustable Monitor Desk Stand / Gas-Spring Arm</strong></td>
+                                <td>Elevates display monitors to eye level to improve ergonomics, reduce neck strain, and free up desktop surface space.</td>
+                                <td>$35 / &#8369;2,000</td>
+                            </tr>
+                            <tr>
+                                <td><strong>High-Speed Display Cables (HDMI 2.1 / DisplayPort 1.4)</strong></td>
+                                <td>Ensures lossy signal prevention and enables full high-refresh-rate bandwidth (144Hz+) between GPU and monitor.</td>
+                                <td>$12 / &#8369;680</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Custom PC Chassis / Case Accessories</strong></td>
+                                <td>Includes GPU support anti-sag brackets, magnetic dust filters, and vertical GPU mounting kits.</td>
+                                <td>$20 / &#8369;1,150</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="intro-box">
+                <h2>Conclusion</h2>
+                <p>By following these steps and keeping up with modern trends in PC building, you can create a powerful and efficient system tailored perfectly to your needs.</p>
+            </section>
+        </main>
+
+    </body>
 </html>

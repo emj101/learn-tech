@@ -1492,7 +1492,7 @@
                 ta.setAttribute('autocomplete', 'off');
                 ta.setAttribute('autocapitalize', 'off');
                 if (!ta.getAttribute('aria-label')) {
-                    ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + (idx + 1));
+                    ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + playgroundCounter);
                 }
                 ta.hidden = role !== activeRole;
                 codeStage.appendChild(ta);
@@ -1527,7 +1527,7 @@
             const previewFrame = document.createElement('iframe');
             previewFrame.className = 'playground-preview-frame';
             previewFrame.setAttribute('sandbox', 'allow-forms');
-            previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
+            previewFrame.setAttribute('title', 'Output preview ' + playgroundCounter);
 
             const placeholder = document.createElement('div');
             placeholder.className = 'playground-preview-placeholder';
@@ -2373,9 +2373,10 @@
 
         function fetchDocument(url) {
             if (!sourceCache.has(url)) {
+                const resolvedUrl = new URL(url, window.location.href).href;
                 sourceCache.set(
                     url,
-                    window.fetch(url).then(function (response) {
+                    window.fetch(resolvedUrl, { cache: 'no-cache' }).then(function (response) {
                         if (!response.ok) {
                             throw new Error('Failed to load ' + url);
                         }
@@ -2449,16 +2450,26 @@
         return reviewIncludesPromise;
     }
 
+    function safeInit(fn) {
+        try {
+            fn();
+        } catch (err) {
+            if (window.console && typeof window.console.error === 'function') {
+                window.console.error('[IndevPhase]', err);
+            }
+        }
+    }
+
     /* Initialize all enhancements */
-    initThemeToggle();
-    initGlobalMenu();
-    initCourseToc();
-    initCodePlaygrounds();
-    initSyntaxReferences();
-    initYouTubePlayers();
-    initHardwareLightboxes();
-    initBackToTop();
-    initExternalReviewIncludes();
+    safeInit(initThemeToggle);
+    safeInit(initGlobalMenu);
+    safeInit(initCourseToc);
+    safeInit(function () { initCodePlaygrounds(); });
+    safeInit(function () { initSyntaxReferences(); });
+    safeInit(initYouTubePlayers);
+    safeInit(initHardwareLightboxes);
+    safeInit(initBackToTop);
+    safeInit(initExternalReviewIncludes);
 
     /* Ensure TOC details are closed on load */
     const tocDetails = document.querySelectorAll('.toc-details');
