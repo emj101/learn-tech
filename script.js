@@ -168,19 +168,31 @@
                 const linkPath = link.pathname.split('/').pop() || 'index.html';
                 const currPath = window.location.pathname.split('/').pop() || 'index.html';
                 if (linkPath === currPath) {
-                    const targetEl = document.getElementById(targetId);
-                    if (targetEl) {
-                        event.preventDefault();
-                        window.requestAnimationFrame(function () {
-                            targetEl.scrollIntoView({
-                                behavior: prefersReducedMotion ? 'auto' : 'smooth',
-                                block: 'start'
+                    const scrollToTarget = function () {
+                        const targetEl = document.getElementById(targetId);
+                        if (targetEl) {
+                            window.requestAnimationFrame(function () {
+                                targetEl.scrollIntoView({
+                                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                                    block: 'start'
+                                });
+                                try {
+                                    history.pushState(null, '', '#' + targetId);
+                                } catch (e) {
+                                    /* ignore history errors */
+                                }
                             });
-                            try {
-                                history.pushState(null, '', '#' + targetId);
-                            } catch (e) {
-                                /* ignore history errors */
-                            }
+                            return true;
+                        }
+                        return false;
+                    };
+
+                    if (scrollToTarget()) {
+                        event.preventDefault();
+                    } else if (reviewIncludesPromise) {
+                        event.preventDefault();
+                        reviewIncludesPromise.then(function () {
+                            scrollToTarget();
                         });
                     }
                 }
@@ -540,6 +552,16 @@
 
             observedSections.forEach(function (section) {
                 observer.observe(section);
+            });
+
+            window.addEventListener('g1-review-loaded', function (event) {
+                const container = event && event.detail ? event.detail.container : null;
+                if (!container) {
+                    return;
+                }
+                container.querySelectorAll('.question-theory[id]').forEach(function (section) {
+                    observer.observe(section);
+                });
             });
         }
     }
@@ -1248,8 +1270,15 @@
         );
     }
 
-    function initCodePlaygrounds() {
-        const playgrounds = Array.from(document.querySelectorAll('.code-playground'));
+    const playgroundRegistry = new Map();
+    let playgroundCounter = 0;
+    let playgroundListenersBound = false;
+
+    function initCodePlaygrounds(rootEl) {
+        const scope = rootEl || document;
+        const playgrounds = Array.from(scope.querySelectorAll('.code-playground')).filter(function (el) {
+            return el.dataset.pgInitialized !== 'true';
+        });
         if (!playgrounds.length) {
             return;
         }
@@ -1260,27 +1289,38 @@
             js: { label: 'JS', file: 'script.js' }
         };
 
-        const playgroundRegistry = new Map();
+        if (!playgroundListenersBound) {
+            playgroundListenersBound = true;
+            window.addEventListener('message', function (event) {
+                const data = event.data;
+                if (!data || data.type !== 'g1-pg-msg' || !data.id) {
+                    return;
+                }
+                const entry = playgroundRegistry.get(data.id);
+                if (!entry || event.source !== entry.frame.contentWindow) {
+                    return;
+                }
+                entry.onSandboxMessage(data.kind, data.text);
+            });
 
-        window.addEventListener('message', function (event) {
-            const data = event.data;
-            if (!data || data.type !== 'g1-pg-msg' || !data.id) {
-                return;
-            }
-            const entry = playgroundRegistry.get(data.id);
-            if (!entry || event.source !== entry.frame.contentWindow) {
-                return;
-            }
-            entry.onSandboxMessage(data.kind, data.text);
-        });
+            window.addEventListener('g1-theme-change', function () {
+                playgroundRegistry.forEach(function (entry) {
+                    if (typeof entry.refreshTheme === 'function') {
+                        entry.refreshTheme();
+                    }
+                });
+            });
+        }
 
-        playgrounds.forEach(function (container, idx) {
+        playgrounds.forEach(function (container) {
             const rawTextareas = Array.from(container.querySelectorAll('.playground-textarea'));
             if (!rawTextareas.length) {
                 return;
             }
+            container.dataset.pgInitialized = 'true';
+            playgroundCounter += 1;
 
-            const playgroundId = 'g1-pg-' + (idx + 1);
+            const playgroundId = 'g1-pg-' + playgroundCounter;
             const editors = {};
             const editorOrder = [];
 
@@ -1799,35 +1839,34 @@
                 });
             });
         });
-
-        window.addEventListener('g1-theme-change', function () {
-            playgroundRegistry.forEach(function (entry) {
-                if (typeof entry.refreshTheme === 'function') {
-                    entry.refreshTheme();
-                }
-            });
-        });
     }
 
     /* ----------------------------------------------------------------------
        7. SYNTAX REFERENCE PANELS (MINIMIZED BY DEFAULT, UNIFIED CODE DESIGN)
        ---------------------------------------------------------------------- */
-    function initSyntaxReferences() {
-        const panels = Array.from(document.querySelectorAll('.static-code-panel.is-syntax-ref'));
+    let syntaxRefCounter = 0;
+
+    function initSyntaxReferences(rootEl) {
+        const scope = rootEl || document;
+        const panels = Array.from(scope.querySelectorAll('.static-code-panel.is-syntax-ref')).filter(function (el) {
+            return el.dataset.refInitialized !== 'true';
+        });
         if (!panels.length) {
             return;
         }
 
-        panels.forEach(function (panel, idx) {
+        panels.forEach(function (panel) {
             const labelEl = panel.querySelector('.static-code-label');
             const preEl = panel.querySelector('pre');
             if (!preEl) {
                 return;
             }
+            panel.dataset.refInitialized = 'true';
+            syntaxRefCounter += 1;
             const codeEl = preEl.querySelector('code') || preEl;
             const rawCode = codeEl.textContent || '';
             const labelText = labelEl ? labelEl.textContent.trim() : 'SYNTAX REFERENCE';
-            const refBodyId = 'g1-ref-' + (idx + 1);
+            const refBodyId = 'g1-ref-' + syntaxRefCounter;
             const isCssRef = panel.classList.contains('static-code-css') ||
                 /\bCSS\b|PSEUDO-CLASS|PSEUDO-ELEMENT|@FONT-FACE|GLOBAL BORDER-BOX/i.test(labelText);
             const isJsRef = /\bJS\b|\bJAVASCRIPT\b/i.test(labelText);
@@ -2319,6 +2358,97 @@
         });
     }
 
+    /* ----------------------------------------------------------------------
+       9. COMBINE EXTERNAL REVIEW SECTIONS INTO WEBRESPO.HTML
+       ---------------------------------------------------------------------- */
+    let reviewIncludesPromise = null;
+
+    function initExternalReviewIncludes() {
+        const mounts = Array.from(document.querySelectorAll('[data-review-include]'));
+        if (!mounts.length || typeof window.fetch !== 'function' || typeof window.DOMParser !== 'function') {
+            return null;
+        }
+
+        const sourceCache = new Map();
+
+        function fetchDocument(url) {
+            if (!sourceCache.has(url)) {
+                sourceCache.set(
+                    url,
+                    window.fetch(url).then(function (response) {
+                        if (!response.ok) {
+                            throw new Error('Failed to load ' + url);
+                        }
+                        return response.text();
+                    }).then(function (html) {
+                        return new window.DOMParser().parseFromString(html, 'text/html');
+                    })
+                );
+            }
+            return sourceCache.get(url);
+        }
+
+        const tasks = mounts.map(function (mountEl) {
+            const spec = (mountEl.getAttribute('data-review-include') || '').trim();
+            const spaceIdx = spec.indexOf(' ');
+            if (spaceIdx === -1) {
+                return Promise.resolve();
+            }
+            const sourceUrl = spec.slice(0, spaceIdx).trim();
+            const selector = spec.slice(spaceIdx + 1).trim();
+
+            return fetchDocument(sourceUrl).then(function (doc) {
+                const sourceSection = doc.querySelector(selector);
+                if (!sourceSection) {
+                    return;
+                }
+
+                const loadingNote = mountEl.querySelector('.review-loading-note');
+                if (loadingNote) {
+                    loadingNote.remove();
+                }
+
+                const fragment = document.createDocumentFragment();
+                Array.from(sourceSection.children).forEach(function (child) {
+                    if (child.tagName === 'H2') {
+                        return;
+                    }
+                    fragment.appendChild(document.importNode(child, true));
+                });
+
+                mountEl.appendChild(fragment);
+                initCodePlaygrounds(mountEl);
+                initSyntaxReferences(mountEl);
+                window.dispatchEvent(new CustomEvent('g1-review-loaded', { detail: { container: mountEl } }));
+            }).catch(function () {
+                const loadingNote = mountEl.querySelector('.review-loading-note');
+                if (loadingNote) {
+                    loadingNote.innerHTML = 'Open <a href="' + sourceUrl + selector + '">Review Page</a> to view this section.';
+                }
+            });
+        });
+
+        reviewIncludesPromise = Promise.all(tasks).then(function () {
+            if (window.location.hash && window.location.hash.length > 1) {
+                const targetId = decodeURIComponent(window.location.hash.slice(1));
+                const targetEl = document.getElementById(targetId);
+                const isInsideMount = targetEl && mounts.some(function (mountEl) {
+                    return mountEl.contains(targetEl);
+                });
+                if (isInsideMount) {
+                    window.requestAnimationFrame(function () {
+                        targetEl.scrollIntoView({
+                            behavior: 'auto',
+                            block: 'start'
+                        });
+                    });
+                }
+            }
+        });
+
+        return reviewIncludesPromise;
+    }
+
     /* Initialize all enhancements */
     initThemeToggle();
     initGlobalMenu();
@@ -2328,6 +2458,7 @@
     initYouTubePlayers();
     initHardwareLightboxes();
     initBackToTop();
+    initExternalReviewIncludes();
 
     /* Ensure TOC details are closed on load */
     const tocDetails = document.querySelectorAll('.toc-details');
