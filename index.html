@@ -5,10 +5,9 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>IndevPhase</title>
         <link rel="icon" type="image/png" href="images/tablogo.png" />
-        <script>(function(){try{if(localStorage.getItem('g1-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
-        <link rel="stylesheet" href="style.css?v=2" />
-        <script src="script.js?v=3" defer></script>
-        <style> html { scroll-behavior: smooth; }</style>
+        <script>(function(){try{if(localStorage.getItem('g1-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}var d=sessionStorage.getItem('g1-nav-dir');if(d){document.documentElement.setAttribute('data-nav-dir',d);sessionStorage.removeItem('g1-nav-dir');}}catch(e){}})();</script>
+        <link rel="stylesheet" href="style.css?v=3" />
+        <script src="script.js?v=4" defer></script>
 
         <meta name="description" content="IndevPhase is an educational web development reviewer featuring learning materials and resources to help learners understand HTML, CSS, JavaScript, and essential web development concepts.">
 
@@ -750,43 +749,42 @@
                     Choose any section below or open the <strong>Menu</strong> in the top right corner to start reading:
                 </p>
 
-                <section class="card-section">
-                    <h2>WEB RESPONSE COURSE &lt;/&gt;</h2>
-                    <p>
-                        The Web Response Course is a freeCodeCamp-based learning resource covering HTML and CSS theory in an organized and simplified presentation. It is an independent study reference and is not an official freeCodeCamp product.
-                    </p>
-                    <p>
-                        Covers four complete HTML categories, sixteen structured CSS categories, and a unified Review section.
-                    </p>
-                    <a href="webrespo.html" class="action-btn">Open Course</a>
-                </section>
-                <br>
+                <div class="home-cards-grid">
+                    <section class="card-section home-card">
+                        <h2>WEB RESPONSE COURSE &lt;/&gt;</h2>
+                        <p>
+                            The Web Response Course is a freeCodeCamp-based learning resource covering HTML and CSS theory in an organized and simplified presentation. It is an independent study reference and is not an official freeCodeCamp product.
+                        </p>
+                        <p>
+                            Covers four complete HTML categories, sixteen structured CSS categories, and a unified Review section.
+                        </p>
+                        <a href="webrespo.html" class="action-btn">Open Course</a>
+                    </section>
 
-                <section class="card-section">
-                    <h2>COMPUTER HARDWARE GUIDE</h2>
-                    <p>
-                        The Computer Hardware Guide introduces what a computer does and breaks down the main internal components inside the case alongside external input, output, and storage peripherals.
-                    </p>
-                    <a href="computer-hardware-guide.html" class="action-btn">Open Guide</a>
-                </section>
-                <br>
+                    <section class="card-section home-card">
+                        <h2>COMPUTER HARDWARE GUIDE</h2>
+                        <p>
+                            The Computer Hardware Guide introduces what a computer does and breaks down the main internal components inside the case alongside external input, output, and storage peripherals.
+                        </p>
+                        <a href="computer-hardware-guide.html" class="action-btn">Open Guide</a>
+                    </section>
 
-                <section class="card-section">
-                    <h2>PC BUILD GUIDE</h2>
-                    <p>
-                        The PC Build Guide walks through planning a balanced hardware configuration, preparing a static-safe workspace, assembling parts step by step, setting up BIOS and Windows, and adding protective accessories.
-                    </p>
-                    <a href="build-guide.html" class="action-btn">Open Guide</a>
-                </section>
-                <br>
+                    <section class="card-section home-card">
+                        <h2>PC BUILD GUIDE</h2>
+                        <p>
+                            The PC Build Guide walks through planning a balanced hardware configuration, preparing a static-safe workspace, assembling parts step by step, setting up BIOS and Windows, and adding protective accessories.
+                        </p>
+                        <a href="build-guide.html" class="action-btn">Open Guide</a>
+                    </section>
 
-                <section class="card-section">
-                    <h2>NUMBER CONVERSIONS</h2>
-                    <p>
-                        The Number Conversions guide explains how computers represent values using Decimal (Base-10), Binary (Base-2), Octal (Base-8), and Hexadecimal (Base-16), complete with binary arithmetic rules and a 0&ndash;15 reference table.
-                    </p>
-                    <a href="conversions.html" class="action-btn">Open Guide</a>
-                </section>
+                    <section class="card-section home-card">
+                        <h2>NUMBER CONVERSIONS</h2>
+                        <p>
+                            The Number Conversions guide explains how computers represent values using Decimal (Base-10), Binary (Base-2), Octal (Base-8), and Hexadecimal (Base-16), complete with binary arithmetic rules and a 0&ndash;15 reference table.
+                        </p>
+                        <a href="conversions.html" class="action-btn">Open Guide</a>
+                    </section>
+                </div>
 
             </section>
         </main>
