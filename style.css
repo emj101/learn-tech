@@ -2234,6 +2234,16 @@ code {
     border-top-color: var(--accent-blue);
 }
 
+.static-code-panel.static-code-sql.is-syntax-ref {
+    border-top-color: #0284c7;
+}
+
+.static-code-panel.static-code-bash.is-syntax-ref,
+.static-code-panel.static-code-git.is-syntax-ref,
+.static-code-panel.static-code-yaml.is-syntax-ref {
+    border-top-color: #0f766e;
+}
+
 .code-ref-topbar {
     display: flex;
     flex-wrap: wrap;
@@ -3348,7 +3358,11 @@ html[data-theme="dark"] .toc-details > summary {
 /* Code Playgrounds, Upper Output & Syntax Reference Panels in Dark Mode */
 html[data-theme="dark"] .code-playground,
 html[data-theme="dark"] .static-code-panel.is-syntax-ref,
-html[data-theme="dark"] .static-code-panel.static-code-css.is-syntax-ref {
+html[data-theme="dark"] .static-code-panel.static-code-css.is-syntax-ref,
+html[data-theme="dark"] .static-code-panel.static-code-sql.is-syntax-ref,
+html[data-theme="dark"] .static-code-panel.static-code-bash.is-syntax-ref,
+html[data-theme="dark"] .static-code-panel.static-code-git.is-syntax-ref,
+html[data-theme="dark"] .static-code-panel.static-code-yaml.is-syntax-ref {
     background-color: #0d1a30;
     color: #e2e8f0;
     border-color: #1a3561;
@@ -3737,6 +3751,32 @@ html.theme-anim-to-light::view-transition-old(root) {
         transform: translateY(0%);
         opacity: 0;
     }
+}
+
+/* ==========================================================================
+   INLINE SVG TITLE LOGO ICONS
+   ========================================================================== */
+.title-logo-icon {
+    display: inline-block;
+    width: 1.15em;
+    height: 1.15em;
+    vertical-align: -0.2em;
+    margin-left: 0.42rem;
+    flex-shrink: 0;
+    color: currentColor;
+    pointer-events: none;
+}
+
+.global-area-link .title-logo-icon,
+.menu-toggle-label .title-logo-icon,
+.toc-toggle-label .title-logo-icon {
+    width: 1.18em;
+    height: 1.18em;
+    margin-left: 0.42rem;
+}
+
+.global-area-link .title-logo-icon {
+    vertical-align: middle;
 }
 
 @media (prefers-reduced-motion: reduce) {

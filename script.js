@@ -309,7 +309,9 @@
         filterInput.className = 'toc-filter-input';
         filterInput.autocomplete = 'off';
         filterInput.value = '';
-        filterInput.placeholder = 'Filter topics (e.g., ARIA, flexbox, grid, meta)...';
+        filterInput.placeholder = (document.getElementById('database-contents') && !document.getElementById('html-curriculum'))
+            ? 'Filter topics (e.g., SQL, PostgreSQL, Bash, Git, SSH)...'
+            : 'Filter topics (e.g., ARIA, flexbox, box-model)...';
 
         const toggleAllBtn = document.createElement('button');
         toggleAllBtn.type = 'button';
@@ -1166,6 +1168,287 @@
         }
     }
 
+    function renderHighlightedSql(codeEl, source) {
+        const keywords = new Set([
+            'SELECT', 'FROM', 'WHERE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE',
+            'CREATE', 'DATABASE', 'TABLE', 'DROP', 'ALTER', 'ADD', 'COLUMN', 'CONSTRAINT',
+            'PRIMARY', 'FOREIGN', 'KEY', 'REFERENCES', 'UNIQUE', 'NOT', 'NULL', 'DEFAULT',
+            'CHECK', 'SERIAL', 'INTEGER', 'INT', 'SMALLINT', 'BIGINT', 'NUMERIC', 'DECIMAL',
+            'VARCHAR', 'CHAR', 'TEXT', 'NTEXT', 'NVARCHAR', 'BINARY', 'VARBINARY', 'BOOLEAN',
+            'DATE', 'TIME', 'TIMESTAMP', 'WITH', 'ZONE', 'XML', 'JOIN', 'INNER', 'LEFT',
+            'RIGHT', 'FULL', 'OUTER', 'CROSS', 'SELF', 'ON', 'AS', 'AND', 'OR', 'IN', 'IS',
+            'LIMIT', 'OFFSET', 'ORDER', 'BY', 'ASC', 'DESC', 'GROUP', 'HAVING', 'DISTINCT',
+            'TRUE', 'FALSE', 'AUTO_INCREMENT', 'IF', 'EXISTS', 'CASCADE'
+        ]);
+        codeEl.textContent = '';
+        let i = 0;
+        const len = source.length;
+
+        while (i < len) {
+            const ch = source[i];
+
+            if (ch === '-' && source[i + 1] === '-') {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-comment', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '/' && source[i + 1] === '*') {
+                const endIdx = source.indexOf('*/', i + 2);
+                const end = endIdx === -1 ? len : endIdx + 2;
+                appendToken(codeEl, 'tok-comment', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === "'" || ch === '"') {
+                const quote = ch;
+                let end = i + 1;
+                while (end < len && source[end] !== quote) {
+                    if (source[end] === '\\' && end + 1 < len) {
+                        end += 2;
+                    } else {
+                        end += 1;
+                    }
+                }
+                if (end < len) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '\\' && /[a-zA-Z?+]/.test(source[i + 1] || '')) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_+?]/.test(source[end])) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-fn', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/\d/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[0-9.]/.test(source[end])) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-num', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/[a-zA-Z_]/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_]/.test(source[end])) {
+                    end += 1;
+                }
+                const word = source.slice(i, end);
+                if (source.slice(end, end + 2) === '=#') {
+                    appendToken(codeEl, 'tok-prop', word + '=#');
+                    i = end + 2;
+                    continue;
+                }
+                if (keywords.has(word.toUpperCase())) {
+                    appendToken(codeEl, 'tok-kw', word);
+                } else if (source[end] === '(') {
+                    appendToken(codeEl, 'tok-fn', word);
+                } else {
+                    appendToken(codeEl, 'tok-attr', word);
+                }
+                i = end;
+                continue;
+            }
+
+            if (/[()[\];,.=]/.test(ch)) {
+                appendToken(codeEl, 'tok-bracket', ch);
+                i += 1;
+                continue;
+            }
+
+            appendToken(codeEl, '', ch);
+            i += 1;
+        }
+
+        if (source.endsWith('\n')) {
+            codeEl.appendChild(document.createTextNode(' '));
+        }
+    }
+
+    function renderHighlightedBash(codeEl, source) {
+        const keywords = new Set([
+            'for', 'in', 'do', 'done', 'if', 'then', 'else', 'elif', 'fi', 'while', 'case', 'esac',
+            'pwd', 'cd', 'ls', 'less', 'cat', 'mkdir', 'touch', 'mv', 'rm', 'cp', 'echo', 'head',
+            'tail', 'chown', 'chmod', 'man', 'rsync', 'setxkbmap', 'brew', 'sudo', 'apt-get', 'pacman',
+            'choco', 'code', 'git', 'gh', 'gpg', 'ssh-keygen', 'psql', 'nano', 'cls', 'bg', 'fg',
+            'init', 'status', 'add', 'reset', 'commit', 'log', 'remote', 'push', 'pull', 'clone',
+            'fetch', 'merge', 'branch', 'checkout', 'switch', 'rebase', 'config', 'install'
+        ]);
+        codeEl.textContent = '';
+        let i = 0;
+        const len = source.length;
+
+        while (i < len) {
+            const ch = source[i];
+
+            if ((ch === '<' || ch === '=' || ch === '>') && source.slice(i, i + 7) === ch.repeat(7)) {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-doctype', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '#' && source[i + 1] === '!') {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-doctype', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '#' && (i === 0 || /\s/.test(source[i - 1]))) {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-comment', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '"' || ch === "'") {
+                const quote = ch;
+                let end = i + 1;
+                while (end < len && source[end] !== quote) {
+                    if (source[end] === '\\' && end + 1 < len) {
+                        end += 2;
+                    } else {
+                        end += 1;
+                    }
+                }
+                if (end < len) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '$' && /[a-zA-Z_{@(]/.test(source[i + 1] || '')) {
+                let end = i + 1;
+                if (source[end] === '{') {
+                    const closeBrace = source.indexOf('}', end + 1);
+                    end = closeBrace === -1 ? len : closeBrace + 1;
+                } else {
+                    while (end < len && /[a-zA-Z0-9_]/.test(source[end])) {
+                        end += 1;
+                    }
+                }
+                appendToken(codeEl, 'tok-prop', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '-' && /[a-zA-Z-]/.test(source[i + 1] || '') && (i === 0 || /\s/.test(source[i - 1]))) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_-]/.test(source[end])) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-attr', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/\d/.test(ch) && (i === 0 || /[\s=:]/.test(source[i - 1]))) {
+                let end = i + 1;
+                while (end < len && /[0-9.]/.test(source[end])) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-num', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/[a-zA-Z_]/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_.-]/.test(source[end])) {
+                    end += 1;
+                }
+                const word = source.slice(i, end);
+                if (keywords.has(word)) {
+                    appendToken(codeEl, 'tok-kw', word);
+                } else {
+                    appendToken(codeEl, '', word);
+                }
+                i = end;
+                continue;
+            }
+
+            if (/[{}()[\]|>;=]/.test(ch)) {
+                appendToken(codeEl, 'tok-bracket', ch);
+                i += 1;
+                continue;
+            }
+
+            appendToken(codeEl, '', ch);
+            i += 1;
+        }
+
+        if (source.endsWith('\n')) {
+            codeEl.appendChild(document.createTextNode(' '));
+        }
+    }
+
+    function renderHighlightedYaml(codeEl, source) {
+        codeEl.textContent = '';
+        const lines = source.split('\n');
+        lines.forEach(function (line, lineIdx) {
+            if (lineIdx > 0) {
+                appendToken(codeEl, '', '\n');
+            }
+            const commentIdx = line.search(/(^|\s)#/);
+            const mainPart = commentIdx === -1 ? line : line.slice(0, commentIdx);
+            const commentPart = commentIdx === -1 ? '' : line.slice(commentIdx);
+
+            const keyMatch = mainPart.match(/^(\s*(?:-\s+)?)([a-zA-Z0-9_.-]+)(:\s*)(.*)$/);
+            if (keyMatch) {
+                if (keyMatch[1]) {
+                    appendToken(codeEl, 'tok-bracket', keyMatch[1]);
+                }
+                appendToken(codeEl, 'tok-prop', keyMatch[2]);
+                appendToken(codeEl, 'tok-bracket', keyMatch[3]);
+                const val = keyMatch[4];
+                if (val) {
+                    if (/^(true|false|\d+)$/i.test(val.trim())) {
+                        appendToken(codeEl, 'tok-num', val);
+                    } else if (val.includes('@') || val.trim().startsWith('uses')) {
+                        appendToken(codeEl, 'tok-fn', val);
+                    } else {
+                        appendToken(codeEl, 'tok-val', val);
+                    }
+                }
+            } else {
+                const listMatch = mainPart.match(/^(\s*-\s+)(.+)$/);
+                if (listMatch) {
+                    appendToken(codeEl, 'tok-bracket', listMatch[1]);
+                    appendToken(codeEl, 'tok-kw', listMatch[2]);
+                } else if (mainPart) {
+                    appendToken(codeEl, '', mainPart);
+                }
+            }
+
+            if (commentPart) {
+                appendToken(codeEl, 'tok-comment', commentPart);
+            }
+        });
+
+        if (source.endsWith('\n')) {
+            codeEl.appendChild(document.createTextNode(' '));
+        }
+    }
+
     function buildSandboxBridgeScript(playgroundId) {
         const safeId = JSON.stringify(playgroundId);
         return (
@@ -1961,6 +2244,13 @@
             const isCssRef = panel.classList.contains('static-code-css') ||
                 /\bCSS\b|PSEUDO-CLASS|PSEUDO-ELEMENT|@FONT-FACE|GLOBAL BORDER-BOX/i.test(labelText);
             const isJsRef = /\bJS\b|\bJAVASCRIPT\b/i.test(labelText);
+            const isSqlRef = panel.classList.contains('static-code-sql') ||
+                /\bSQL\b|POSTGRESQL|PSQL/i.test(labelText);
+            const isYamlRef = panel.classList.contains('static-code-yaml') ||
+                /\bYAML\b|GITHUB ACTIONS|WORKFLOW/i.test(labelText);
+            const isBashRef = panel.classList.contains('static-code-bash') ||
+                panel.classList.contains('static-code-git') ||
+                /\bBASH\b|\bSHELL\b|\bTERMINAL\b|\bCLI\b|\bGIT\b|GITIGNORE|\bNANO\b/i.test(labelText);
 
             let isExpanded = false;
             let isHighlighted = false;
@@ -2030,6 +2320,12 @@
                                 renderHighlightedCss(codeEl, rawCode);
                             } else if (isJsRef) {
                                 renderHighlightedJs(codeEl, rawCode);
+                            } else if (isSqlRef) {
+                                renderHighlightedSql(codeEl, rawCode);
+                            } else if (isYamlRef) {
+                                renderHighlightedYaml(codeEl, rawCode);
+                            } else if (isBashRef) {
+                                renderHighlightedBash(codeEl, rawCode);
                             } else {
                                 renderHighlightedHtml(codeEl, rawCode);
                             }
@@ -2659,6 +2955,28 @@
         });
     }
 
+    function initHomeCourseIndex() {
+        const indexEl = document.getElementById('home-course-index');
+        if (!indexEl) {
+            return;
+        }
+        const toggleButtons = Array.from(
+            indexEl.querySelectorAll('.toc-toggle-btn[aria-expanded][aria-controls]')
+        );
+        toggleButtons.forEach(function (btn) {
+            setAccordionState(btn, false, { immediate: true });
+        });
+
+        indexEl.addEventListener('click', function (event) {
+            const btn = event.target.closest('.toc-toggle-btn[aria-expanded][aria-controls]');
+            if (!btn || !indexEl.contains(btn)) {
+                return;
+            }
+            const nextExpanded = btn.getAttribute('aria-expanded') !== 'true';
+            setAccordionState(btn, nextExpanded, { immediate: false });
+        });
+    }
+
     function safeInit(fn) {
         try {
             fn();
@@ -2673,6 +2991,7 @@
     safeInit(initThemeToggle);
     safeInit(initGlobalMenu);
     safeInit(initCourseToc);
+    safeInit(initHomeCourseIndex);
     safeInit(function () { initCodePlaygrounds(); });
     safeInit(function () { initSyntaxReferences(); });
     safeInit(initYouTubePlayers);
