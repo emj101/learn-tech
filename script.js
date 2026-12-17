@@ -23,107 +23,51 @@
         }, 20);
     }
 
-    function smoothJumpTo(targetEl) {
-        if (!targetEl) {
-            return;
+    function prepareAccordionPanel(panel) {
+        if (!panel) {
+            return null;
         }
-        const header = document.querySelector('.site-header');
-        const headerOffset = header ? header.getBoundingClientRect().height + 14 : 20;
-        const rect = targetEl.getBoundingClientRect();
-        const targetY = Math.max(0, Math.round(rect.top + window.scrollY - headerOffset));
-
-        if (prefersReducedMotion) {
-            window.scrollTo(0, targetY);
-            return;
-        }
-
-        const currentY = window.scrollY;
-        const distance = targetY - currentY;
-        let startY = currentY;
-
-        /* Avoid frame drops when jumping across 20,000px+ curriculum pages */
-        if (Math.abs(distance) > 950) {
-            const preJumpY = Math.max(0, targetY - (distance > 0 ? 240 : -240));
-            window.scrollTo({ top: preJumpY, behavior: 'auto' });
-            startY = preJumpY;
-        }
-
-        const delta = targetY - startY;
-        if (Math.abs(delta) < 2) {
-            targetEl.classList.remove('g1-scroll-highlight');
-            void targetEl.offsetWidth;
-            targetEl.classList.add('g1-scroll-highlight');
-            return;
-        }
-
-        const duration = 190;
-        const startTime = performance.now();
-
-        function step(now) {
-            const elapsed = Math.min(1, (now - startTime) / duration);
-            const eased = 1 - Math.pow(1 - elapsed, 3);
-            window.scrollTo({ top: Math.round(startY + delta * eased), behavior: 'auto' });
-            if (elapsed < 1) {
-                window.requestAnimationFrame(step);
-            } else {
-                targetEl.classList.remove('g1-scroll-highlight');
-                targetEl.classList.add('g1-scroll-highlight');
-                window.setTimeout(function () {
-                    targetEl.classList.remove('g1-scroll-highlight');
-                }, 560);
+        if (!panel.dataset.accordionReady) {
+            const inner = document.createElement('div');
+            inner.className = 'accordion-inner';
+            while (panel.firstChild) {
+                inner.appendChild(panel.firstChild);
             }
+            panel.appendChild(inner);
+            panel.removeAttribute('hidden');
+            panel.dataset.accordionReady = 'true';
         }
-
-        window.requestAnimationFrame(step);
+        return panel;
     }
 
-    function setAccordionState(btn, expanded, options) {
+    function setAccordionState(btn, expanded) {
         if (!btn) {
             return;
         }
         const targetId = btn.getAttribute('aria-controls');
         const panel = targetId ? document.getElementById(targetId) : null;
         btn.setAttribute('aria-expanded', String(expanded));
-        if (!panel) {
-            return;
-        }
-
-        if (panel._g1CloseTimer) {
-            window.clearTimeout(panel._g1CloseTimer);
-            panel._g1CloseTimer = null;
-        }
-
-        const immediate = Boolean(options && options.immediate) || prefersReducedMotion;
-
-        if (expanded) {
-            panel.classList.remove('is-closing');
-            panel.removeAttribute('hidden');
-            panel.setAttribute('data-open', 'true');
-            panel.setAttribute('aria-hidden', 'false');
-            if ('inert' in panel) {
-                panel.inert = false;
+        if (panel) {
+            if (!expanded && !panel.dataset.accordionReady) {
+                panel.setAttribute('hidden', '');
+                panel.setAttribute('aria-hidden', 'true');
+                if ('inert' in panel) {
+                    panel.inert = true;
+                }
+                return;
             }
-            return;
+            const needsInitialOpenTransition = expanded && !panel.dataset.accordionReady;
+            prepareAccordionPanel(panel);
+            if (needsInitialOpenTransition) {
+                panel.setAttribute('data-open', 'false');
+                void panel.offsetHeight;
+            }
+            panel.setAttribute('data-open', expanded ? 'true' : 'false');
+            panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+            if ('inert' in panel) {
+                panel.inert = !expanded;
+            }
         }
-
-        panel.setAttribute('data-open', 'false');
-        panel.setAttribute('aria-hidden', 'true');
-        if ('inert' in panel) {
-            panel.inert = true;
-        }
-
-        if (immediate || panel.hasAttribute('hidden')) {
-            panel.classList.remove('is-closing');
-            panel.setAttribute('hidden', '');
-            return;
-        }
-
-        panel.classList.add('is-closing');
-        panel._g1CloseTimer = window.setTimeout(function () {
-            panel._g1CloseTimer = null;
-            panel.classList.remove('is-closing');
-            panel.setAttribute('hidden', '');
-        }, 100);
     }
 
     function copyTextToClipboard(text, buttonEl, fallbackSelectEl) {
@@ -167,6 +111,66 @@
         }
     }
 
+    let activeHighlightTimer = null;
+    let activeHighlightedEl = null;
+
+    function highlightAnchorTarget(targetEl) {
+        if (!targetEl) {
+            return;
+        }
+        if (activeHighlightTimer) {
+            window.clearTimeout(activeHighlightTimer);
+            activeHighlightTimer = null;
+        }
+        if (activeHighlightedEl && activeHighlightedEl !== targetEl) {
+            activeHighlightedEl.classList.remove('is-anchor-highlighted');
+        }
+        targetEl.classList.remove('is-anchor-highlighted');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('is-anchor-highlighted');
+        activeHighlightedEl = targetEl;
+        activeHighlightTimer = window.setTimeout(function () {
+            targetEl.classList.remove('is-anchor-highlighted');
+            if (activeHighlightedEl === targetEl) {
+                activeHighlightedEl = null;
+            }
+            activeHighlightTimer = null;
+        }, 2000);
+    }
+
+    function scrollToTargetId(targetId, options) {
+        if (!targetId) {
+            return false;
+        }
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) {
+            return false;
+        }
+
+        const header = document.querySelector('.site-header');
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const offset = Math.round(headerHeight) + 16;
+        const targetTop = Math.max(0, window.scrollY + targetEl.getBoundingClientRect().top - offset);
+        const distance = Math.abs(targetTop - window.scrollY);
+        const instant = Boolean((options && options.instant) || prefersReducedMotion || distance > 3500);
+
+        window.scrollTo({
+            top: targetTop,
+            behavior: instant ? 'instant' : 'smooth'
+        });
+
+        highlightAnchorTarget(targetEl);
+
+        if (options && options.pushHistory) {
+            try {
+                history.pushState(null, '', '#' + encodeURIComponent(targetId));
+            } catch (e) {
+                /* ignore history errors */
+            }
+        }
+        return true;
+    }
+
     /* ----------------------------------------------------------------------
        1. GLOBAL MENU DRAWER ACCESSIBILITY & AUTO-DISMISS
        ---------------------------------------------------------------------- */
@@ -201,7 +205,7 @@
         );
 
         menuToggleButtons.forEach(function (btn) {
-            setAccordionState(btn, false, { immediate: true });
+            setAccordionState(btn, false);
         });
 
         menuDrawer.addEventListener('click', function (event) {
@@ -223,31 +227,11 @@
                 const targetId = decodeURIComponent(link.hash.slice(1));
                 const linkPath = link.pathname.split('/').pop() || 'index.html';
                 const currPath = window.location.pathname.split('/').pop() || 'index.html';
-                if (linkPath === currPath) {
-                    const scrollToTarget = function () {
-                        const targetEl = document.getElementById(targetId);
-                        if (targetEl) {
-                            window.requestAnimationFrame(function () {
-                                smoothJumpTo(targetEl);
-                                try {
-                                    history.pushState(null, '', '#' + targetId);
-                                } catch (e) {
-                                    /* ignore history errors */
-                                }
-                            });
-                            return true;
-                        }
-                        return false;
-                    };
-
-                    if (scrollToTarget()) {
-                        event.preventDefault();
-                    } else if (reviewIncludesPromise) {
-                        event.preventDefault();
-                        reviewIncludesPromise.then(function () {
-                            scrollToTarget();
-                        });
-                    }
+                if (linkPath === currPath && document.getElementById(targetId)) {
+                    event.preventDefault();
+                    window.setTimeout(function () {
+                        scrollToTargetId(targetId, { pushHistory: true });
+                    }, 20);
                 }
             }
         });
@@ -283,10 +267,10 @@
         const partDetails = Array.from(toc.querySelectorAll('.toc-details'));
         const theoryItems = Array.from(toc.querySelectorAll('.toc-theory-list > li'));
 
-        /* Collapse all panels on initial load without animation delay */
+        /* Collapse all panels on initial load with smooth grid-row accordion wrapper */
         if (isThreeLevelAccordion) {
             toggleButtons.forEach(function (btn) {
-                setAccordionState(btn, false, { immediate: true });
+                setAccordionState(btn, false);
             });
         } else {
             partDetails.forEach(function (detail) {
@@ -309,9 +293,7 @@
         filterInput.className = 'toc-filter-input';
         filterInput.autocomplete = 'off';
         filterInput.value = '';
-        filterInput.placeholder = (document.getElementById('database-contents') && !document.getElementById('html-curriculum'))
-            ? 'Filter topics (e.g., SQL, PostgreSQL, Bash, Git, SSH)...'
-            : 'Filter topics (e.g., ARIA, flexbox, box-model)...';
+        filterInput.placeholder = 'Filter topics (e.g., ARIA, flexbox, grid, meta)...';
 
         const toggleAllBtn = document.createElement('button');
         toggleAllBtn.type = 'button';
@@ -321,8 +303,8 @@
         statusText.className = 'toc-filter-status';
         statusText.setAttribute('aria-live', 'polite');
 
-        function setPanelState(btn, expanded, immediate) {
-            setAccordionState(btn, expanded, { immediate: Boolean(immediate) });
+        function setPanelState(btn, expanded) {
+            setAccordionState(btn, expanded);
         }
 
         function updateToggleButtonLabel() {
@@ -348,35 +330,17 @@
 
         updateToggleButtonLabel();
 
-        toc.addEventListener('click', function (event) {
-            const tocLink = event.target.closest('a[href^="#"]');
-            if (tocLink && toc.contains(tocLink)) {
-                const targetId = decodeURIComponent(tocLink.getAttribute('href').slice(1));
-                const targetEl = targetId ? document.getElementById(targetId) : null;
-                if (targetEl) {
-                    event.preventDefault();
-                    smoothJumpTo(targetEl);
-                    try {
-                        history.pushState(null, '', '#' + targetId);
-                    } catch (e) {
-                        /* ignore history errors */
-                    }
-                }
-                return;
-            }
-
-            if (isThreeLevelAccordion) {
+        if (isThreeLevelAccordion) {
+            toc.addEventListener('click', function (event) {
                 const btn = event.target.closest('.toc-toggle-btn[aria-expanded][aria-controls]');
                 if (!btn || !toc.contains(btn)) {
                     return;
                 }
                 const nextExpanded = btn.getAttribute('aria-expanded') !== 'true';
-                setPanelState(btn, nextExpanded, false);
+                setPanelState(btn, nextExpanded);
                 updateToggleButtonLabel();
-            }
-        });
-
-        if (!isThreeLevelAccordion) {
+            });
+        } else {
             partDetails.forEach(function (detail) {
                 detail.addEventListener('toggle', updateToggleButtonLabel);
             });
@@ -392,7 +356,7 @@
                     return btn.getAttribute('aria-expanded') === 'true';
                 });
                 visibleBtns.forEach(function (btn) {
-                    setPanelState(btn, shouldOpen, !shouldOpen);
+                    setPanelState(btn, shouldOpen);
                 });
                 updateToggleButtonLabel();
                 return;
@@ -427,7 +391,7 @@
                         });
                     });
                     toggleButtons.forEach(function (btn) {
-                        setPanelState(btn, false, true);
+                        setPanelState(btn, false);
                     });
                     statusText.textContent = '';
                     updateToggleButtonLabel();
@@ -476,7 +440,7 @@
 
                         catItem.classList.toggle('is-hidden', !catHasMatch);
                         if (catBtn) {
-                            setPanelState(catBtn, catHasMatch, true);
+                            setPanelState(catBtn, catHasMatch);
                         }
                         if (catHasMatch) {
                             mainHasMatch = true;
@@ -485,7 +449,7 @@
 
                     mainItem.classList.toggle('is-hidden', !mainHasMatch);
                     if (mainBtn) {
-                        setPanelState(mainBtn, mainHasMatch, true);
+                        setPanelState(mainBtn, mainHasMatch);
                     }
                 });
 
@@ -626,17 +590,21 @@
             observedSections.forEach(function (section) {
                 observer.observe(section);
             });
-
-            window.addEventListener('g1-review-loaded', function (event) {
-                const container = event && event.detail ? event.detail.container : null;
-                if (!container) {
-                    return;
-                }
-                container.querySelectorAll('.question-theory[id]').forEach(function (section) {
-                    observer.observe(section);
-                });
-            });
         }
+
+        /* Pinpoint anchoring for TOC links (.toc-part-jump, .toc-theory-link, .toc-question-list a) */
+        toc.addEventListener('click', function (event) {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link || !toc.contains(link)) {
+                return;
+            }
+            const rawHash = link.getAttribute('href') || '';
+            const targetId = decodeURIComponent(rawHash.slice(1));
+            if (targetId && document.getElementById(targetId)) {
+                event.preventDefault();
+                scrollToTargetId(targetId, { pushHistory: true });
+            }
+        });
     }
 
     /* ----------------------------------------------------------------------
@@ -760,13 +728,18 @@
 
         backBtn.addEventListener('click', function () {
             if (toc) {
-                smoothJumpTo(toc);
+                toc.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'start'
+                });
                 const tocHeading = toc.querySelector('h2') || toc;
                 tocHeading.setAttribute('tabindex', '-1');
                 tocHeading.focus({ preventScroll: true });
             } else {
-                const topTarget = document.querySelector('main') || document.body;
-                smoothJumpTo(topTarget);
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
+                });
                 const firstHeading = document.querySelector('main h1');
                 if (firstHeading) {
                     firstHeading.setAttribute('tabindex', '-1');
@@ -949,9 +922,37 @@
         let i = 0;
         const len = source.length;
         let braceDepth = 0;
+        let standaloneAfterColon = false;
+
+        function isStandaloneDeclarationLine(pos) {
+            let lineStart = pos;
+            while (lineStart > 0 && source[lineStart - 1] !== '\n') {
+                lineStart -= 1;
+            }
+            let lineEnd = source.indexOf('\n', pos);
+            if (lineEnd === -1) {
+                lineEnd = len;
+            }
+            const segment = source.slice(lineStart, lineEnd);
+            return segment.indexOf('{') === -1 && segment.indexOf(':') !== -1;
+        }
 
         while (i < len) {
             const ch = source[i];
+
+            if (ch === '\n') {
+                standaloneAfterColon = false;
+                let end = i + 1;
+                while (end < len && /\s/.test(source[end])) {
+                    if (source[end] === '\n') {
+                        standaloneAfterColon = false;
+                    }
+                    end += 1;
+                }
+                appendToken(codeEl, '', source.slice(i, end));
+                i = end;
+                continue;
+            }
 
             if (ch === '/' && source[i + 1] === '*') {
                 const endIdx = source.indexOf('*/', i + 2);
@@ -981,6 +982,7 @@
 
             if (ch === '{') {
                 braceDepth += 1;
+                standaloneAfterColon = false;
                 appendToken(codeEl, 'tok-bracket', '{');
                 i += 1;
                 continue;
@@ -988,6 +990,7 @@
 
             if (ch === '}') {
                 braceDepth = Math.max(0, braceDepth - 1);
+                standaloneAfterColon = false;
                 appendToken(codeEl, 'tok-bracket', '}');
                 i += 1;
                 continue;
@@ -1008,7 +1011,7 @@
                 while (end < len && /[0-9a-fA-F]/.test(source[end])) {
                     end += 1;
                 }
-                if (braceDepth > 0) {
+                if (braceDepth > 0 || standaloneAfterColon) {
                     appendToken(codeEl, 'tok-num', source.slice(i, end));
                 } else {
                     appendToken(codeEl, 'tok-tag', source.slice(i, end));
@@ -1019,7 +1022,7 @@
 
             if (/\s/.test(ch)) {
                 let end = i + 1;
-                while (end < len && /\s/.test(source[end])) {
+                while (end < len && ch !== '\n' && /[ \t\r]/.test(source[end])) {
                     end += 1;
                 }
                 appendToken(codeEl, '', source.slice(i, end));
@@ -1028,12 +1031,17 @@
             }
 
             if (ch === ':' || ch === ';' || ch === '(' || ch === ')' || ch === ',') {
+                if (ch === ':' && braceDepth === 0 && isStandaloneDeclarationLine(i)) {
+                    standaloneAfterColon = true;
+                } else if (ch === ';') {
+                    standaloneAfterColon = false;
+                }
                 appendToken(codeEl, 'tok-bracket', ch);
                 i += 1;
                 continue;
             }
 
-            if (braceDepth > 0 && /[-+]?\d/.test(ch)) {
+            if ((braceDepth > 0 || standaloneAfterColon) && /[-+]?\d/.test(ch)) {
                 let end = i + 1;
                 while (end < len && /[0-9.%a-zA-Z]/.test(source[end])) {
                     end += 1;
@@ -1049,12 +1057,20 @@
                     end += 1;
                 }
                 const word = source.slice(i, end);
+                let look = end;
+                while (look < len && (source[look] === ' ' || source[look] === '\t')) {
+                    look += 1;
+                }
                 if (braceDepth > 0) {
-                    let look = end;
-                    while (look < len && (source[look] === ' ' || source[look] === '\t')) {
-                        look += 1;
-                    }
                     if (source[look] === ':') {
+                        appendToken(codeEl, 'tok-prop', word);
+                    } else if (source[look] === '(') {
+                        appendToken(codeEl, 'tok-fn', word);
+                    } else {
+                        appendToken(codeEl, 'tok-val', word);
+                    }
+                } else if (isStandaloneDeclarationLine(i)) {
+                    if (!standaloneAfterColon && source[look] === ':') {
                         appendToken(codeEl, 'tok-prop', word);
                     } else if (source[look] === '(') {
                         appendToken(codeEl, 'tok-fn', word);
@@ -1170,15 +1186,18 @@
 
     function renderHighlightedSql(codeEl, source) {
         const keywords = new Set([
-            'SELECT', 'FROM', 'WHERE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE',
-            'CREATE', 'DATABASE', 'TABLE', 'DROP', 'ALTER', 'ADD', 'COLUMN', 'CONSTRAINT',
-            'PRIMARY', 'FOREIGN', 'KEY', 'REFERENCES', 'UNIQUE', 'NOT', 'NULL', 'DEFAULT',
-            'CHECK', 'SERIAL', 'INTEGER', 'INT', 'SMALLINT', 'BIGINT', 'NUMERIC', 'DECIMAL',
-            'VARCHAR', 'CHAR', 'TEXT', 'NTEXT', 'NVARCHAR', 'BINARY', 'VARBINARY', 'BOOLEAN',
-            'DATE', 'TIME', 'TIMESTAMP', 'WITH', 'ZONE', 'XML', 'JOIN', 'INNER', 'LEFT',
-            'RIGHT', 'FULL', 'OUTER', 'CROSS', 'SELF', 'ON', 'AS', 'AND', 'OR', 'IN', 'IS',
-            'LIMIT', 'OFFSET', 'ORDER', 'BY', 'ASC', 'DESC', 'GROUP', 'HAVING', 'DISTINCT',
-            'TRUE', 'FALSE', 'AUTO_INCREMENT', 'IF', 'EXISTS', 'CASCADE'
+            'SELECT', 'FROM', 'WHERE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET',
+            'DELETE', 'CREATE', 'ALTER', 'DROP', 'TABLE', 'DATABASE', 'INDEX', 'VIEW',
+            'JOIN', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'CROSS', 'ON', 'USING',
+            'AS', 'AND', 'OR', 'NOT', 'IN', 'IS', 'NULL', 'LIKE', 'ILIKE', 'BETWEEN',
+            'ORDER', 'BY', 'GROUP', 'HAVING', 'LIMIT', 'OFFSET', 'DISTINCT', 'ASC', 'DESC',
+            'PRIMARY', 'KEY', 'FOREIGN', 'REFERENCES', 'UNIQUE', 'CHECK', 'DEFAULT',
+            'CONSTRAINT', 'CASCADE', 'RESTRICT', 'SERIAL', 'BIGSERIAL', 'INT', 'INTEGER',
+            'BIGINT', 'SMALLINT', 'NUMERIC', 'DECIMAL', 'REAL', 'DOUBLE', 'PRECISION',
+            'VARCHAR', 'CHAR', 'TEXT', 'BOOLEAN', 'BOOL', 'DATE', 'TIME', 'TIMESTAMP',
+            'TRUE', 'FALSE', 'IF', 'EXISTS', 'ADD', 'COLUMN', 'RENAME', 'TO', 'RETURNING',
+            'BEGIN', 'COMMIT', 'ROLLBACK', 'GRANT', 'REVOKE', 'UNION', 'ALL', 'CASE',
+            'WHEN', 'THEN', 'ELSE', 'END', 'WITH', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX'
         ]);
         codeEl.textContent = '';
         let i = 0;
@@ -1203,30 +1222,32 @@
                 continue;
             }
 
-            if (ch === "'" || ch === '"') {
-                const quote = ch;
+            if ((ch === '\\' && (i === 0 || source[i - 1] === '\n'))) {
                 let end = i + 1;
-                while (end < len && source[end] !== quote) {
-                    if (source[end] === '\\' && end + 1 < len) {
-                        end += 2;
-                    } else {
-                        end += 1;
-                    }
-                }
-                if (end < len) {
+                while (end < len && /[a-zA-Z0-9_?+]/.test(source[end])) {
                     end += 1;
                 }
-                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                appendToken(codeEl, 'tok-fn', source.slice(i, end));
                 i = end;
                 continue;
             }
 
-            if (ch === '\\' && /[a-zA-Z?+]/.test(source[i + 1] || '')) {
+            if (ch === "'" || ch === '"') {
+                const quote = ch;
                 let end = i + 1;
-                while (end < len && /[a-zA-Z0-9_+?]/.test(source[end])) {
-                    end += 1;
+                while (end < len) {
+                    if (source[end] === quote && source[end + 1] === quote) {
+                        end += 2;
+                    } else if (source[end] === '\\' && end + 1 < len) {
+                        end += 2;
+                    } else if (source[end] === quote) {
+                        end += 1;
+                        break;
+                    } else {
+                        end += 1;
+                    }
                 }
-                appendToken(codeEl, 'tok-fn', source.slice(i, end));
+                appendToken(codeEl, quote === "'" ? 'tok-val' : 'tok-attr', source.slice(i, end));
                 i = end;
                 continue;
             }
@@ -1247,11 +1268,6 @@
                     end += 1;
                 }
                 const word = source.slice(i, end);
-                if (source.slice(end, end + 2) === '=#') {
-                    appendToken(codeEl, 'tok-prop', word + '=#');
-                    i = end + 2;
-                    continue;
-                }
                 if (keywords.has(word.toUpperCase())) {
                     appendToken(codeEl, 'tok-kw', word);
                 } else if (source[end] === '(') {
@@ -1263,7 +1279,7 @@
                 continue;
             }
 
-            if (/[()[\];,.=]/.test(ch)) {
+            if (/[();,.]/.test(ch)) {
                 appendToken(codeEl, 'tok-bracket', ch);
                 i += 1;
                 continue;
@@ -1279,13 +1295,14 @@
     }
 
     function renderHighlightedBash(codeEl, source) {
-        const keywords = new Set([
-            'for', 'in', 'do', 'done', 'if', 'then', 'else', 'elif', 'fi', 'while', 'case', 'esac',
-            'pwd', 'cd', 'ls', 'less', 'cat', 'mkdir', 'touch', 'mv', 'rm', 'cp', 'echo', 'head',
-            'tail', 'chown', 'chmod', 'man', 'rsync', 'setxkbmap', 'brew', 'sudo', 'apt-get', 'pacman',
-            'choco', 'code', 'git', 'gh', 'gpg', 'ssh-keygen', 'psql', 'nano', 'cls', 'bg', 'fg',
-            'init', 'status', 'add', 'reset', 'commit', 'log', 'remote', 'push', 'pull', 'clone',
-            'fetch', 'merge', 'branch', 'checkout', 'switch', 'rebase', 'config', 'install'
+        const commands = new Set([
+            'git', 'gh', 'psql', 'bash', 'sh', 'zsh', 'cd', 'ls', 'pwd', 'mkdir',
+            'rmdir', 'rm', 'cp', 'mv', 'touch', 'cat', 'echo', 'printf', 'grep',
+            'find', 'head', 'tail', 'wc', 'sort', 'chmod', 'chown', 'export', 'source',
+            'sudo', 'apt', 'brew', 'npm', 'npx', 'node', 'code', 'nano', 'vim',
+            'curl', 'ssh', 'ssh-keygen', 'man', 'which', 'clear', 'exit', 'setxkbmap',
+            'localectl', 'pg_isready', 'createdb', 'dropdb', 'for', 'in', 'do', 'done',
+            'if', 'then', 'else', 'fi', 'while', 'function', 'return', 'local'
         ]);
         codeEl.textContent = '';
         let i = 0;
@@ -1293,24 +1310,17 @@
 
         while (i < len) {
             const ch = source[i];
+            const atLineStart = i === 0 || source[i - 1] === '\n';
 
-            if ((ch === '<' || ch === '=' || ch === '>') && source.slice(i, i + 7) === ch.repeat(7)) {
+            if (atLineStart && (source.startsWith('<<<<<<<', i) || source.startsWith('=======', i) || source.startsWith('>>>>>>>', i))) {
                 const nl = source.indexOf('\n', i);
                 const end = nl === -1 ? len : nl;
-                appendToken(codeEl, 'tok-doctype', source.slice(i, end));
+                appendToken(codeEl, 'tok-kw', source.slice(i, end));
                 i = end;
                 continue;
             }
 
-            if (ch === '#' && source[i + 1] === '!') {
-                const nl = source.indexOf('\n', i);
-                const end = nl === -1 ? len : nl;
-                appendToken(codeEl, 'tok-doctype', source.slice(i, end));
-                i = end;
-                continue;
-            }
-
-            if (ch === '#' && (i === 0 || /\s/.test(source[i - 1]))) {
+            if (ch === '#' && (atLineStart || /\s/.test(source[i - 1] || ''))) {
                 const nl = source.indexOf('\n', i);
                 const end = nl === -1 ? len : nl;
                 appendToken(codeEl, 'tok-comment', source.slice(i, end));
@@ -1336,37 +1346,32 @@
                 continue;
             }
 
-            if (ch === '$' && /[a-zA-Z_{@(]/.test(source[i + 1] || '')) {
+            if (ch === '$' && /[a-zA-Z_{(@]/.test(source[i + 1] || '')) {
                 let end = i + 1;
-                if (source[end] === '{') {
-                    const closeBrace = source.indexOf('}', end + 1);
-                    end = closeBrace === -1 ? len : closeBrace + 1;
+                if (source[end] === '{' || source[end] === '(') {
+                    const close = source[end] === '{' ? '}' : ')';
+                    while (end < len && source[end] !== close && source[end] !== '\n') {
+                        end += 1;
+                    }
+                    if (source[end] === close) {
+                        end += 1;
+                    }
                 } else {
                     while (end < len && /[a-zA-Z0-9_]/.test(source[end])) {
                         end += 1;
                     }
-                }
-                appendToken(codeEl, 'tok-prop', source.slice(i, end));
-                i = end;
-                continue;
-            }
-
-            if (ch === '-' && /[a-zA-Z-]/.test(source[i + 1] || '') && (i === 0 || /\s/.test(source[i - 1]))) {
-                let end = i + 1;
-                while (end < len && /[a-zA-Z0-9_-]/.test(source[end])) {
-                    end += 1;
                 }
                 appendToken(codeEl, 'tok-attr', source.slice(i, end));
                 i = end;
                 continue;
             }
 
-            if (/\d/.test(ch) && (i === 0 || /[\s=:]/.test(source[i - 1]))) {
+            if (ch === '-' && (atLineStart || /\s/.test(source[i - 1] || '')) && /[a-zA-Z-]/.test(source[i + 1] || '')) {
                 let end = i + 1;
-                while (end < len && /[0-9.]/.test(source[end])) {
+                while (end < len && /[a-zA-Z0-9_-]/.test(source[end])) {
                     end += 1;
                 }
-                appendToken(codeEl, 'tok-num', source.slice(i, end));
+                appendToken(codeEl, 'tok-tag', source.slice(i, end));
                 i = end;
                 continue;
             }
@@ -1377,8 +1382,10 @@
                     end += 1;
                 }
                 const word = source.slice(i, end);
-                if (keywords.has(word)) {
+                if (commands.has(word)) {
                     appendToken(codeEl, 'tok-kw', word);
+                } else if (source[end] === '=') {
+                    appendToken(codeEl, 'tok-attr', word);
                 } else {
                     appendToken(codeEl, '', word);
                 }
@@ -1386,7 +1393,7 @@
                 continue;
             }
 
-            if (/[{}()[\]|>;=]/.test(ch)) {
+            if (/[|&;(){}[\]]/.test(ch)) {
                 appendToken(codeEl, 'tok-bracket', ch);
                 i += 1;
                 continue;
@@ -1403,46 +1410,85 @@
 
     function renderHighlightedYaml(codeEl, source) {
         codeEl.textContent = '';
-        const lines = source.split('\n');
-        lines.forEach(function (line, lineIdx) {
-            if (lineIdx > 0) {
-                appendToken(codeEl, '', '\n');
-            }
-            const commentIdx = line.search(/(^|\s)#/);
-            const mainPart = commentIdx === -1 ? line : line.slice(0, commentIdx);
-            const commentPart = commentIdx === -1 ? '' : line.slice(commentIdx);
+        let i = 0;
+        const len = source.length;
 
-            const keyMatch = mainPart.match(/^(\s*(?:-\s+)?)([a-zA-Z0-9_.-]+)(:\s*)(.*)$/);
-            if (keyMatch) {
-                if (keyMatch[1]) {
-                    appendToken(codeEl, 'tok-bracket', keyMatch[1]);
-                }
-                appendToken(codeEl, 'tok-prop', keyMatch[2]);
-                appendToken(codeEl, 'tok-bracket', keyMatch[3]);
-                const val = keyMatch[4];
-                if (val) {
-                    if (/^(true|false|\d+)$/i.test(val.trim())) {
-                        appendToken(codeEl, 'tok-num', val);
-                    } else if (val.includes('@') || val.trim().startsWith('uses')) {
-                        appendToken(codeEl, 'tok-fn', val);
+        while (i < len) {
+            const ch = source[i];
+            const atLineStart = i === 0 || source[i - 1] === '\n';
+
+            if (ch === '#' && (atLineStart || /\s/.test(source[i - 1] || ''))) {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-comment', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '"' || ch === "'") {
+                const quote = ch;
+                let end = i + 1;
+                while (end < len && source[end] !== quote) {
+                    if (source[end] === '\\' && end + 1 < len) {
+                        end += 2;
                     } else {
-                        appendToken(codeEl, 'tok-val', val);
+                        end += 1;
                     }
                 }
-            } else {
-                const listMatch = mainPart.match(/^(\s*-\s+)(.+)$/);
-                if (listMatch) {
-                    appendToken(codeEl, 'tok-bracket', listMatch[1]);
-                    appendToken(codeEl, 'tok-kw', listMatch[2]);
-                } else if (mainPart) {
-                    appendToken(codeEl, '', mainPart);
+                if (end < len) {
+                    end += 1;
                 }
+                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                i = end;
+                continue;
             }
 
-            if (commentPart) {
-                appendToken(codeEl, 'tok-comment', commentPart);
+            if (ch === '$' && source[i + 1] === '{' && source[i + 2] === '{') {
+                const closeIdx = source.indexOf('}}', i + 3);
+                const end = closeIdx === -1 ? len : closeIdx + 2;
+                appendToken(codeEl, 'tok-fn', source.slice(i, end));
+                i = end;
+                continue;
             }
-        });
+
+            if (ch === '-' && (atLineStart || /\s/.test(source[i - 1] || '')) && (source[i + 1] === ' ' || source[i + 1] === '\n')) {
+                appendToken(codeEl, 'tok-bracket', '-');
+                i += 1;
+                continue;
+            }
+
+            if (/[a-zA-Z0-9_-]/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_.-]/.test(source[end])) {
+                    end += 1;
+                }
+                const word = source.slice(i, end);
+                if (source[end] === ':' && (end + 1 >= len || /\s/.test(source[end + 1]))) {
+                    appendToken(codeEl, 'tok-kw', word);
+                    appendToken(codeEl, 'tok-bracket', ':');
+                    i = end + 1;
+                } else if (/^(true|false|null|yes|no|on|off)$/i.test(word)) {
+                    appendToken(codeEl, 'tok-num', word);
+                    i = end;
+                } else if (/^\d+(\.\d+)?$/.test(word)) {
+                    appendToken(codeEl, 'tok-num', word);
+                    i = end;
+                } else {
+                    appendToken(codeEl, 'tok-val', word);
+                    i = end;
+                }
+                continue;
+            }
+
+            if (/[[\]{}:,]/.test(ch)) {
+                appendToken(codeEl, 'tok-bracket', ch);
+                i += 1;
+                continue;
+            }
+
+            appendToken(codeEl, '', ch);
+            i += 1;
+        }
 
         if (source.endsWith('\n')) {
             codeEl.appendChild(document.createTextNode(' '));
@@ -1520,18 +1566,18 @@
 
         const baseCss = isDark
             ? '*, *::before, *::after { box-sizing: border-box; }\n' +
-              'html, body { background: #060d18; color: #e2e8f0; color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }\n' +
+              'html, body { background: #131822; color: #e6ecf5; color-scheme: dark; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.5; }\n' +
               'body { margin: 0; padding: 14px; overflow-wrap: break-word; }\n' +
-              'a { color: #bfdbfe; }\n' +
+              'a { color: #7dd3fc; }\n' +
               'img, video, audio, iframe, svg { max-width: 100%; }\n' +
               'img, video { height: auto; }\n' +
               'table { border-collapse: collapse; margin: 0.4rem 0; }\n' +
-              'th, td { border: 1px solid #1a3561; padding: 0.4rem 0.65rem; text-align: left; }\n' +
+              'th, td { border: 1px solid #2d3544; padding: 0.4rem 0.65rem; text-align: left; }\n' +
               'caption { font-weight: 700; margin-bottom: 0.35rem; text-align: left; color: #f8fafc; }\n' +
-              'fieldset { border: 1px solid #1a3561; border-radius: 4px; padding: 0.65rem 0.85rem; margin: 0 0 0.75rem 0; }\n' +
+              'fieldset { border: 1px solid #2d3544; border-radius: 4px; padding: 0.65rem 0.85rem; margin: 0 0 0.75rem 0; }\n' +
               'legend { font-weight: 600; padding: 0 0.35rem; color: #f8fafc; }\n' +
-              'pre { background: #0d1a30; color: #e2e8f0; padding: 0.65rem; border-radius: 4px; overflow-x: auto; }\n' +
-              'blockquote { border-left: 3px solid #1a3561; margin: 0.5rem 0; padding-left: 0.85rem; color: #cbd5e1; }\n' +
+              'pre { background: #1c212b; color: #e6ecf5; padding: 0.65rem; border-radius: 4px; overflow-x: auto; }\n' +
+              'blockquote { border-left: 3px solid #3b465b; margin: 0.5rem 0; padding-left: 0.85rem; color: #cbd5e1; }\n' +
               'figure { margin: 0.5rem 0; }\n' +
               'figcaption { margin-top: 0.35rem; font-size: 0.92rem; color: #cbd5e1; }'
             : '*, *::before, *::after { box-sizing: border-box; }\n' +
@@ -1619,15 +1665,8 @@
         );
     }
 
-    const playgroundRegistry = new Map();
-    let playgroundCounter = 0;
-    let playgroundListenersBound = false;
-
-    function initCodePlaygrounds(rootEl) {
-        const scope = rootEl || document;
-        const playgrounds = Array.from(scope.querySelectorAll('.code-playground')).filter(function (el) {
-            return el.dataset.pgInitialized !== 'true';
-        });
+    function initCodePlaygrounds() {
+        const playgrounds = Array.from(document.querySelectorAll('.code-playground'));
         if (!playgrounds.length) {
             return;
         }
@@ -1638,38 +1677,27 @@
             js: { label: 'JS', file: 'script.js' }
         };
 
-        if (!playgroundListenersBound) {
-            playgroundListenersBound = true;
-            window.addEventListener('message', function (event) {
-                const data = event.data;
-                if (!data || data.type !== 'g1-pg-msg' || !data.id) {
-                    return;
-                }
-                const entry = playgroundRegistry.get(data.id);
-                if (!entry || event.source !== entry.frame.contentWindow) {
-                    return;
-                }
-                entry.onSandboxMessage(data.kind, data.text);
-            });
+        const playgroundRegistry = new Map();
 
-            window.addEventListener('g1-theme-change', function () {
-                playgroundRegistry.forEach(function (entry) {
-                    if (typeof entry.refreshTheme === 'function') {
-                        entry.refreshTheme();
-                    }
-                });
-            });
-        }
+        window.addEventListener('message', function (event) {
+            const data = event.data;
+            if (!data || data.type !== 'g1-pg-msg' || !data.id) {
+                return;
+            }
+            const entry = playgroundRegistry.get(data.id);
+            if (!entry || event.source !== entry.frame.contentWindow) {
+                return;
+            }
+            entry.onSandboxMessage(data.kind, data.text);
+        });
 
-        playgrounds.forEach(function (container) {
+        playgrounds.forEach(function (container, idx) {
             const rawTextareas = Array.from(container.querySelectorAll('.playground-textarea'));
             if (!rawTextareas.length) {
                 return;
             }
-            container.dataset.pgInitialized = 'true';
-            playgroundCounter += 1;
 
-            const playgroundId = 'g1-pg-' + playgroundCounter;
+            const playgroundId = 'g1-pg-' + (idx + 1);
             const editors = {};
             const editorOrder = [];
 
@@ -1841,7 +1869,7 @@
                 ta.setAttribute('autocomplete', 'off');
                 ta.setAttribute('autocapitalize', 'off');
                 if (!ta.getAttribute('aria-label')) {
-                    ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + playgroundCounter);
+                    ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + (idx + 1));
                 }
                 ta.hidden = role !== activeRole;
                 codeStage.appendChild(ta);
@@ -1876,7 +1904,7 @@
             const previewFrame = document.createElement('iframe');
             previewFrame.className = 'playground-preview-frame';
             previewFrame.setAttribute('sandbox', 'allow-forms');
-            previewFrame.setAttribute('title', 'Output preview ' + playgroundCounter);
+            previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
 
             const placeholder = document.createElement('div');
             placeholder.className = 'playground-preview-placeholder';
@@ -2045,45 +2073,20 @@
 
             function togglePlayground(forceOpen) {
                 isPlaygroundOpen = typeof forceOpen === 'boolean' ? forceOpen : !isPlaygroundOpen;
-                if (container._g1CloseTimer) {
-                    window.clearTimeout(container._g1CloseTimer);
-                    container._g1CloseTimer = null;
+                if (isPlaygroundOpen) {
+                    if (!hasSyncedEditorVisuals) {
+                        syncEditorVisuals();
+                    }
+                    ensureAutoRendered();
                 }
 
+                container.classList.toggle('is-playground-collapsed', !isPlaygroundOpen);
                 playgroundToggleBtn.setAttribute('aria-expanded', String(isPlaygroundOpen));
                 playgroundToggleBtn.textContent = isPlaygroundOpen ? 'HIDE CODE \u2191' : 'SHOW CODE \u2193';
                 playgroundCollapse.setAttribute('aria-hidden', isPlaygroundOpen ? 'false' : 'true');
                 if ('inert' in playgroundCollapse) {
                     playgroundCollapse.inert = !isPlaygroundOpen;
                 }
-
-                if (isPlaygroundOpen) {
-                    container.classList.remove('is-playground-closing', 'is-playground-collapsed');
-                    /* Defer heavy DOM syntax highlighting & iframe srcdoc mount to next frame so open animation starts at 0ms */
-                    window.requestAnimationFrame(function () {
-                        if (!isPlaygroundOpen) {
-                            return;
-                        }
-                        if (!hasSyncedEditorVisuals) {
-                            syncEditorVisuals();
-                        }
-                        ensureAutoRendered();
-                    });
-                    return;
-                }
-
-                if (prefersReducedMotion) {
-                    container.classList.remove('is-playground-closing');
-                    container.classList.add('is-playground-collapsed');
-                    return;
-                }
-
-                container.classList.add('is-playground-closing');
-                container._g1CloseTimer = window.setTimeout(function () {
-                    container._g1CloseTimer = null;
-                    container.classList.remove('is-playground-closing');
-                    container.classList.add('is-playground-collapsed');
-                }, 105);
             }
 
             function resetPlayground() {
@@ -2213,44 +2216,84 @@
                 });
             });
         });
+
+        window.addEventListener('g1-theme-change', function () {
+            playgroundRegistry.forEach(function (entry) {
+                if (typeof entry.refreshTheme === 'function') {
+                    entry.refreshTheme();
+                }
+            });
+        });
     }
 
     /* ----------------------------------------------------------------------
-       7. SYNTAX REFERENCE PANELS (MINIMIZED BY DEFAULT, UNIFIED CODE DESIGN)
+       7. SYNTAX REFERENCE & STATIC CODE PANELS (HIGHLIGHTED IN LIGHT & DARK)
        ---------------------------------------------------------------------- */
-    let syntaxRefCounter = 0;
+    function highlightStaticCodeElement(panel, codeEl, rawCode, labelText) {
+        const hasHtmlClass = panel.classList.contains('static-code-html');
+        const hasSqlClass = panel.classList.contains('static-code-sql') ||
+            /\bSQL\b|\bPSQL\b|\bPOSTGRES/i.test(labelText);
+        const hasYamlClass = panel.classList.contains('static-code-yaml') ||
+            /\bYAML\b|\bYML\b/i.test(labelText);
+        const hasBashClass = panel.classList.contains('static-code-bash') ||
+            panel.classList.contains('static-code-git') ||
+            /\bBASH\b|\bCLI\b|\bTERMINAL\b|\bSHELL\b|\bGITIGNORE\b/i.test(labelText);
+        const hasJsClass = panel.classList.contains('static-code-js') ||
+            /\bJS\b|\bJAVASCRIPT\b/i.test(labelText);
+        const hasCssClass = panel.classList.contains('static-code-css') ||
+            /\bCSS\b|PSEUDO-CLASS|PSEUDO-ELEMENT|@FONT-FACE|@PROPERTY|@KEYFRAMES|@MEDIA|GLOBAL BORDER-BOX/i.test(labelText);
+        const trimmed = rawCode.trim();
 
-    function initSyntaxReferences(rootEl) {
-        const scope = rootEl || document;
-        const panels = Array.from(scope.querySelectorAll('.static-code-panel.is-syntax-ref')).filter(function (el) {
-            return el.dataset.refInitialized !== 'true';
-        });
-        if (!panels.length) {
-            return;
+        if (hasHtmlClass) {
+            renderHighlightedHtml(codeEl, rawCode);
+        } else if (hasJsClass) {
+            renderHighlightedJs(codeEl, rawCode);
+        } else if (hasSqlClass) {
+            renderHighlightedSql(codeEl, rawCode);
+        } else if (hasYamlClass) {
+            renderHighlightedYaml(codeEl, rawCode);
+        } else if (hasBashClass) {
+            renderHighlightedBash(codeEl, rawCode);
+        } else if (hasCssClass && !trimmed.startsWith('<')) {
+            renderHighlightedCss(codeEl, rawCode);
+        } else if (trimmed.startsWith('<')) {
+            renderHighlightedHtml(codeEl, rawCode);
+        } else if (hasCssClass || /[{};:]/.test(trimmed)) {
+            renderHighlightedCss(codeEl, rawCode);
+        } else {
+            renderHighlightedHtml(codeEl, rawCode);
         }
+    }
 
-        panels.forEach(function (panel) {
+    function initSyntaxReferences() {
+        const plainPanels = Array.from(document.querySelectorAll('.static-code-panel:not(.is-syntax-ref)'));
+        plainPanels.forEach(function (panel) {
             const labelEl = panel.querySelector('.static-code-label');
             const preEl = panel.querySelector('pre');
             if (!preEl) {
                 return;
             }
-            panel.dataset.refInitialized = 'true';
-            syntaxRefCounter += 1;
+            const codeEl = preEl.querySelector('code') || preEl;
+            const rawCode = codeEl.textContent || '';
+            const labelText = labelEl ? labelEl.textContent.trim() : '';
+            highlightStaticCodeElement(panel, codeEl, rawCode, labelText);
+        });
+
+        const panels = Array.from(document.querySelectorAll('.static-code-panel.is-syntax-ref'));
+        if (!panels.length) {
+            return;
+        }
+
+        panels.forEach(function (panel, idx) {
+            const labelEl = panel.querySelector('.static-code-label');
+            const preEl = panel.querySelector('pre');
+            if (!preEl) {
+                return;
+            }
             const codeEl = preEl.querySelector('code') || preEl;
             const rawCode = codeEl.textContent || '';
             const labelText = labelEl ? labelEl.textContent.trim() : 'SYNTAX REFERENCE';
-            const refBodyId = 'g1-ref-' + syntaxRefCounter;
-            const isCssRef = panel.classList.contains('static-code-css') ||
-                /\bCSS\b|PSEUDO-CLASS|PSEUDO-ELEMENT|@FONT-FACE|GLOBAL BORDER-BOX/i.test(labelText);
-            const isJsRef = /\bJS\b|\bJAVASCRIPT\b/i.test(labelText);
-            const isSqlRef = panel.classList.contains('static-code-sql') ||
-                /\bSQL\b|POSTGRESQL|PSQL/i.test(labelText);
-            const isYamlRef = panel.classList.contains('static-code-yaml') ||
-                /\bYAML\b|GITHUB ACTIONS|WORKFLOW/i.test(labelText);
-            const isBashRef = panel.classList.contains('static-code-bash') ||
-                panel.classList.contains('static-code-git') ||
-                /\bBASH\b|\bSHELL\b|\bTERMINAL\b|\bCLI\b|\bGIT\b|GITIGNORE|\bNANO\b/i.test(labelText);
+            const refBodyId = 'g1-ref-' + (idx + 1);
 
             let isExpanded = false;
             let isHighlighted = false;
@@ -2299,53 +2342,18 @@
 
             toggleBtn.addEventListener('click', function () {
                 isExpanded = !isExpanded;
-                if (panel._g1CloseTimer) {
-                    window.clearTimeout(panel._g1CloseTimer);
-                    panel._g1CloseTimer = null;
+                if (isExpanded && !isHighlighted) {
+                    isHighlighted = true;
+                    highlightStaticCodeElement(panel, codeEl, rawCode, labelText);
                 }
 
+                panel.classList.toggle('is-code-collapsed', !isExpanded);
                 toggleBtn.setAttribute('aria-expanded', String(isExpanded));
                 toggleBtn.textContent = isExpanded ? 'HIDE CODE \u2191' : 'SHOW CODE \u2193';
                 collapseWrap.setAttribute('aria-hidden', isExpanded ? 'false' : 'true');
                 if ('inert' in collapseWrap) {
                     collapseWrap.inert = !isExpanded;
                 }
-
-                if (isExpanded) {
-                    panel.classList.remove('is-code-closing', 'is-code-collapsed');
-                    if (!isHighlighted) {
-                        isHighlighted = true;
-                        window.requestAnimationFrame(function () {
-                            if (isCssRef) {
-                                renderHighlightedCss(codeEl, rawCode);
-                            } else if (isJsRef) {
-                                renderHighlightedJs(codeEl, rawCode);
-                            } else if (isSqlRef) {
-                                renderHighlightedSql(codeEl, rawCode);
-                            } else if (isYamlRef) {
-                                renderHighlightedYaml(codeEl, rawCode);
-                            } else if (isBashRef) {
-                                renderHighlightedBash(codeEl, rawCode);
-                            } else {
-                                renderHighlightedHtml(codeEl, rawCode);
-                            }
-                        });
-                    }
-                    return;
-                }
-
-                if (prefersReducedMotion) {
-                    panel.classList.remove('is-code-closing');
-                    panel.classList.add('is-code-collapsed');
-                    return;
-                }
-
-                panel.classList.add('is-code-closing');
-                panel._g1CloseTimer = window.setTimeout(function () {
-                    panel._g1CloseTimer = null;
-                    panel.classList.remove('is-code-closing');
-                    panel.classList.add('is-code-collapsed');
-                }, 100);
             });
         });
     }
@@ -2768,241 +2776,96 @@
         });
     }
 
-    /* ----------------------------------------------------------------------
-       9. COMBINE EXTERNAL REVIEW SECTIONS INTO WEBRESPO.HTML
-       ---------------------------------------------------------------------- */
-    let reviewIncludesPromise = null;
-
-    function initExternalReviewIncludes() {
-        const mounts = Array.from(document.querySelectorAll('[data-review-include]'));
-        if (!mounts.length || typeof window.fetch !== 'function' || typeof window.DOMParser !== 'function') {
-            return null;
-        }
-
-        const sourceCache = new Map();
-
-        function fetchDocument(url) {
-            if (!sourceCache.has(url)) {
-                const resolvedUrl = new URL(url, window.location.href).href;
-                sourceCache.set(
-                    url,
-                    window.fetch(resolvedUrl, { cache: 'no-cache' }).then(function (response) {
-                        if (!response.ok) {
-                            throw new Error('Failed to load ' + url);
-                        }
-                        return response.text();
-                    }).then(function (html) {
-                        return new window.DOMParser().parseFromString(html, 'text/html');
-                    })
-                );
-            }
-            return sourceCache.get(url);
-        }
-
-        const tasks = mounts.map(function (mountEl) {
-            const spec = (mountEl.getAttribute('data-review-include') || '').trim();
-            const spaceIdx = spec.indexOf(' ');
-            if (spaceIdx === -1) {
-                return Promise.resolve();
-            }
-            const sourceUrl = spec.slice(0, spaceIdx).trim();
-            const selector = spec.slice(spaceIdx + 1).trim();
-
-            return fetchDocument(sourceUrl).then(function (doc) {
-                const sourceSection = doc.querySelector(selector);
-                if (!sourceSection) {
-                    return;
-                }
-
-                const loadingNote = mountEl.querySelector('.review-loading-note');
-                if (loadingNote) {
-                    loadingNote.remove();
-                }
-
-                const fragment = document.createDocumentFragment();
-                Array.from(sourceSection.children).forEach(function (child) {
-                    if (child.tagName === 'H2') {
-                        return;
-                    }
-                    fragment.appendChild(document.importNode(child, true));
-                });
-
-                mountEl.appendChild(fragment);
-                initCodePlaygrounds(mountEl);
-                initSyntaxReferences(mountEl);
-                window.dispatchEvent(new CustomEvent('g1-review-loaded', { detail: { container: mountEl } }));
-            }).catch(function () {
-                const loadingNote = mountEl.querySelector('.review-loading-note');
-                if (loadingNote) {
-                    loadingNote.innerHTML = 'Open <a href="' + sourceUrl + selector + '">Review Page</a> to view this section.';
-                }
-            });
-        });
-
-        reviewIncludesPromise = Promise.all(tasks).then(function () {
-            if (window.location.hash && window.location.hash.length > 1) {
-                const targetId = decodeURIComponent(window.location.hash.slice(1));
-                const targetEl = document.getElementById(targetId);
-                const isInsideMount = targetEl && mounts.some(function (mountEl) {
-                    return mountEl.contains(targetEl);
-                });
-                if (isInsideMount) {
-                    window.requestAnimationFrame(function () {
-                        targetEl.scrollIntoView({
-                            behavior: 'auto',
-                            block: 'start'
-                        });
-                    });
-                }
-            }
-        });
-
-        return reviewIncludesPromise;
-    }
-
-    /* ----------------------------------------------------------------------
-       10. SMOOTH DIRECTIONAL PAGE & HOME NAVIGATION TRANSITIONS
-       ---------------------------------------------------------------------- */
-    function initNavigationTransitions() {
-        let navBar = document.getElementById('g1-nav-bar');
-        if (!navBar) {
-            navBar = document.createElement('div');
-            navBar.id = 'g1-nav-bar';
-            navBar.setAttribute('aria-hidden', 'true');
-            document.body.appendChild(navBar);
-        }
-
-        function clearNavUi() {
-            navBar.classList.remove('is-active');
-            document.querySelectorAll('.is-navigating').forEach(function (el) {
-                el.classList.remove('is-navigating');
-            });
-        }
-
-        if (document.documentElement.hasAttribute('data-nav-dir')) {
-            window.setTimeout(function () {
-                document.documentElement.removeAttribute('data-nav-dir');
-            }, 260);
-        }
-
-        window.addEventListener('pageshow', clearNavUi);
-
-        document.addEventListener('click', function (event) {
-            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-                return;
-            }
-            const link = event.target.closest('a[href]');
-            if (!link || link.target === '_blank' || link.hasAttribute('download')) {
-                return;
-            }
-
-            let targetUrl;
-            try {
-                targetUrl = new URL(link.href, window.location.href);
-            } catch (err) {
-                return;
-            }
-
-            if (targetUrl.origin !== window.location.origin) {
-                return;
-            }
-
-            const currFile = window.location.pathname.split('/').pop() || 'index.html';
-            const nextFile = targetUrl.pathname.split('/').pop() || 'index.html';
-
-            /* Same-page hash link: jump smoothly instead of page-transition */
-            if (currFile === nextFile && targetUrl.hash) {
-                const targetId = decodeURIComponent(targetUrl.hash.slice(1));
-                const targetEl = targetId ? document.getElementById(targetId) : null;
-                if (targetEl) {
-                    event.preventDefault();
-                    smoothJumpTo(targetEl);
-                    try {
-                        history.pushState(null, '', '#' + targetId);
-                    } catch (e) {
-                        /* ignore history errors */
-                    }
-                }
-                return;
-            }
-
-            if (currFile === nextFile && !targetUrl.hash) {
-                return;
-            }
-
-            let dir = 'lateral';
-            if (nextFile === 'index.html' || link.classList.contains('brand-link') || link.getAttribute('aria-label') === 'Home') {
-                dir = 'home';
-            } else if (currFile === 'index.html' || link.classList.contains('action-btn') || link.classList.contains('global-area-link')) {
-                dir = 'forward';
-            }
-
-            try {
-                window.sessionStorage.setItem('g1-nav-dir', dir);
-            } catch (err) {
-                /* ignore storage errors */
-            }
-            document.documentElement.setAttribute('data-nav-dir', dir);
-
-            if (link.classList.contains('action-btn') || link.classList.contains('icon-btn')) {
-                link.classList.add('is-navigating');
-            }
-            if (!prefersReducedMotion) {
-                navBar.classList.remove('is-active');
-                void navBar.offsetWidth;
-                navBar.classList.add('is-active');
-            }
-        });
-    }
-
-    function initHomeCourseIndex() {
-        const indexEl = document.getElementById('home-course-index');
-        if (!indexEl) {
+    function initHeroLanguageCycle() {
+        const headingEl = document.getElementById('index-rotating-question');
+        if (!headingEl) {
             return;
         }
-        const toggleButtons = Array.from(
-            indexEl.querySelectorAll('.toc-toggle-btn[aria-expanded][aria-controls]')
-        );
-        toggleButtons.forEach(function (btn) {
-            setAccordionState(btn, false, { immediate: true });
-        });
+        const langLabelEl = document.getElementById('index-question-lang');
+        const phrases = [
+            { lang: 'en', label: 'English', text: 'Ready to Start Learning Now?' },
+            { lang: 'fil', label: 'Filipino', text: 'Handa Ka Na Bang Matuto Ngayon?' },
+            { lang: 'es', label: 'Español', text: '¿Listo para empezar a aprender ahora?' },
+            { lang: 'fr', label: 'Français', text: 'Prêt à commencer à apprendre maintenant ?' },
+            { lang: 'ja', label: '日本語', text: '今すぐ学び始めますか？' }
+        ];
 
-        indexEl.addEventListener('click', function (event) {
-            const btn = event.target.closest('.toc-toggle-btn[aria-expanded][aria-controls]');
-            if (!btn || !indexEl.contains(btn)) {
+        const reducedMotionQuery = window.matchMedia
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+        if (reducedMotionQuery && reducedMotionQuery.matches) {
+            return;
+        }
+
+        let currentIdx = 0;
+        let fadeTimerId = null;
+
+        window.setInterval(function () {
+            if (reducedMotionQuery && reducedMotionQuery.matches) {
                 return;
             }
-            const nextExpanded = btn.getAttribute('aria-expanded') !== 'true';
-            setAccordionState(btn, nextExpanded, { immediate: false });
-        });
-    }
-
-    function safeInit(fn) {
-        try {
-            fn();
-        } catch (err) {
-            if (window.console && typeof window.console.error === 'function') {
-                window.console.error('[IndevPhase]', err);
+            if (fadeTimerId !== null) {
+                window.clearTimeout(fadeTimerId);
+                fadeTimerId = null;
             }
-        }
+
+            headingEl.classList.add('is-fading');
+            if (langLabelEl) {
+                langLabelEl.classList.add('is-fading');
+            }
+
+            fadeTimerId = window.setTimeout(function () {
+                currentIdx = (currentIdx + 1) % phrases.length;
+                const nextPhrase = phrases[currentIdx];
+                headingEl.textContent = nextPhrase.text;
+                headingEl.setAttribute('lang', nextPhrase.lang);
+                if (langLabelEl) {
+                    langLabelEl.textContent = nextPhrase.label;
+                }
+                headingEl.classList.remove('is-fading');
+                if (langLabelEl) {
+                    langLabelEl.classList.remove('is-fading');
+                }
+                fadeTimerId = null;
+            }, 450);
+        }, 4000);
     }
 
     /* Initialize all enhancements */
-    safeInit(initThemeToggle);
-    safeInit(initGlobalMenu);
-    safeInit(initCourseToc);
-    safeInit(initHomeCourseIndex);
-    safeInit(function () { initCodePlaygrounds(); });
-    safeInit(function () { initSyntaxReferences(); });
-    safeInit(initYouTubePlayers);
-    safeInit(initHardwareLightboxes);
-    safeInit(initBackToTop);
-    safeInit(initNavigationTransitions);
-    safeInit(initExternalReviewIncludes);
+    initThemeToggle();
+    initHeroLanguageCycle();
+    initGlobalMenu();
+    initCourseToc();
+    initCodePlaygrounds();
+    initSyntaxReferences();
+    initYouTubePlayers();
+    initHardwareLightboxes();
+    initBackToTop();
 
     /* Ensure TOC details are closed on load */
     const tocDetails = document.querySelectorAll('.toc-details');
     tocDetails.forEach(function (detail) {
         detail.open = false;
+    });
+
+    /* Re-align initial URL hash AFTER playgrounds & syntax references collapse */
+    function alignCurrentHash(instant) {
+        if (window.location.hash && window.location.hash.length > 1) {
+            const targetId = decodeURIComponent(window.location.hash.slice(1));
+            scrollToTargetId(targetId, { instant: instant });
+        }
+    }
+
+    if (window.location.hash && window.location.hash.length > 1) {
+        window.requestAnimationFrame(function () {
+            alignCurrentHash(true);
+            window.setTimeout(function () {
+                alignCurrentHash(true);
+            }, 60);
+        });
+    }
+
+    window.addEventListener('hashchange', function () {
+        alignCurrentHash(false);
     });
 })();
