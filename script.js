@@ -48,6 +48,23 @@
         const panel = targetId ? document.getElementById(targetId) : null;
         btn.setAttribute('aria-expanded', String(expanded));
         if (panel) {
+            const isTocPanel = panel.classList.contains('toc-level-panel') ||
+                panel.classList.contains('toc-cat-panel');
+
+            if (isTocPanel) {
+                if (expanded) {
+                    panel.removeAttribute('hidden');
+                } else {
+                    panel.setAttribute('hidden', '');
+                }
+                panel.setAttribute('data-open', expanded ? 'true' : 'false');
+                panel.setAttribute('aria-hidden', expanded ? 'false' : 'true');
+                if ('inert' in panel) {
+                    panel.inert = !expanded;
+                }
+                return;
+            }
+
             if (!expanded && !panel.dataset.accordionReady) {
                 panel.setAttribute('hidden', '');
                 panel.setAttribute('aria-hidden', 'true');
@@ -1724,15 +1741,21 @@
 
             const defaultTabAttr = (container.getAttribute('data-default-tab') || '').trim().toLowerCase();
             let activeRole = editors[defaultTabAttr] ? defaultTabAttr : editorOrder[0];
+            let isPlaygroundOpen = false;
             let hasExecuted = false;
             let lastRenderedSignature = null;
-            let isPlaygroundOpen = false;
             let hasSyncedEditorVisuals = false;
+            let isMounted = false;
+            let entryRecord = null;
+            let mountedControls = null;
 
             /* Minimize entire playground (both code editor and live output) by default */
             container.classList.add('is-playground-collapsed');
+            rawTextareas.forEach(function (ta) {
+                ta.hidden = true;
+            });
 
-            /* Top Toolbar */
+            /* Top Toolbar (lightweight initial shell) */
             const topbar = document.createElement('div');
             topbar.className = 'playground-topbar';
 
@@ -1763,25 +1786,6 @@
             topbar.appendChild(topbarLeft);
             topbar.appendChild(playgroundToggleBtn);
 
-            const actionsWrap = document.createElement('div');
-            actionsWrap.className = 'playground-actions';
-
-            const runBtn = document.createElement('button');
-            runBtn.type = 'button';
-            runBtn.className = 'pg-btn pg-btn-run';
-            runBtn.textContent = 'Run';
-            runBtn.title = 'Run code (Ctrl+Enter)';
-
-            const resetBtn = document.createElement('button');
-            resetBtn.type = 'button';
-            resetBtn.className = 'pg-btn pg-btn-reset';
-            resetBtn.textContent = 'Reset';
-            resetBtn.title = 'Restore original code and output';
-
-            actionsWrap.appendChild(runBtn);
-            actionsWrap.appendChild(resetBtn);
-
-            /* Smooth Collapse Wrapper around BOTH Editor and Live Output */
             const playgroundCollapse = document.createElement('div');
             playgroundCollapse.className = 'playground-collapse';
             playgroundCollapse.id = playgroundBodyId;
@@ -1790,294 +1794,440 @@
                 playgroundCollapse.inert = true;
             }
 
-            const playgroundInner = document.createElement('div');
-            playgroundInner.className = 'playground-collapse-inner';
-
-            /* Workspace */
-            const workspace = document.createElement('div');
-            workspace.className = 'playground-workspace';
-
-            const editorPane = document.createElement('div');
-            editorPane.className = 'playground-pane playground-editor-pane';
-
-            const tabButtons = {};
-            if (editorOrder.length > 1) {
-                const tabsWrap = document.createElement('div');
-                tabsWrap.className = 'playground-tabs';
-                tabsWrap.setAttribute('role', 'tablist');
-                tabsWrap.setAttribute('aria-label', 'Code files');
-
-                editorOrder.forEach(function (role) {
-                    const meta = roleMeta[role];
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'pg-tab-btn';
-                    btn.setAttribute('role', 'tab');
-                    btn.setAttribute('data-role', role);
-                    btn.setAttribute('aria-selected', role === activeRole ? 'true' : 'false');
-                    if (role === activeRole) {
-                        btn.classList.add('is-active');
-                    }
-
-                    const textSpan = document.createElement('span');
-                    textSpan.textContent = meta.file;
-                    const dot = document.createElement('span');
-                    dot.className = 'pg-tab-dot';
-                    dot.setAttribute('aria-hidden', 'true');
-
-                    btn.appendChild(textSpan);
-                    btn.appendChild(dot);
-                    tabsWrap.appendChild(btn);
-                    tabButtons[role] = btn;
-                });
-
-                editorPane.appendChild(tabsWrap);
-            }
-
-            const editorBar = document.createElement('div');
-            editorBar.className = 'playground-pane-bar playground-pane-bar-code';
-
-            const editorLabel = document.createElement('span');
-            editorLabel.className = 'playground-pane-label';
-            editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
-
-            editorBar.appendChild(editorLabel);
-            editorBar.appendChild(actionsWrap);
-
-            const editorShell = document.createElement('div');
-            editorShell.className = 'playground-editor-shell';
-
-            const gutter = document.createElement('div');
-            gutter.className = 'playground-gutter';
-            gutter.setAttribute('aria-hidden', 'true');
-
-            const codeStage = document.createElement('div');
-            codeStage.className = 'playground-code-stage';
-
-            const highlightPre = document.createElement('pre');
-            highlightPre.className = 'playground-highlight';
-            highlightPre.setAttribute('aria-hidden', 'true');
-
-            const highlightCode = document.createElement('code');
-            highlightPre.appendChild(highlightCode);
-
-            codeStage.appendChild(highlightPre);
-
-            editorOrder.forEach(function (role) {
-                const ta = editors[role].textarea;
-                ta.setAttribute('spellcheck', 'false');
-                ta.setAttribute('autocomplete', 'off');
-                ta.setAttribute('autocapitalize', 'off');
-                if (!ta.getAttribute('aria-label')) {
-                    ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + (idx + 1));
-                }
-                ta.hidden = role !== activeRole;
-                codeStage.appendChild(ta);
-            });
-
-            editorShell.appendChild(gutter);
-            editorShell.appendChild(codeStage);
-            editorPane.appendChild(editorBar);
-            editorPane.appendChild(editorShell);
-
-            /* Preview pane */
-            const previewPane = document.createElement('div');
-            previewPane.className = 'playground-pane playground-preview-pane';
-
-            const previewBar = document.createElement('div');
-            previewBar.className = 'playground-pane-bar playground-pane-bar-output';
-
-            const previewLabel = document.createElement('span');
-            previewLabel.className = 'playground-pane-label';
-            previewLabel.textContent = 'LIVE OUTPUT';
-
-            const previewStatus = document.createElement('span');
-            previewStatus.className = 'playground-status-pill';
-            previewStatus.textContent = 'Ready';
-
-            previewBar.appendChild(previewLabel);
-            previewBar.appendChild(previewStatus);
-
-            const previewWrap = document.createElement('div');
-            previewWrap.className = 'playground-preview-wrap';
-
-            const previewFrame = document.createElement('iframe');
-            previewFrame.className = 'playground-preview-frame';
-            previewFrame.setAttribute('sandbox', 'allow-forms');
-            previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
-
-            const placeholder = document.createElement('div');
-            placeholder.className = 'playground-preview-placeholder';
-
-            const placeholderText = document.createElement('p');
-            placeholderText.className = 'playground-placeholder-text';
-            placeholderText.textContent = 'Loading live preview...';
-
-            const placeholderRunBtn = document.createElement('button');
-            placeholderRunBtn.type = 'button';
-            placeholderRunBtn.className = 'playground-placeholder-run';
-            placeholderRunBtn.textContent = 'Run Example';
-
-            placeholder.appendChild(placeholderText);
-            placeholder.appendChild(placeholderRunBtn);
-
-            previewWrap.appendChild(previewFrame);
-            previewWrap.appendChild(placeholder);
-
-            const consolePanel = document.createElement('div');
-            consolePanel.className = 'playground-console';
-            consolePanel.setAttribute('role', 'log');
-            consolePanel.setAttribute('aria-live', 'polite');
-            consolePanel.hidden = true;
-
-            previewPane.appendChild(previewBar);
-            previewPane.appendChild(previewWrap);
-            previewPane.appendChild(consolePanel);
-
-            workspace.appendChild(editorPane);
-            workspace.appendChild(previewPane);
-
-            playgroundInner.appendChild(workspace);
-            playgroundCollapse.appendChild(playgroundInner);
-
             container.insertBefore(topbar, container.firstChild);
             container.insertBefore(playgroundCollapse, topbar.nextSibling);
 
-            function setPreviewStatus(text, stateClass) {
-                previewStatus.textContent = text;
-                previewStatus.className = 'playground-status-pill' + (stateClass ? ' ' + stateClass : '');
-            }
-
-            function appendConsoleLine(kind, text) {
-                consolePanel.hidden = false;
-                const line = document.createElement('div');
-                line.className = 'playground-console-line' +
-                    (kind === 'error' ? ' is-error' : (kind === 'alert' ? ' is-alert' : ''));
-                const prefix = kind === 'error' ? '[Error] ' : (kind === 'alert' ? '[Alert] ' : '> ');
-                line.textContent = prefix + text;
-                consolePanel.appendChild(line);
-                if (kind === 'error') {
-                    setPreviewStatus('Error', 'is-error');
+            function ensureWorkspaceMounted() {
+                if (isMounted) {
+                    return mountedControls;
                 }
-            }
+                isMounted = true;
 
-            function getCodeSignature() {
-                const h = editors.html ? editors.html.textarea.value : '';
-                const c = editors.css ? editors.css.textarea.value : '';
-                const j = editors.js ? editors.js.textarea.value : '';
-                return h + '\u0000' + c + '\u0000' + j;
-            }
+                const actionsWrap = document.createElement('div');
+                actionsWrap.className = 'playground-actions';
 
-            function updateDirtyIndicators() {
-                editorOrder.forEach(function (role) {
-                    const isDirty = editors[role].textarea.value !== editors[role].initialValue;
-                    if (tabButtons[role]) {
-                        tabButtons[role].classList.toggle('is-dirty', isDirty);
-                    }
-                });
-            }
+                const runBtn = document.createElement('button');
+                runBtn.type = 'button';
+                runBtn.className = 'pg-btn pg-btn-run';
+                runBtn.textContent = 'Run';
+                runBtn.title = 'Run code (Ctrl+Enter)';
 
-            function syncEditorVisuals() {
-                const current = editors[activeRole];
-                if (!current) {
-                    return;
+                const resetBtn = document.createElement('button');
+                resetBtn.type = 'button';
+                resetBtn.className = 'pg-btn pg-btn-reset';
+                resetBtn.textContent = 'Reset';
+                resetBtn.title = 'Restore original code and output';
+
+                actionsWrap.appendChild(runBtn);
+                actionsWrap.appendChild(resetBtn);
+
+                const playgroundInner = document.createElement('div');
+                playgroundInner.className = 'playground-collapse-inner';
+
+                const workspace = document.createElement('div');
+                workspace.className = 'playground-workspace';
+
+                const editorPane = document.createElement('div');
+                editorPane.className = 'playground-pane playground-editor-pane';
+
+                const tabButtons = {};
+                if (editorOrder.length > 1) {
+                    const tabsWrap = document.createElement('div');
+                    tabsWrap.className = 'playground-tabs';
+                    tabsWrap.setAttribute('role', 'tablist');
+                    tabsWrap.setAttribute('aria-label', 'Code files');
+
+                    editorOrder.forEach(function (role) {
+                        const meta = roleMeta[role];
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'pg-tab-btn';
+                        btn.setAttribute('role', 'tab');
+                        btn.setAttribute('data-role', role);
+                        btn.setAttribute('aria-selected', role === activeRole ? 'true' : 'false');
+                        if (role === activeRole) {
+                            btn.classList.add('is-active');
+                        }
+
+                        const textSpan = document.createElement('span');
+                        textSpan.textContent = meta.file;
+                        const dot = document.createElement('span');
+                        dot.className = 'pg-tab-dot';
+                        dot.setAttribute('aria-hidden', 'true');
+
+                        btn.appendChild(textSpan);
+                        btn.appendChild(dot);
+                        tabsWrap.appendChild(btn);
+                        tabButtons[role] = btn;
+                    });
+
+                    editorPane.appendChild(tabsWrap);
                 }
-                hasSyncedEditorVisuals = true;
-                const ta = current.textarea;
-                const value = ta.value;
-                const lineCount = value.split('\n').length;
-                const lines = [];
-                for (let n = 1; n <= lineCount; n += 1) {
-                    lines.push(String(n));
-                }
-                gutter.textContent = lines.join('\n');
 
-                if (activeRole === 'css') {
-                    renderHighlightedCss(highlightCode, value);
-                } else if (activeRole === 'js') {
-                    renderHighlightedJs(highlightCode, value);
-                } else {
-                    renderHighlightedHtml(highlightCode, value);
-                }
+                const editorBar = document.createElement('div');
+                editorBar.className = 'playground-pane-bar playground-pane-bar-code';
 
+                const editorLabel = document.createElement('span');
+                editorLabel.className = 'playground-pane-label';
                 editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
-                highlightPre.scrollTop = ta.scrollTop;
-                highlightPre.scrollLeft = ta.scrollLeft;
-                gutter.scrollTop = ta.scrollTop;
-                updateDirtyIndicators();
-            }
 
-            function switchTab(nextRole) {
-                if (!editors[nextRole] || nextRole === activeRole) {
-                    return;
-                }
-                activeRole = nextRole;
+                editorBar.appendChild(editorLabel);
+                editorBar.appendChild(actionsWrap);
+
+                const editorShell = document.createElement('div');
+                editorShell.className = 'playground-editor-shell';
+
+                const gutter = document.createElement('div');
+                gutter.className = 'playground-gutter';
+                gutter.setAttribute('aria-hidden', 'true');
+
+                const codeStage = document.createElement('div');
+                codeStage.className = 'playground-code-stage';
+
+                const highlightPre = document.createElement('pre');
+                highlightPre.className = 'playground-highlight';
+                highlightPre.setAttribute('aria-hidden', 'true');
+
+                const highlightCode = document.createElement('code');
+                highlightPre.appendChild(highlightCode);
+
+                codeStage.appendChild(highlightPre);
+
                 editorOrder.forEach(function (role) {
-                    const isMatch = role === activeRole;
-                    editors[role].textarea.hidden = !isMatch;
-                    if (tabButtons[role]) {
-                        tabButtons[role].classList.toggle('is-active', isMatch);
-                        tabButtons[role].setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                    const ta = editors[role].textarea;
+                    ta.setAttribute('spellcheck', 'false');
+                    ta.setAttribute('autocomplete', 'off');
+                    ta.setAttribute('autocapitalize', 'off');
+                    if (!ta.getAttribute('aria-label')) {
+                        ta.setAttribute('aria-label', roleMeta[role].label + ' code editor example ' + (idx + 1));
                     }
+                    ta.hidden = role !== activeRole;
+                    codeStage.appendChild(ta);
                 });
-                syncEditorVisuals();
-            }
 
-            function runPlayground(options) {
-                const force = Boolean(options && options.force);
-                const silent = Boolean(options && options.silent);
-                const sig = getCodeSignature();
+                editorShell.appendChild(gutter);
+                editorShell.appendChild(codeStage);
+                editorPane.appendChild(editorBar);
+                editorPane.appendChild(editorShell);
 
-                if (!force && hasExecuted && sig === lastRenderedSignature) {
-                    placeholder.hidden = true;
-                    return;
-                }
+                const previewPane = document.createElement('div');
+                previewPane.className = 'playground-pane playground-preview-pane';
 
-                const htmlCode = editors.html ? editors.html.textarea.value : '';
-                const cssCode = editors.css ? editors.css.textarea.value : '';
-                const jsCode = editors.js ? editors.js.textarea.value : '';
-                const hasScripts = Boolean(jsCode.trim()) ||
-                    /<script\b/i.test(htmlCode) ||
-                    /\bon[a-z]+\s*=/i.test(htmlCode);
+                const previewBar = document.createElement('div');
+                previewBar.className = 'playground-pane-bar playground-pane-bar-output';
 
-                hasExecuted = true;
-                lastRenderedSignature = sig;
-                placeholder.hidden = true;
-                consolePanel.textContent = '';
+                const previewLabel = document.createElement('span');
+                previewLabel.className = 'playground-pane-label';
+                previewLabel.textContent = 'LIVE OUTPUT';
+
+                const previewStatus = document.createElement('span');
+                previewStatus.className = 'playground-status-pill';
+                previewStatus.textContent = 'Ready';
+
+                previewBar.appendChild(previewLabel);
+                previewBar.appendChild(previewStatus);
+
+                const previewWrap = document.createElement('div');
+                previewWrap.className = 'playground-preview-wrap';
+
+                const previewFrame = document.createElement('iframe');
+                previewFrame.className = 'playground-preview-frame';
+                previewFrame.setAttribute('sandbox', 'allow-forms');
+                previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
+
+                const placeholder = document.createElement('div');
+                placeholder.className = 'playground-preview-placeholder';
+
+                const placeholderText = document.createElement('p');
+                placeholderText.className = 'playground-placeholder-text';
+                placeholderText.textContent = 'Loading live preview...';
+
+                const placeholderRunBtn = document.createElement('button');
+                placeholderRunBtn.type = 'button';
+                placeholderRunBtn.className = 'playground-placeholder-run';
+                placeholderRunBtn.textContent = 'Run Example';
+
+                placeholder.appendChild(placeholderText);
+                placeholder.appendChild(placeholderRunBtn);
+
+                previewWrap.appendChild(previewFrame);
+                previewWrap.appendChild(placeholder);
+
+                const consolePanel = document.createElement('div');
+                consolePanel.className = 'playground-console';
+                consolePanel.setAttribute('role', 'log');
+                consolePanel.setAttribute('aria-live', 'polite');
                 consolePanel.hidden = true;
 
-                previewFrame.setAttribute(
-                    'sandbox',
-                    hasScripts ? 'allow-scripts allow-forms' : 'allow-forms'
-                );
+                previewPane.appendChild(previewBar);
+                previewPane.appendChild(previewWrap);
+                previewPane.appendChild(consolePanel);
 
-                previewFrame.srcdoc = buildPreviewDocument({
-                    html: htmlCode,
-                    css: cssCode,
-                    js: jsCode,
-                    hasScripts: hasScripts,
-                    playgroundId: playgroundId
+                workspace.appendChild(editorPane);
+                workspace.appendChild(previewPane);
+
+                playgroundInner.appendChild(workspace);
+                playgroundCollapse.appendChild(playgroundInner);
+
+                function setPreviewStatus(text, stateClass) {
+                    previewStatus.textContent = text;
+                    previewStatus.className = 'playground-status-pill' + (stateClass ? ' ' + stateClass : '');
+                }
+
+                function appendConsoleLine(kind, text) {
+                    consolePanel.hidden = false;
+                    const line = document.createElement('div');
+                    line.className = 'playground-console-line' +
+                        (kind === 'error' ? ' is-error' : (kind === 'alert' ? ' is-alert' : ''));
+                    const prefix = kind === 'error' ? '[Error] ' : (kind === 'alert' ? '[Alert] ' : '> ');
+                    line.textContent = prefix + text;
+                    consolePanel.appendChild(line);
+                    if (kind === 'error') {
+                        setPreviewStatus('Error', 'is-error');
+                    }
+                }
+
+                function getCodeSignature() {
+                    const h = editors.html ? editors.html.textarea.value : '';
+                    const c = editors.css ? editors.css.textarea.value : '';
+                    const j = editors.js ? editors.js.textarea.value : '';
+                    return h + '\u0000' + c + '\u0000' + j;
+                }
+
+                function updateDirtyIndicators() {
+                    editorOrder.forEach(function (role) {
+                        const isDirty = editors[role].textarea.value !== editors[role].initialValue;
+                        if (tabButtons[role]) {
+                            tabButtons[role].classList.toggle('is-dirty', isDirty);
+                        }
+                    });
+                }
+
+                function syncEditorVisuals() {
+                    const current = editors[activeRole];
+                    if (!current) {
+                        return;
+                    }
+                    hasSyncedEditorVisuals = true;
+                    const ta = current.textarea;
+                    const value = ta.value;
+                    const lineCount = value.split('\n').length;
+                    const lines = [];
+                    for (let n = 1; n <= lineCount; n += 1) {
+                        lines.push(String(n));
+                    }
+                    gutter.textContent = lines.join('\n');
+
+                    if (activeRole === 'css') {
+                        renderHighlightedCss(highlightCode, value);
+                    } else if (activeRole === 'js') {
+                        renderHighlightedJs(highlightCode, value);
+                    } else {
+                        renderHighlightedHtml(highlightCode, value);
+                    }
+
+                    editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
+                    highlightPre.scrollTop = ta.scrollTop;
+                    highlightPre.scrollLeft = ta.scrollLeft;
+                    gutter.scrollTop = ta.scrollTop;
+                    updateDirtyIndicators();
+                }
+
+                function switchTab(nextRole) {
+                    if (!editors[nextRole] || nextRole === activeRole) {
+                        return;
+                    }
+                    activeRole = nextRole;
+                    editorOrder.forEach(function (role) {
+                        const isMatch = role === activeRole;
+                        editors[role].textarea.hidden = !isMatch;
+                        if (tabButtons[role]) {
+                            tabButtons[role].classList.toggle('is-active', isMatch);
+                            tabButtons[role].setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                        }
+                    });
+                    syncEditorVisuals();
+                }
+
+                function runPlayground(options) {
+                    const force = Boolean(options && options.force);
+                    const silent = Boolean(options && options.silent);
+                    const sig = getCodeSignature();
+
+                    if (!force && hasExecuted && sig === lastRenderedSignature) {
+                        placeholder.hidden = true;
+                        return;
+                    }
+
+                    const htmlCode = editors.html ? editors.html.textarea.value : '';
+                    const cssCode = editors.css ? editors.css.textarea.value : '';
+                    const jsCode = editors.js ? editors.js.textarea.value : '';
+                    const hasScripts = Boolean(jsCode.trim()) ||
+                        /<script\b/i.test(htmlCode) ||
+                        /\bon[a-z]+\s*=/i.test(htmlCode);
+
+                    hasExecuted = true;
+                    lastRenderedSignature = sig;
+                    placeholder.hidden = true;
+                    consolePanel.textContent = '';
+                    consolePanel.hidden = true;
+
+                    previewFrame.setAttribute(
+                        'sandbox',
+                        hasScripts ? 'allow-scripts allow-forms' : 'allow-forms'
+                    );
+
+                    previewFrame.srcdoc = buildPreviewDocument({
+                        html: htmlCode,
+                        css: cssCode,
+                        js: jsCode,
+                        hasScripts: hasScripts,
+                        playgroundId: playgroundId
+                    });
+
+                    setPreviewStatus('Rendered', 'is-rendered');
+                    if (!silent) {
+                        announce('Code executed. Output updated.');
+                    }
+                }
+
+                function resetPlayground() {
+                    editorOrder.forEach(function (role) {
+                        editors[role].textarea.value = editors[role].initialValue;
+                        editors[role].textarea.scrollTop = 0;
+                        editors[role].textarea.scrollLeft = 0;
+                    });
+
+                    const resetTarget = editors[defaultTabAttr] ? defaultTabAttr : editorOrder[0];
+                    activeRole = resetTarget;
+                    editorOrder.forEach(function (role) {
+                        const isMatch = role === activeRole;
+                        editors[role].textarea.hidden = !isMatch;
+                        if (tabButtons[role]) {
+                            tabButtons[role].classList.toggle('is-active', isMatch);
+                            tabButtons[role].setAttribute('aria-selected', isMatch ? 'true' : 'false');
+                        }
+                    });
+
+                    consolePanel.textContent = '';
+                    consolePanel.hidden = true;
+                    syncEditorVisuals();
+                    if (isPlaygroundOpen || hasExecuted) {
+                        runPlayground({ force: true, silent: true });
+                    }
+                    announce('Playground reset to original code and output.');
+                }
+
+                entryRecord = {
+                    frame: previewFrame,
+                    onSandboxMessage: appendConsoleLine,
+                    refreshTheme: function () {
+                        if (hasExecuted) {
+                            runPlayground({ force: true, silent: true });
+                        }
+                    }
+                };
+                playgroundRegistry.set(playgroundId, entryRecord);
+
+                Object.keys(tabButtons).forEach(function (role) {
+                    tabButtons[role].addEventListener('click', function () {
+                        switchTab(role);
+                        editors[role].textarea.focus();
+                    });
                 });
 
-                setPreviewStatus('Rendered', 'is-rendered');
-                if (!silent) {
-                    announce('Code executed. Output updated.');
-                }
-            }
+                runBtn.addEventListener('click', function () {
+                    if (!isPlaygroundOpen) {
+                        togglePlayground(true);
+                    }
+                    runPlayground({ force: true, silent: false });
+                });
+                placeholderRunBtn.addEventListener('click', function () {
+                    runPlayground({ force: true, silent: false });
+                });
+                resetBtn.addEventListener('click', resetPlayground);
 
-            function ensureAutoRendered() {
-                if (!hasExecuted) {
-                    runPlayground({ silent: true, force: false });
-                }
+                editorOrder.forEach(function (role) {
+                    const ta = editors[role].textarea;
+
+                    ta.addEventListener('input', function () {
+                        if (role === activeRole) {
+                            syncEditorVisuals();
+                        } else {
+                            updateDirtyIndicators();
+                        }
+                        if (hasExecuted) {
+                            setPreviewStatus('Pending Run', 'is-dirty');
+                        }
+                    });
+
+                    ta.addEventListener('scroll', function () {
+                        if (role === activeRole) {
+                            highlightPre.scrollTop = ta.scrollTop;
+                            highlightPre.scrollLeft = ta.scrollLeft;
+                            gutter.scrollTop = ta.scrollTop;
+                        }
+                    });
+
+                    ta.addEventListener('keydown', function (event) {
+                        if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                            event.preventDefault();
+                            runPlayground({ force: true, silent: false });
+                            return;
+                        }
+
+                        if (event.key === 'Escape') {
+                            event.preventDefault();
+                            ta.blur();
+                            return;
+                        }
+
+                        if (event.key === 'Tab' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+                            event.preventDefault();
+                            const start = ta.selectionStart;
+                            const end = ta.selectionEnd;
+                            const value = ta.value;
+
+                            if (event.shiftKey) {
+                                const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+                                if (value.slice(lineStart, lineStart + 2) === '  ') {
+                                    ta.value = value.slice(0, lineStart) + value.slice(lineStart + 2);
+                                    const nextStart = Math.max(lineStart, start - 2);
+                                    const nextEnd = Math.max(lineStart, end - 2);
+                                    ta.setSelectionRange(nextStart, nextEnd);
+                                }
+                            } else {
+                                ta.value = value.slice(0, start) + '  ' + value.slice(end);
+                                ta.setSelectionRange(start + 2, start + 2);
+                            }
+
+                            syncEditorVisuals();
+                            if (hasExecuted) {
+                                setPreviewStatus('Pending Run', 'is-dirty');
+                            }
+                        }
+                    });
+                });
+
+                mountedControls = {
+                    syncEditorVisuals: syncEditorVisuals,
+                    ensureAutoRendered: function () {
+                        if (!hasExecuted) {
+                            runPlayground({ silent: true, force: false });
+                        }
+                    }
+                };
+                return mountedControls;
             }
 
             function togglePlayground(forceOpen) {
                 isPlaygroundOpen = typeof forceOpen === 'boolean' ? forceOpen : !isPlaygroundOpen;
                 if (isPlaygroundOpen) {
+                    const controls = ensureWorkspaceMounted();
                     if (!hasSyncedEditorVisuals) {
-                        syncEditorVisuals();
+                        controls.syncEditorVisuals();
                     }
-                    ensureAutoRendered();
+                    controls.ensureAutoRendered();
                 }
 
                 container.classList.toggle('is-playground-collapsed', !isPlaygroundOpen);
@@ -2089,131 +2239,8 @@
                 }
             }
 
-            function resetPlayground() {
-                editorOrder.forEach(function (role) {
-                    editors[role].textarea.value = editors[role].initialValue;
-                    editors[role].textarea.scrollTop = 0;
-                    editors[role].textarea.scrollLeft = 0;
-                });
-
-                const resetTarget = editors[defaultTabAttr] ? defaultTabAttr : editorOrder[0];
-                activeRole = resetTarget;
-                editorOrder.forEach(function (role) {
-                    const isMatch = role === activeRole;
-                    editors[role].textarea.hidden = !isMatch;
-                    if (tabButtons[role]) {
-                        tabButtons[role].classList.toggle('is-active', isMatch);
-                        tabButtons[role].setAttribute('aria-selected', isMatch ? 'true' : 'false');
-                    }
-                });
-
-                consolePanel.textContent = '';
-                consolePanel.hidden = true;
-                if (isPlaygroundOpen || hasSyncedEditorVisuals) {
-                    syncEditorVisuals();
-                } else {
-                    editorLabel.textContent = roleMeta[activeRole].label + ' CODE (' + roleMeta[activeRole].file + ')';
-                    updateDirtyIndicators();
-                }
-
-                if (isPlaygroundOpen || hasExecuted) {
-                    runPlayground({ force: true, silent: true });
-                }
-                announce('Playground reset to original code and output.');
-            }
-
-            const entryRecord = {
-                frame: previewFrame,
-                onSandboxMessage: appendConsoleLine,
-                refreshTheme: function () {
-                    if (hasExecuted) {
-                        runPlayground({ force: true, silent: true });
-                    }
-                }
-            };
-            playgroundRegistry.set(playgroundId, entryRecord);
-
-            Object.keys(tabButtons).forEach(function (role) {
-                tabButtons[role].addEventListener('click', function () {
-                    switchTab(role);
-                    editors[role].textarea.focus();
-                });
-            });
-
             playgroundToggleBtn.addEventListener('click', function () {
                 togglePlayground();
-            });
-            runBtn.addEventListener('click', function () {
-                if (!isPlaygroundOpen) {
-                    togglePlayground(true);
-                }
-                runPlayground({ force: true, silent: false });
-            });
-            placeholderRunBtn.addEventListener('click', function () {
-                runPlayground({ force: true, silent: false });
-            });
-            resetBtn.addEventListener('click', resetPlayground);
-
-            editorOrder.forEach(function (role) {
-                const ta = editors[role].textarea;
-
-                ta.addEventListener('input', function () {
-                    if (role === activeRole) {
-                        syncEditorVisuals();
-                    } else {
-                        updateDirtyIndicators();
-                    }
-                    if (hasExecuted) {
-                        setPreviewStatus('Pending Run', 'is-dirty');
-                    }
-                });
-
-                ta.addEventListener('scroll', function () {
-                    if (role === activeRole) {
-                        highlightPre.scrollTop = ta.scrollTop;
-                        highlightPre.scrollLeft = ta.scrollLeft;
-                        gutter.scrollTop = ta.scrollTop;
-                    }
-                });
-
-                ta.addEventListener('keydown', function (event) {
-                    if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
-                        event.preventDefault();
-                        runPlayground({ force: true, silent: false });
-                        return;
-                    }
-
-                    if (event.key === 'Escape') {
-                        event.preventDefault();
-                        ta.blur();
-                        return;
-                    }
-
-                    if (event.key === 'Tab' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-                        event.preventDefault();
-                        const start = ta.selectionStart;
-                        const end = ta.selectionEnd;
-                        const value = ta.value;
-
-                        if (event.shiftKey) {
-                            const lineStart = value.lastIndexOf('\n', start - 1) + 1;
-                            if (value.slice(lineStart, lineStart + 2) === '  ') {
-                                ta.value = value.slice(0, lineStart) + value.slice(lineStart + 2);
-                                const nextStart = Math.max(lineStart, start - 2);
-                                const nextEnd = Math.max(lineStart, end - 2);
-                                ta.setSelectionRange(nextStart, nextEnd);
-                            }
-                        } else {
-                            ta.value = value.slice(0, start) + '  ' + value.slice(end);
-                            ta.setSelectionRange(start + 2, start + 2);
-                        }
-
-                        syncEditorVisuals();
-                        if (hasExecuted) {
-                            setPreviewStatus('Pending Run', 'is-dirty');
-                        }
-                    }
-                });
             });
         });
 
@@ -2370,9 +2397,9 @@
         const players = new Map();
         let activePlayerId = null;
 
-        function formatTimestamp(seconds) {
+        function formatTimestamp(seconds, allowZero) {
             const total = Number.parseInt(seconds, 10);
-            if (Number.isNaN(total) || total <= 0) {
+            if (Number.isNaN(total) || total < 0 || (total === 0 && !allowZero)) {
                 return '';
             }
             const hrs = Math.floor(total / 3600);
@@ -2440,7 +2467,13 @@
             const playerId = 'g1-yt-' + (idx + 1);
             const videoTitle = origIframe.getAttribute('title') || 'Video lesson';
             const startParam = parsedUrl.searchParams.get('start');
-            const startFormatted = formatTimestamp(startParam);
+            const endParam = parsedUrl.searchParams.get('end');
+            const parsedStart = startParam !== null && startParam !== '' ? Number.parseInt(startParam, 10) : NaN;
+            const parsedEnd = endParam !== null && endParam !== '' ? Number.parseInt(endParam, 10) : NaN;
+            const startSeconds = Number.isNaN(parsedStart) ? 0 : parsedStart;
+            const endSeconds = !Number.isNaN(parsedEnd) && parsedEnd > startSeconds ? parsedEnd : null;
+            const startFormatted = formatTimestamp(startParam, endSeconds !== null);
+            const endFormatted = endSeconds !== null ? formatTimestamp(endSeconds, false) : '';
 
             const entry = {
                 id: playerId,
@@ -2448,6 +2481,9 @@
                 videoId: ytVideoId,
                 title: videoTitle,
                 baseUrl: parsedUrl,
+                startSeconds: startSeconds,
+                endSeconds: endSeconds,
+                stoppedAtEnd: false,
                 iframe: null,
                 loaded: false,
                 isPlaying: false
@@ -2461,6 +2497,9 @@
             facade.setAttribute('data-yt-video-id', ytVideoId);
             if (startParam !== null && startParam !== '') {
                 facade.setAttribute('data-yt-start', startParam);
+            }
+            if (endSeconds !== null) {
+                facade.setAttribute('data-yt-end', String(endSeconds));
             }
 
             const thumb = document.createElement('img');
@@ -2501,9 +2540,13 @@
 
             const badgeSpan = document.createElement('span');
             badgeSpan.className = 'yt-facade-badge';
-            badgeSpan.textContent = startFormatted
-                ? ('Starts at ' + startFormatted + ' \u00B7 Play')
-                : 'Click to play';
+            if (endFormatted && startFormatted) {
+                badgeSpan.textContent = 'Segment ' + startFormatted + ' \u2013 ' + endFormatted + ' \u00B7 Play';
+            } else if (startFormatted) {
+                badgeSpan.textContent = 'Starts at ' + startFormatted + ' \u00B7 Play';
+            } else {
+                badgeSpan.textContent = 'Click to play';
+            }
 
             meta.appendChild(titleSpan);
             meta.appendChild(badgeSpan);
@@ -2597,6 +2640,22 @@
             const playerState = payload.event === 'onStateChange'
                 ? payload.info
                 : (payload.event === 'infoDelivery' && payload.info ? payload.info.playerState : undefined);
+
+            const currentTime = payload.event === 'infoDelivery' && payload.info && typeof payload.info.currentTime === 'number'
+                ? payload.info.currentTime
+                : null;
+
+            if (senderEntry.endSeconds !== null && currentTime !== null) {
+                if (currentTime < senderEntry.endSeconds - 1) {
+                    senderEntry.stoppedAtEnd = false;
+                } else if (currentTime >= senderEntry.endSeconds && !senderEntry.stoppedAtEnd && senderEntry.isPlaying) {
+                    senderEntry.stoppedAtEnd = true;
+                    senderEntry.isPlaying = false;
+                    sendCommand(senderEntry, 'pauseVideo', []);
+                    announce('Related video segment finished.');
+                    return;
+                }
+            }
 
             if (playerState === 1) {
                 activePlayerId = senderEntry.id;
@@ -2754,13 +2813,18 @@
                             commitTheme(nextDark);
                         });
                         activeTransition = transition;
-                        if (transition && transition.finished && typeof transition.finished.finally === 'function') {
-                            transition.finished.finally(function () {
-                                if (activeTransition === transition) {
-                                    activeTransition = null;
-                                }
-                                clearTransitionClasses();
-                            });
+                        if (transition && transition.ready && typeof transition.ready.catch === 'function') {
+                            transition.ready.catch(function () {});
+                        }
+                        if (transition && transition.finished && typeof transition.finished.then === 'function') {
+                            transition.finished
+                                .then(function () {}, function () {})
+                                .then(function () {
+                                    if (activeTransition === transition) {
+                                        activeTransition = null;
+                                    }
+                                    clearTransitionClasses();
+                                });
                         } else {
                             window.setTimeout(clearTransitionClasses, 750);
                         }
@@ -2831,6 +2895,1178 @@
         }, 4000);
     }
 
+    /* ----------------------------------------------------------------------
+       10. INTERACTIVE NUMBER CONVERSION & VERTICAL CARRY/BORROW LABS
+       ---------------------------------------------------------------------- */
+    function initNumberConversionLabs() {
+        const labs = document.querySelectorAll('.conv-lab[data-conv-lab]');
+        if (!labs.length) {
+            return;
+        }
+
+        function el(tag, className, text) {
+            const node = document.createElement(tag);
+            if (className) {
+                node.className = className;
+            }
+            if (text !== undefined) {
+                node.textContent = text;
+            }
+            return node;
+        }
+
+        function buildControls(state, onRender) {
+            const controls = el('div', 'conv-controls');
+            const btns = el('div', 'conv-controls-btns');
+            const status = el('span', 'conv-step-status');
+
+            const prevBtn = el('button', 'conv-ctrl-btn', 'Prev Step');
+            prevBtn.type = 'button';
+            const nextBtn = el('button', 'conv-ctrl-btn is-primary', 'Next Step');
+            nextBtn.type = 'button';
+            const playBtn = el('button', 'conv-ctrl-btn', 'Auto-Play');
+            playBtn.type = 'button';
+            const allBtn = el('button', 'conv-ctrl-btn', 'Show All');
+            allBtn.type = 'button';
+            const resetBtn = el('button', 'conv-ctrl-btn', 'Reset');
+            resetBtn.type = 'button';
+
+            function stopPlay() {
+                if (state.timerId !== null) {
+                    window.clearInterval(state.timerId);
+                    state.timerId = null;
+                    playBtn.textContent = 'Auto-Play';
+                }
+            }
+
+            prevBtn.addEventListener('click', function () {
+                stopPlay();
+                if (state.step > 0) {
+                    state.step -= 1;
+                    onRender();
+                }
+            });
+
+            nextBtn.addEventListener('click', function () {
+                stopPlay();
+                if (state.step < state.totalSteps) {
+                    state.step += 1;
+                    onRender();
+                }
+            });
+
+            playBtn.addEventListener('click', function () {
+                if (state.timerId !== null) {
+                    stopPlay();
+                    return;
+                }
+                if (state.step >= state.totalSteps) {
+                    state.step = 0;
+                    onRender();
+                }
+                playBtn.textContent = 'Pause';
+                state.timerId = window.setInterval(function () {
+                    if (state.step >= state.totalSteps) {
+                        stopPlay();
+                        return;
+                    }
+                    state.step += 1;
+                    onRender();
+                }, 950);
+            });
+
+            allBtn.addEventListener('click', function () {
+                stopPlay();
+                state.step = state.totalSteps;
+                onRender();
+            });
+
+            resetBtn.addEventListener('click', function () {
+                stopPlay();
+                state.step = 0;
+                onRender();
+            });
+
+            btns.appendChild(prevBtn);
+            btns.appendChild(nextBtn);
+            btns.appendChild(playBtn);
+            btns.appendChild(allBtn);
+            btns.appendChild(resetBtn);
+            controls.appendChild(btns);
+            controls.appendChild(status);
+
+            return {
+                el: controls,
+                stopPlay: stopPlay,
+                sync: function () {
+                    prevBtn.disabled = state.step <= 0;
+                    nextBtn.disabled = state.step >= state.totalSteps;
+                    allBtn.disabled = state.step >= state.totalSteps;
+                    status.textContent = 'Step ' + state.step + ' of ' + state.totalSteps;
+                }
+            };
+        }
+
+        function attachDecimalLab(root) {
+            const state = { value: '92', step: 1, totalSteps: 2, timerId: null };
+
+            const header = el('div', 'conv-lab-header');
+            header.appendChild(el('h3', 'conv-lab-title', 'Interactive Place-Value Expansion (Base-10)'));
+            header.appendChild(el('span', 'conv-lab-subtitle', 'Step through each digit’s positional power and vertical sum'));
+            root.appendChild(header);
+
+            const inputsRow = el('div', 'conv-inputs-row');
+            const field = el('div', 'conv-field');
+            const inputId = 'conv-dec-input';
+            const lbl = el('label', '', 'Decimal Value');
+            lbl.setAttribute('for', inputId);
+            const inp = el('input', 'conv-input');
+            inp.id = inputId;
+            inp.type = 'text';
+            inp.value = state.value;
+            inp.setAttribute('maxlength', '10');
+            field.appendChild(lbl);
+            field.appendChild(inp);
+            inputsRow.appendChild(field);
+
+            const presets = el('div', 'conv-presets');
+            ['92', '30.2', '239', '3839'].forEach(function (preset) {
+                const pBtn = el('button', 'conv-preset-btn', preset);
+                pBtn.type = 'button';
+                pBtn.addEventListener('click', function () {
+                    ctrl.stopPlay();
+                    state.value = preset;
+                    inp.value = preset;
+                    state.step = 1;
+                    render();
+                });
+                presets.appendChild(pBtn);
+            });
+            inputsRow.appendChild(presets);
+            root.appendChild(inputsRow);
+
+            const errBox = el('div', 'conv-error');
+            errBox.hidden = true;
+            root.appendChild(errBox);
+
+            const stage = el('div', 'conv-stage');
+            root.appendChild(stage);
+
+            const explain = el('div', 'conv-explain');
+            const ctrl = buildControls(state, render);
+            root.appendChild(ctrl.el);
+            root.appendChild(explain);
+
+            function placeName(exp) {
+                const names = {
+                    3: 'Thousands', 2: 'Hundreds', 1: 'Tens', 0: 'Ones',
+                    '-1': 'Tenths', '-2': 'Hundredths', '-3': 'Thousandths'
+                };
+                return names[String(exp)] || ('10^' + exp);
+            }
+
+            function render() {
+                stage.innerHTML = '';
+                errBox.hidden = true;
+                const clean = state.value.trim();
+                if (!/^\d+(\.\d+)?$/.test(clean) || clean.replace('.', '').length > 8) {
+                    errBox.hidden = false;
+                    errBox.textContent = 'Enter a positive decimal number (e.g., 92, 30.2, or 3839).';
+                    state.totalSteps = 0;
+                    state.step = 0;
+                    ctrl.sync();
+                    explain.textContent = 'Waiting for a valid decimal number.';
+                    return;
+                }
+
+                const parts = clean.split('.');
+                const intPart = parts[0];
+                const fracPart = parts[1] || '';
+                const entries = [];
+                for (let i = 0; i < intPart.length; i++) {
+                    const exp = intPart.length - 1 - i;
+                    const digit = Number(intPart[i]);
+                    const factor = Math.pow(10, exp);
+                    entries.push({ digit: intPart[i], exp: exp, factor: factor, term: digit * factor, isDot: false });
+                }
+                if (fracPart.length > 0) {
+                    entries.push({ isDot: true, digit: '.' });
+                    for (let j = 0; j < fracPart.length; j++) {
+                        const expF = -(j + 1);
+                        const digitF = Number(fracPart[j]);
+                        const factorF = Math.pow(10, expF);
+                        entries.push({
+                            digit: fracPart[j],
+                            exp: expF,
+                            factor: factorF,
+                            term: Number((digitF * factorF).toFixed(6)),
+                            isDot: false
+                        });
+                    }
+                }
+
+                const digitEntries = entries.filter(function (e) { return !e.isDot; });
+                state.totalSteps = digitEntries.length + 1;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const groups = el('div', 'conv-groups');
+                let activeIdx = 0;
+                entries.forEach(function (item) {
+                    if (item.isDot) {
+                        const dot = el('div', 'conv-cell', '.');
+                        dot.style.alignSelf = 'center';
+                        groups.appendChild(dot);
+                        return;
+                    }
+                    const stepNum = activeIdx + 1;
+                    activeIdx += 1;
+                    const box = el('div', 'conv-group-box');
+                    if (state.step === stepNum) {
+                        box.classList.add('is-active');
+                    } else if (state.step < stepNum) {
+                        box.classList.add('is-pending');
+                    }
+                    box.appendChild(el('div', 'conv-group-weights', '10^' + item.exp + ' · ' + placeName(item.exp)));
+                    box.appendChild(el('div', 'conv-group-bits', item.digit));
+                    box.appendChild(el('div', 'conv-group-val', item.digit + ' × ' + item.factor + ' = ' + item.term));
+                    groups.appendChild(box);
+                });
+                stage.appendChild(groups);
+
+                // Vertical stacked sum of revealed terms
+                const ladder = el('div', 'conv-ladder');
+                ladder.style.marginTop = '0.9rem';
+                const revealedCount = Math.min(state.step, digitEntries.length);
+                for (let k = 0; k < revealedCount; k++) {
+                    const d = digitEntries[k];
+                    const row = el('div', 'conv-ladder-row' + (state.step === k + 1 ? ' is-active' : ''));
+                    row.appendChild(el('span', '', d.digit + ' × 10^' + d.exp));
+                    row.appendChild(el('span', '', '='));
+                    row.appendChild(el('span', 'conv-ladder-rem', (k > 0 ? '+ ' : '  ') + d.term));
+                    ladder.appendChild(row);
+                }
+                if (state.step === state.totalSteps) {
+                    const totalRow = el('div', 'conv-ladder-row is-active');
+                    totalRow.appendChild(el('span', '', 'Total Base-10 Value'));
+                    totalRow.appendChild(el('span', '', '='));
+                    totalRow.appendChild(el('span', 'conv-ladder-rem', '(' + clean + ')₁₀'));
+                    ladder.appendChild(totalRow);
+                }
+                stage.appendChild(ladder);
+
+                if (state.step === 0) {
+                    explain.textContent = 'Click Next Step to expand each digit vertically by its power of 10.';
+                } else if (state.step <= digitEntries.length) {
+                    const cur = digitEntries[state.step - 1];
+                    explain.textContent = 'Place 10^' + cur.exp + ' (' + placeName(cur.exp) + '): ' +
+                        cur.digit + ' × ' + cur.factor + ' = ' + cur.term + '.';
+                } else {
+                    explain.textContent = 'Summing every vertical place value confirms (' + clean + ')₁₀ = ' + clean + '.';
+                }
+                ctrl.sync();
+            }
+
+            inp.addEventListener('input', function () {
+                ctrl.stopPlay();
+                state.value = inp.value;
+                state.step = 1;
+                render();
+            });
+
+            render();
+        }
+
+        function attachDivisionLab(root, config) {
+            const state = {
+                mode: config.modes ? config.modes[0].id : 'div',
+                value: config.defaultValue,
+                step: 1,
+                totalSteps: 1,
+                timerId: null
+            };
+
+            const header = el('div', 'conv-lab-header');
+            header.appendChild(el('h3', 'conv-lab-title', config.title));
+            header.appendChild(el('span', 'conv-lab-subtitle', config.subtitle));
+            root.appendChild(header);
+
+            const modeButtons = [];
+            if (config.modes && config.modes.length > 1) {
+                const tabs = el('div', 'conv-tabs');
+                tabs.setAttribute('role', 'tablist');
+                config.modes.forEach(function (m) {
+                    const b = el('button', 'conv-tab-btn', m.label);
+                    b.type = 'button';
+                    b.setAttribute('role', 'tab');
+                    b.setAttribute('aria-selected', m.id === state.mode ? 'true' : 'false');
+                    b.addEventListener('click', function () {
+                        ctrl.stopPlay();
+                        state.mode = m.id;
+                        state.value = m.defaultValue;
+                        inp.value = m.defaultValue;
+                        lbl.textContent = m.inputLabel;
+                        state.step = 1;
+                        modeButtons.forEach(function (pair) {
+                            pair.btn.setAttribute('aria-selected', pair.id === state.mode ? 'true' : 'false');
+                        });
+                        renderPresets(m.presets);
+                        render();
+                    });
+                    tabs.appendChild(b);
+                    modeButtons.push({ id: m.id, btn: b });
+                });
+                root.appendChild(tabs);
+            }
+
+            const inputsRow = el('div', 'conv-inputs-row');
+            const field = el('div', 'conv-field');
+            const inputId = 'conv-input-' + config.id;
+            const lbl = el('label', '', config.modes ? config.modes[0].inputLabel : config.inputLabel);
+            lbl.setAttribute('for', inputId);
+            const inp = el('input', 'conv-input');
+            inp.id = inputId;
+            inp.type = 'text';
+            inp.value = state.value;
+            inp.setAttribute('maxlength', '16');
+            field.appendChild(lbl);
+            field.appendChild(inp);
+            inputsRow.appendChild(field);
+
+            const presetsWrap = el('div', 'conv-presets');
+            function renderPresets(list) {
+                presetsWrap.innerHTML = '';
+                list.forEach(function (p) {
+                    const pb = el('button', 'conv-preset-btn', p);
+                    pb.type = 'button';
+                    pb.addEventListener('click', function () {
+                        ctrl.stopPlay();
+                        state.value = p;
+                        inp.value = p;
+                        state.step = 1;
+                        render();
+                    });
+                    presetsWrap.appendChild(pb);
+                });
+            }
+            renderPresets(config.modes ? config.modes[0].presets : config.presets);
+            inputsRow.appendChild(presetsWrap);
+            root.appendChild(inputsRow);
+
+            const errBox = el('div', 'conv-error');
+            errBox.hidden = true;
+            root.appendChild(errBox);
+
+            const stage = el('div', 'conv-stage');
+            root.appendChild(stage);
+
+            const explain = el('div', 'conv-explain');
+            const ctrl = buildControls(state, render);
+            root.appendChild(ctrl.el);
+            root.appendChild(explain);
+
+            const hexDigits = '0123456789ABCDEF';
+
+            function render() {
+                stage.innerHTML = '';
+                errBox.hidden = true;
+                const raw = state.value.trim();
+
+                const activeModeObj = config.modes
+                    ? config.modes.find(function (m) { return m.id === state.mode; })
+                    : { id: 'div', radix: config.radix };
+
+                if (activeModeObj.id === 'bin-group') {
+                    if (!/^[01]{1,16}$/.test(raw)) {
+                        errBox.hidden = false;
+                        errBox.textContent = 'Enter 1 to 16 binary digits (0 and 1 only).';
+                        state.totalSteps = 0;
+                        state.step = 0;
+                        ctrl.sync();
+                        explain.textContent = 'Waiting for valid binary digits.';
+                        return;
+                    }
+                    const gSize = activeModeObj.groupSize;
+                    const rem = raw.length % gSize;
+                    const padded = rem === 0 ? raw : ('0'.repeat(gSize - rem) + raw);
+                    const chunks = [];
+                    for (let i = 0; i < padded.length; i += gSize) {
+                        const slice = padded.slice(i, i + gSize);
+                        const dec = parseInt(slice, 2);
+                        chunks.push({ bits: slice, dec: dec, sym: hexDigits[dec] });
+                    }
+                    state.totalSteps = chunks.length;
+                    if (state.step > state.totalSteps) {
+                        state.step = state.totalSteps;
+                    }
+
+                    const groups = el('div', 'conv-groups');
+                    const weightsText = gSize === 3 ? '4 2 1' : '8 4 2 1';
+                    chunks.forEach(function (c, idx) {
+                        const box = el('div', 'conv-group-box');
+                        if (state.step === idx + 1) {
+                            box.classList.add('is-active');
+                        } else if (state.step < idx + 1) {
+                            box.classList.add('is-pending');
+                        }
+                        box.appendChild(el('div', 'conv-group-weights', weightsText));
+                        box.appendChild(el('div', 'conv-group-bits', c.bits));
+                        box.appendChild(el('div', 'conv-group-val', '= ' + c.dec + (c.dec >= 10 ? ' (' + c.sym + ')' : '')));
+                        groups.appendChild(box);
+                    });
+                    stage.appendChild(groups);
+
+                    const built = chunks.slice(0, state.step).map(function (c) { return c.sym; }).join('') || '?';
+                    const footer = el('div', 'conv-ladder-footer', activeModeObj.outLabel + ' (Base-' + activeModeObj.radix + '):');
+                    footer.appendChild(el('span', 'conv-ladder-bits', built));
+                    stage.appendChild(footer);
+
+                    if (state.step === 0) {
+                        explain.textContent = 'Pad on the left to groups of ' + gSize + ' bits, then press Next Step.';
+                    } else {
+                        const curG = chunks[state.step - 1];
+                        explain.textContent = 'Group ' + state.step + ' (' + curG.bits + '): weighted sum = ' +
+                            curG.dec + (curG.dec >= 10 ? ' -> Hex letter ' + curG.sym : '') + '.';
+                    }
+                    ctrl.sync();
+                    return;
+                }
+
+                // Repeated division ladder
+                if (!/^\d+$/.test(raw) || Number(raw) > 65535) {
+                    errBox.hidden = false;
+                    errBox.textContent = 'Enter a whole decimal number from 0 to 65535.';
+                    state.totalSteps = 0;
+                    state.step = 0;
+                    ctrl.sync();
+                    explain.textContent = 'Waiting for a valid whole decimal number.';
+                    return;
+                }
+
+                const radix = activeModeObj.radix;
+                let n = Number(raw);
+                const rows = [];
+                if (n === 0) {
+                    rows.push({ dividend: 0, quotient: 0, rem: 0, sym: '0' });
+                } else {
+                    while (n > 0) {
+                        const q = Math.floor(n / radix);
+                        const r = n % radix;
+                        rows.push({ dividend: n, quotient: q, rem: r, sym: hexDigits[r] });
+                        n = q;
+                    }
+                }
+
+                state.totalSteps = rows.length;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const ladder = el('div', 'conv-ladder');
+                rows.forEach(function (row, idx) {
+                    const rEl = el('div', 'conv-ladder-row');
+                    if (state.step === idx + 1) {
+                        rEl.classList.add('is-active');
+                    } else if (state.step < idx + 1) {
+                        rEl.classList.add('is-pending');
+                    }
+                    const remLabel = row.rem >= 10 ? (row.rem + ' -> ' + row.sym) : String(row.rem);
+                    const posTag = idx === 0 ? ' (LSB)' : (idx === rows.length - 1 ? ' (MSB ↑)' : '');
+                    rEl.appendChild(el('span', '', row.dividend + ' ÷ ' + radix));
+                    rEl.appendChild(el('span', '', '= ' + row.quotient));
+                    rEl.appendChild(el('span', 'conv-ladder-rem', 'Rem: ' + remLabel + posTag));
+                    ladder.appendChild(rEl);
+                });
+                stage.appendChild(ladder);
+
+                const collected = rows.slice(0, state.step).map(function (r) { return r.sym; }).reverse().join('') || '?';
+                const footer = el('div', 'conv-ladder-footer', 'Read remainders bottom-to-top (MSB -> LSB):');
+                footer.appendChild(el('span', 'conv-ladder-bits', collected + ' (Base-' + radix + ')'));
+                stage.appendChild(footer);
+
+                if (state.step === 0) {
+                    explain.textContent = 'Click Next Step to divide vertically by ' + radix + ' and track each remainder.';
+                } else {
+                    const curR = rows[state.step - 1];
+                    explain.textContent = curR.dividend + ' ÷ ' + radix + ' = ' + curR.quotient +
+                        ' with remainder ' + curR.rem + (curR.rem >= 10 ? ' (symbol ' + curR.sym + ')' : '') +
+                        '. Collected so far (bottom-up): ' + collected + '.';
+                }
+                ctrl.sync();
+            }
+
+            inp.addEventListener('input', function () {
+                ctrl.stopPlay();
+                state.value = inp.value;
+                state.step = 1;
+                render();
+            });
+
+            render();
+        }
+
+        function attachColumnArithmeticLab(root) {
+            const modes = [
+                { id: 'dec-add', label: 'Decimal Addition (239 + 3839)', op: '+', base: 10, a: '239', b: '3839', presets: [['239', '3839'], ['987', '654'], ['456', '789']] },
+                { id: 'bin-add', label: 'Binary Addition (1101 + 1001)', op: '+', base: 2, a: '1101', b: '1001', presets: [['1101', '1001'], ['1111', '111'], ['10110', '1101']] },
+                { id: 'bin-sub', label: 'Binary Subtraction (1101 - 1010)', op: '-', base: 2, a: '1101', b: '1010', presets: [['1101', '1010'], ['1010', '0111'], ['10000', '101']] },
+                { id: 'bin-mul', label: 'Binary Multiplication (1101 × 1010)', op: '×', base: 2, a: '1101', b: '1010', presets: [['1101', '1010'], ['1011', '101'], ['111', '11']] },
+                { id: 'bin-div', label: 'Binary Division (1010 ÷ 10)', op: '÷', base: 2, a: '1010', b: '10', presets: [['1010', '10'], ['1100', '11'], ['10110', '101']] }
+            ];
+
+            const state = {
+                modeId: 'dec-add',
+                a: '239',
+                b: '3839',
+                step: 1,
+                totalSteps: 4,
+                timerId: null
+            };
+
+            const header = el('div', 'conv-lab-header');
+            header.appendChild(el('h3', 'conv-lab-title', 'Interactive Vertical Column Arithmetic & Carrying Simulator'));
+            header.appendChild(el('span', 'conv-lab-subtitle', 'Step column-by-column to watch carry 1 and borrow 1 in action'));
+            root.appendChild(header);
+
+            const tabs = el('div', 'conv-tabs');
+            tabs.setAttribute('role', 'tablist');
+            const tabButtons = [];
+            modes.forEach(function (m) {
+                const tb = el('button', 'conv-tab-btn', m.label);
+                tb.type = 'button';
+                tb.setAttribute('role', 'tab');
+                tb.setAttribute('aria-selected', m.id === state.modeId ? 'true' : 'false');
+                tb.addEventListener('click', function () {
+                    ctrl.stopPlay();
+                    state.modeId = m.id;
+                    state.a = m.a;
+                    state.b = m.b;
+                    inA.value = m.a;
+                    inB.value = m.b;
+                    state.step = 1;
+                    tabButtons.forEach(function (item) {
+                        item.btn.setAttribute('aria-selected', item.id === state.modeId ? 'true' : 'false');
+                    });
+                    renderPresets(m.presets);
+                    render();
+                });
+                tabs.appendChild(tb);
+                tabButtons.push({ id: m.id, btn: tb });
+            });
+            root.appendChild(tabs);
+
+            const inputsRow = el('div', 'conv-inputs-row');
+            const fieldA = el('div', 'conv-field');
+            const lblA = el('label', '', 'Top Number');
+            lblA.setAttribute('for', 'conv-arith-a');
+            const inA = el('input', 'conv-input');
+            inA.id = 'conv-arith-a';
+            inA.type = 'text';
+            inA.value = state.a;
+            inA.setAttribute('maxlength', '10');
+            fieldA.appendChild(lblA);
+            fieldA.appendChild(inA);
+
+            const fieldB = el('div', 'conv-field');
+            const lblB = el('label', '', 'Bottom Number');
+            lblB.setAttribute('for', 'conv-arith-b');
+            const inB = el('input', 'conv-input');
+            inB.id = 'conv-arith-b';
+            inB.type = 'text';
+            inB.value = state.b;
+            inB.setAttribute('maxlength', '10');
+            fieldB.appendChild(lblB);
+            fieldB.appendChild(inB);
+
+            const presetsWrap = el('div', 'conv-presets');
+            function renderPresets(list) {
+                presetsWrap.innerHTML = '';
+                list.forEach(function (pair) {
+                    const m = modes.find(function (x) { return x.id === state.modeId; });
+                    const pb = el('button', 'conv-preset-btn', pair[0] + ' ' + m.op + ' ' + pair[1]);
+                    pb.type = 'button';
+                    pb.addEventListener('click', function () {
+                        ctrl.stopPlay();
+                        state.a = pair[0];
+                        state.b = pair[1];
+                        inA.value = pair[0];
+                        inB.value = pair[1];
+                        state.step = 1;
+                        render();
+                    });
+                    presetsWrap.appendChild(pb);
+                });
+            }
+
+            inputsRow.appendChild(fieldA);
+            inputsRow.appendChild(fieldB);
+            inputsRow.appendChild(presetsWrap);
+            root.appendChild(inputsRow);
+
+            const errBox = el('div', 'conv-error');
+            errBox.hidden = true;
+            root.appendChild(errBox);
+
+            const stage = el('div', 'conv-stage');
+            root.appendChild(stage);
+
+            const explain = el('div', 'conv-explain');
+            const ctrl = buildControls(state, render);
+            root.appendChild(ctrl.el);
+            root.appendChild(explain);
+
+            renderPresets(modes[0].presets);
+
+            function renderAddition(aStr, bStr, base) {
+                const cols = Math.max(aStr.length, bStr.length) + 1;
+                const padA = aStr.padStart(cols, '0');
+                const padB = bStr.padStart(cols, '0');
+                const steps = [];
+                let carry = 0;
+
+                for (let rightIdx = 0; rightIdx < cols; rightIdx++) {
+                    const colIdx = cols - 1 - rightIdx;
+                    const da = Number(padA[colIdx]);
+                    const db = Number(padB[colIdx]);
+                    const isOverflowCol = colIdx === 0;
+                    if (isOverflowCol && carry === 0 && da === 0 && db === 0) {
+                        continue;
+                    }
+                    const total = da + db + carry;
+                    const writeDigit = total % base;
+                    const nextCarry = Math.floor(total / base);
+                    const placePow = base === 10 ? ('10^' + rightIdx) : ('2^' + rightIdx);
+                    steps.push({
+                        colIdx: colIdx,
+                        placePow: placePow,
+                        da: da,
+                        db: db,
+                        carryIn: carry,
+                        total: total,
+                        writeDigit: writeDigit,
+                        carryOut: nextCarry
+                    });
+                    carry = nextCarry;
+                }
+
+                state.totalSteps = steps.length;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const eqScroll = el('div', 'conv-eq-scroll');
+                const grid = el('div', 'conv-eq-grid');
+                grid.style.gridTemplateColumns = '2.4rem repeat(' + cols + ', minmax(2.25rem, 2.55rem))';
+
+                // Place headers
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', ''));
+                for (let c = 0; c < cols; c++) {
+                    const exp = cols - 1 - c;
+                    grid.appendChild(el('div', 'conv-cell conv-cell-label', base + '^' + exp));
+                }
+
+                // Carry row
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', 'Carry'));
+                const carryMap = {};
+                for (let s = 0; s < Math.min(state.step, steps.length); s++) {
+                    const st = steps[s];
+                    if (st.carryOut > 0 && st.colIdx - 1 >= 0) {
+                        carryMap[st.colIdx - 1] = st.carryOut;
+                    }
+                }
+                const activeStep = state.step > 0 ? steps[state.step - 1] : null;
+
+                for (let c = 0; c < cols; c++) {
+                    const carryCell = el('div', 'conv-cell conv-cell-carry');
+                    if (carryMap[c] !== undefined) {
+                        carryCell.textContent = '+' + carryMap[c];
+                        carryCell.classList.add('is-carry-active');
+                    } else {
+                        carryCell.textContent = '·';
+                    }
+                    grid.appendChild(carryCell);
+                }
+
+                // Operand A row (hide leading padding zeros visually)
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', ''));
+                for (let c = 0; c < cols; c++) {
+                    const isPad = c < cols - aStr.length;
+                    const cell = el('div', 'conv-cell', isPad ? '' : padA[c]);
+                    if (activeStep && activeStep.colIdx === c) {
+                        cell.classList.add('is-col-active');
+                    }
+                    grid.appendChild(cell);
+                }
+
+                // Operator + Operand B row
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', '+'));
+                for (let c = 0; c < cols; c++) {
+                    const isPad = c < cols - bStr.length;
+                    const cell = el('div', 'conv-cell', isPad ? '' : padB[c]);
+                    if (activeStep && activeStep.colIdx === c) {
+                        cell.classList.add('is-col-active');
+                    }
+                    grid.appendChild(cell);
+                }
+
+                grid.appendChild(el('div', 'conv-eq-divider'));
+
+                // Result row
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', '='));
+                const resultByCol = {};
+                const plannedCols = {};
+                steps.forEach(function (st) {
+                    plannedCols[st.colIdx] = true;
+                });
+                for (let s = 0; s < Math.min(state.step, steps.length); s++) {
+                    resultByCol[steps[s].colIdx] = String(steps[s].writeDigit);
+                }
+                for (let c = 0; c < cols; c++) {
+                    const resCell = el('div', 'conv-cell conv-cell-result');
+                    if (resultByCol[c] !== undefined) {
+                        resCell.textContent = resultByCol[c];
+                    } else if (plannedCols[c]) {
+                        resCell.textContent = '';
+                        resCell.classList.add('is-pending');
+                    } else {
+                        resCell.textContent = '';
+                    }
+                    if (activeStep && activeStep.colIdx === c) {
+                        resCell.classList.add('is-col-active');
+                    }
+                    grid.appendChild(resCell);
+                }
+
+                eqScroll.appendChild(grid);
+                stage.appendChild(eqScroll);
+
+                if (state.step === 0) {
+                    explain.textContent = 'Aligned vertically right-to-left. Click Next Step to start adding the rightmost (' + base + '^0) column.';
+                } else {
+                    const st = steps[state.step - 1];
+                    const carryText = st.carryIn > 0 ? (' + carry ' + st.carryIn) : '';
+                    const outText = st.carryOut > 0
+                        ? (' -> Write ' + st.writeDigit + ', Carry ' + st.carryOut + ' left!')
+                        : (' -> Write ' + st.writeDigit + ', no carry.');
+                    explain.textContent = 'Column ' + st.placePow + ': ' + st.da + ' + ' + st.db + carryText + ' = ' +
+                        st.total + (base === 2 ? ' (' + st.total.toString(2).padStart(2, '0') + '₂)' : '') + outText;
+                }
+            }
+
+            function renderBinarySubtraction(aStr, bStr) {
+                const aNum = parseInt(aStr, 2);
+                const bNum = parseInt(bStr, 2);
+                if (aNum < bNum) {
+                    errBox.hidden = false;
+                    errBox.textContent = 'Top binary number (' + aStr + ') must be >= bottom number (' + bStr + ') for unsigned subtraction.';
+                    state.totalSteps = 0;
+                    state.step = 0;
+                    ctrl.sync();
+                    explain.textContent = 'Swap operands or choose a preset where Top >= Bottom.';
+                    return;
+                }
+
+                const cols = Math.max(aStr.length, bStr.length);
+                const workTop = aStr.padStart(cols, '0').split('').map(Number);
+                const origTop = workTop.slice();
+                const bot = bStr.padStart(cols, '0').split('').map(Number);
+                const steps = [];
+                const borrowedColSet = {};
+
+                for (let rightIdx = 0; rightIdx < cols; rightIdx++) {
+                    const c = cols - 1 - rightIdx;
+                    let topVal = workTop[c];
+                    const botVal = bot[c];
+                    let borrowed = false;
+                    let donorCol = -1;
+
+                    if (topVal < botVal) {
+                        borrowed = true;
+                        let scan = c - 1;
+                        while (scan >= 0 && workTop[scan] === 0) {
+                            workTop[scan] = 1;
+                            borrowedColSet[scan] = true;
+                            scan -= 1;
+                        }
+                        if (scan >= 0) {
+                            workTop[scan] -= 1;
+                            borrowedColSet[scan] = true;
+                            donorCol = scan;
+                        }
+                        topVal += 2;
+                        workTop[c] = topVal;
+                    }
+
+                    const diff = topVal - botVal;
+                    steps.push({
+                        colIdx: c,
+                        placePow: '2^' + rightIdx,
+                        origBit: origTop[c],
+                        effectiveTop: topVal,
+                        botBit: botVal,
+                        borrowed: borrowed,
+                        donorCol: donorCol,
+                        diff: diff
+                    });
+                }
+
+                state.totalSteps = steps.length;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const activeStep = state.step > 0 ? steps[state.step - 1] : null;
+                const eqScroll = el('div', 'conv-eq-scroll');
+                const grid = el('div', 'conv-eq-grid');
+                grid.style.gridTemplateColumns = '2.8rem repeat(' + cols + ', minmax(2.4rem, 2.75rem))';
+
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', ''));
+                for (let c = 0; c < cols; c++) {
+                    grid.appendChild(el('div', 'conv-cell conv-cell-label', '2^' + (cols - 1 - c)));
+                }
+
+                // Borrow row
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', 'Borrow'));
+                const borrowNotice = {};
+                for (let s = 0; s < Math.min(state.step, steps.length); s++) {
+                    const st = steps[s];
+                    if (st.borrowed) {
+                        borrowNotice[st.colIdx] = '10₂';
+                        if (st.donorCol >= 0) {
+                            borrowNotice[st.donorCol] = '-1';
+                        }
+                    }
+                }
+
+                for (let c = 0; c < cols; c++) {
+                    const bc = el('div', 'conv-cell conv-cell-carry');
+                    if (borrowNotice[c]) {
+                        bc.textContent = borrowNotice[c];
+                        bc.classList.add('is-borrow-active');
+                    } else {
+                        bc.textContent = '·';
+                    }
+                    grid.appendChild(bc);
+                }
+
+                // Minuend
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', ''));
+                for (let c = 0; c < cols; c++) {
+                    const cell = el('div', 'conv-cell', String(origTop[c]));
+                    if (activeStep && activeStep.colIdx === c) {
+                        cell.classList.add('is-col-active');
+                    }
+                    if (borrowNotice[c]) {
+                        cell.classList.add('is-borrowed-from');
+                    }
+                    grid.appendChild(cell);
+                }
+
+                // Subtrahend
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', '−'));
+                for (let c = 0; c < cols; c++) {
+                    const cell = el('div', 'conv-cell', String(bot[c]));
+                    if (activeStep && activeStep.colIdx === c) {
+                        cell.classList.add('is-col-active');
+                    }
+                    grid.appendChild(cell);
+                }
+
+                grid.appendChild(el('div', 'conv-eq-divider'));
+
+                // Result
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', '='));
+                const resMap = {};
+                for (let s = 0; s < Math.min(state.step, steps.length); s++) {
+                    resMap[steps[s].colIdx] = String(steps[s].diff);
+                }
+                for (let c = 0; c < cols; c++) {
+                    const rc = el('div', 'conv-cell conv-cell-result');
+                    if (resMap[c] !== undefined) {
+                        rc.textContent = resMap[c];
+                    } else {
+                        rc.textContent = '0';
+                        rc.classList.add('is-pending');
+                    }
+                    if (activeStep && activeStep.colIdx === c) {
+                        rc.classList.add('is-col-active');
+                    }
+                    grid.appendChild(rc);
+                }
+
+                eqScroll.appendChild(grid);
+                stage.appendChild(eqScroll);
+
+                if (state.step === 0) {
+                    explain.textContent = 'Click Next Step to subtract bit-by-bit from right to left (borrowing 10₂ = 2 when 0 − 1 occurs).';
+                } else {
+                    const st = steps[state.step - 1];
+                    explain.textContent = st.borrowed
+                        ? ('Column ' + st.placePow + ': 0 − 1 requires a borrow! Borrow 1 from left -> 10₂ (2) − 1 = ' + st.diff + '.')
+                        : ('Column ' + st.placePow + ': ' + st.effectiveTop + ' − ' + st.botBit + ' = ' + st.diff + ' (no borrow needed).');
+                }
+            }
+
+            function renderBinaryMultiplication(aStr, bStr) {
+                const aNum = parseInt(aStr, 2);
+                const bNum = parseInt(bStr, 2);
+                const productStr = (aNum * bNum).toString(2);
+                const cols = Math.max(productStr.length, aStr.length + bStr.length);
+                const partials = [];
+
+                for (let rightIdx = 0; rightIdx < bStr.length; rightIdx++) {
+                    const bBit = bStr[bStr.length - 1 - rightIdx];
+                    const rowDigits = bBit === '1'
+                        ? (aStr + '0'.repeat(rightIdx))
+                        : ('0'.repeat(aStr.length) + '0'.repeat(rightIdx));
+                    partials.push({
+                        bit: bBit,
+                        shift: rightIdx,
+                        padded: rowDigits.padStart(cols, ' '),
+                        raw: rowDigits
+                    });
+                }
+
+                state.totalSteps = partials.length + 1;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const eqScroll = el('div', 'conv-eq-scroll');
+                const grid = el('div', 'conv-eq-grid');
+                grid.style.gridTemplateColumns = '2.4rem repeat(' + cols + ', minmax(1.9rem, 2.25rem))';
+
+                const padA = aStr.padStart(cols, ' ');
+                const padB = bStr.padStart(cols, ' ');
+
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', ''));
+                for (let c = 0; c < cols; c++) {
+                    grid.appendChild(el('div', 'conv-cell', padA[c].trim()));
+                }
+
+                grid.appendChild(el('div', 'conv-cell conv-cell-op', '×'));
+                for (let c = 0; c < cols; c++) {
+                    const bOffset = c - (cols - bStr.length);
+                    const isActiveMultiplierBit = state.step > 0 && state.step <= partials.length &&
+                        bOffset === (bStr.length - state.step);
+                    const cell = el('div', 'conv-cell', padB[c].trim());
+                    if (isActiveMultiplierBit) {
+                        cell.classList.add('is-col-active');
+                    }
+                    grid.appendChild(cell);
+                }
+
+                grid.appendChild(el('div', 'conv-eq-divider'));
+
+                const shownPartials = Math.min(state.step, partials.length);
+                for (let p = 0; p < partials.length; p++) {
+                    const row = partials[p];
+                    const isVisible = p < shownPartials;
+                    const isActive = state.step === p + 1;
+                    grid.appendChild(el('div', 'conv-cell conv-cell-label', p > 0 ? '+' : ''));
+                    for (let c = 0; c < cols; c++) {
+                        const ch = row.padded[c].trim();
+                        const cell = el('div', 'conv-cell', isVisible ? ch : '');
+                        if (isActive && ch !== '') {
+                            cell.classList.add('is-col-active');
+                        }
+                        grid.appendChild(cell);
+                    }
+                }
+
+                grid.appendChild(el('div', 'conv-eq-divider'));
+                grid.appendChild(el('div', 'conv-cell conv-cell-label', '='));
+                const padProd = productStr.padStart(cols, ' ');
+                const showSum = state.step === state.totalSteps;
+                for (let c = 0; c < cols; c++) {
+                    const ch = padProd[c].trim();
+                    const cell = el('div', 'conv-cell conv-cell-result' + (showSum ? '' : ' is-pending'), ch || '');
+                    grid.appendChild(cell);
+                }
+
+                eqScroll.appendChild(grid);
+                stage.appendChild(eqScroll);
+
+                if (state.step === 0) {
+                    explain.textContent = 'Multiply by each bit of the bottom number, shifting one place left per step, then sum.';
+                } else if (state.step <= partials.length) {
+                    const p = partials[state.step - 1];
+                    explain.textContent = 'Multiplier bit 2^' + p.shift + ' is ' + p.bit + ' -> partial product shifted left by ' +
+                        p.shift + ': ' + p.raw + '.';
+                } else {
+                    explain.textContent = 'Add all shifted partial products with binary carry -> ' + aStr + '₂ × ' + bStr + '₂ = ' +
+                        productStr + '₂ (' + (aNum * bNum) + '₁₀).';
+                }
+            }
+
+            function renderBinaryDivision(aStr, bStr) {
+                const dividend = parseInt(aStr, 2);
+                const divisor = parseInt(bStr, 2);
+                if (divisor === 0) {
+                    errBox.hidden = false;
+                    errBox.textContent = 'Divisor cannot be 0.';
+                    state.totalSteps = 0;
+                    state.step = 0;
+                    ctrl.sync();
+                    explain.textContent = 'Enter a non-zero binary divisor.';
+                    return;
+                }
+
+                const lines = [];
+                let rem = 0;
+                let quotient = '';
+                const divLen = bStr.length;
+
+                lines.push({ text: '      ' + aStr + ' ÷ ' + bStr, kind: 'header' });
+                for (let i = 0; i < aStr.length; i++) {
+                    rem = rem * 2 + Number(aStr[i]);
+                    const remStr = rem.toString(2);
+                    const padIndent = ' '.repeat(Math.max(0, 6 + i - remStr.length + 1));
+                    if (rem >= divisor) {
+                        quotient += '1';
+                        const after = rem - divisor;
+                        lines.push({
+                            text: padIndent + remStr + ' − ' + bStr + ' = ' + after.toString(2) + '  (quotient bit -> 1)',
+                            desc: 'Bring down bit "' + aStr[i] + '": ' + remStr + '₂ >= ' + bStr + '₂ -> write quotient bit 1, subtract ' +
+                                bStr + '₂, remainder = ' + after.toString(2) + '₂.',
+                            qBit: '1'
+                        });
+                        rem = after;
+                    } else {
+                        quotient += '0';
+                        lines.push({
+                            text: padIndent + remStr + ' < ' + bStr + '         (quotient bit -> 0)',
+                            desc: 'Bring down bit "' + aStr[i] + '": ' + remStr + '₂ < ' + bStr + '₂ -> write quotient bit 0, bring down next bit.',
+                            qBit: '0'
+                        });
+                    }
+                }
+
+                const stepLines = lines.slice(1);
+                state.totalSteps = stepLines.length;
+                if (state.step > state.totalSteps) {
+                    state.step = state.totalSteps;
+                }
+
+                const cleanQuotient = quotient.replace(/^0+/, '') || '0';
+                const box = el('div', 'conv-longdiv');
+                const revealedQ = quotient.slice(0, state.step).padEnd(aStr.length, '·');
+                box.appendChild(el('div', 'conv-longdiv-line is-active', 'Quotient: ' + revealedQ + '   (Final: ' + (state.step === state.totalSteps ? cleanQuotient : '...') + ')'));
+                box.appendChild(el('div', 'conv-longdiv-line', bStr + ' ) ' + aStr));
+
+                stepLines.forEach(function (ln, idx) {
+                    const rowEl = el('div', 'conv-longdiv-line', ln.text);
+                    if (state.step === idx + 1) {
+                        rowEl.classList.add('is-active');
+                    } else if (state.step < idx + 1) {
+                        rowEl.classList.add('is-pending');
+                    }
+                    box.appendChild(rowEl);
+                });
+
+                stage.appendChild(box);
+                if (state.step === 0) {
+                    explain.textContent = 'Click Next Step to bring down each bit of ' + aStr + ' and compare with divisor ' + bStr + '.';
+                } else if (state.step === state.totalSteps) {
+                    explain.textContent = stepLines[state.step - 1].desc + ' Final Quotient: ' + cleanQuotient + '₂ (' + Math.floor(dividend / divisor) + '₁₀), Remainder: ' + rem.toString(2) + '₂.';
+                } else {
+                    explain.textContent = stepLines[state.step - 1].desc;
+                }
+            }
+
+            function render() {
+                stage.innerHTML = '';
+                errBox.hidden = true;
+                const activeMode = modes.find(function (m) { return m.id === state.modeId; });
+                const aClean = state.a.trim();
+                const bClean = state.b.trim();
+                const pattern = activeMode.base === 10 ? /^\d{1,8}$/ : /^[01]{1,8}$/;
+
+                if (!pattern.test(aClean) || !pattern.test(bClean)) {
+                    errBox.hidden = false;
+                    errBox.textContent = activeMode.base === 10
+                        ? 'Enter whole decimal numbers (up to 8 digits, e.g., 239 and 3839).'
+                        : 'Enter binary numbers using 0 and 1 only (up to 8 bits, e.g., 1101 and 1001).';
+                    state.totalSteps = 0;
+                    state.step = 0;
+                    ctrl.sync();
+                    explain.textContent = 'Waiting for valid operands.';
+                    return;
+                }
+
+                if (state.modeId === 'dec-add') {
+                    renderAddition(aClean, bClean, 10);
+                } else if (state.modeId === 'bin-add') {
+                    renderAddition(aClean, bClean, 2);
+                } else if (state.modeId === 'bin-sub') {
+                    renderBinarySubtraction(aClean, bClean);
+                } else if (state.modeId === 'bin-mul') {
+                    renderBinaryMultiplication(aClean, bClean);
+                } else if (state.modeId === 'bin-div') {
+                    renderBinaryDivision(aClean, bClean);
+                }
+                ctrl.sync();
+            }
+
+            inA.addEventListener('input', function () {
+                ctrl.stopPlay();
+                state.a = inA.value;
+                state.step = 1;
+                render();
+            });
+            inB.addEventListener('input', function () {
+                ctrl.stopPlay();
+                state.b = inB.value;
+                state.step = 1;
+                render();
+            });
+
+            render();
+        }
+
+        labs.forEach(function (lab) {
+            const type = lab.getAttribute('data-conv-lab');
+            if (type === 'decimal') {
+                attachDecimalLab(lab);
+            } else if (type === 'dec-to-bin') {
+                attachDivisionLab(lab, {
+                    id: 'dec-bin',
+                    title: 'Interactive Repeated Division by 2 (Decimal -> Binary)',
+                    subtitle: 'Watch every division step stack vertically and read remainders bottom-to-top',
+                    inputLabel: 'Decimal Number',
+                    defaultValue: '13',
+                    radix: 2,
+                    presets: ['13', '45', '75', '142']
+                });
+            } else if (type === 'column-arith') {
+                attachColumnArithmeticLab(lab);
+            } else if (type === 'octal') {
+                attachDivisionLab(lab, {
+                    id: 'octal',
+                    title: 'Interactive Octal Conversion Solver (Base-8)',
+                    subtitle: 'Switch between vertical ÷ 8 division and 3-bit binary grouping',
+                    defaultValue: '560',
+                    modes: [
+                        { id: 'dec-div', label: 'Decimal -> Octal (÷ 8)', inputLabel: 'Decimal Number', defaultValue: '560', radix: 8, presets: ['560', '142', '255'] },
+                        { id: 'bin-group', label: 'Binary -> Octal (3-Bit Groups)', inputLabel: 'Binary Number', defaultValue: '101101110', radix: 8, groupSize: 3, outLabel: 'Octal Result', presets: ['101101110', '110111', '10001101'] }
+                    ]
+                });
+            } else if (type === 'hex') {
+                attachDivisionLab(lab, {
+                    id: 'hex',
+                    title: 'Interactive Hexadecimal Conversion Solver (Base-16)',
+                    subtitle: 'Switch between vertical ÷ 16 division (A–F mapping) and 4-bit grouping',
+                    defaultValue: '242',
+                    modes: [
+                        { id: 'dec-div', label: 'Decimal -> Hex (÷ 16)', inputLabel: 'Decimal Number', defaultValue: '242', radix: 16, presets: ['242', '255', '4095'] },
+                        { id: 'bin-group', label: 'Binary -> Hex (4-Bit Groups)', inputLabel: 'Binary Number', defaultValue: '11100011', radix: 16, groupSize: 4, outLabel: 'Hex Result', presets: ['11100011', '10101111', '1101010011'] }
+                    ]
+                });
+            }
+        });
+    }
+
     /* Initialize all enhancements */
     initThemeToggle();
     initHeroLanguageCycle();
@@ -2841,6 +4077,7 @@
     initYouTubePlayers();
     initHardwareLightboxes();
     initBackToTop();
+    initNumberConversionLabs();
 
     /* Ensure TOC details are closed on load */
     const tocDetails = document.querySelectorAll('.toc-details');

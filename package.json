@@ -1,0 +1,12 @@
+{
+  "name": "indevphase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check script.js",
+    "lint": "node --check script.js && node --check server.mjs"
+  }
+}
