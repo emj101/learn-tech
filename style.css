@@ -196,7 +196,7 @@ textarea:focus-visible {
     justify-content: space-between;
     align-items: center;
     gap: 0.75rem;
-    padding: 0.45rem max(1rem, calc((100% - 1120px) / 2 + 1rem));
+    padding: 0.45rem clamp(0.85rem, 2vw, 1.5rem);
     border-radius: 0;
     border-top: none;
     box-shadow: 0 2px 10px rgba(var(--shadow-rgb, 11, 19, 43), 0.18);
@@ -1141,22 +1141,23 @@ main > section,
 
 .page-banner-media {
     width: 100%;
-    padding: clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.25rem) 0;
+    padding: 0;
+    margin: 0;
     overflow: hidden;
-    background-color: var(--surface-subtle);
+    background-color: transparent;
 }
 
 .page-banner-media .page-banner-img {
     width: 100%;
-    max-width: 760px;
+    max-width: none;
     height: auto;
     max-height: none;
     aspect-ratio: 16 / 9;
-    margin: 0 auto;
+    margin: 0;
     display: block;
-    object-fit: contain;
-    border-radius: 10px;
-    box-shadow: var(--shadow-subtle);
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
 }
 
 .page-banner-body {
@@ -3459,7 +3460,7 @@ td img:hover {
     }
 
     .page-banner-media {
-        padding: 0.65rem 0.65rem 0;
+        padding: 0;
     }
 
     .video-container,
@@ -4914,5 +4915,452 @@ html[data-theme="dark"] .conv-error {
     .conv-ctrl-btn,
     .conv-input {
         min-height: 44px;
+    }
+}
+
+/* ==========================================================================
+   DOCKED RIGHT-SIDE COLLAPSIBLE TABLE OF CONTENTS (1/4 SIDEBAR)
+   ========================================================================== */
+:root {
+    --toc-dock-w: clamp(270px, 24vw, 350px);
+    --sub-nav-h: 41px;
+}
+
+.course-shell {
+    width: 100%;
+    display: block;
+}
+
+.toc-dock {
+    display: none;
+}
+
+.toc-dock-backdrop {
+    display: none;
+}
+
+/* Desktop split layout: ~3/4 course content + ~1/4 right-side sticky TOC */
+@media (min-width: 1024px) {
+    body.has-toc-dock .course-shell {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 1.25rem;
+        width: 100%;
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+    }
+
+    body.has-toc-dock.is-toc-open .course-shell {
+        grid-template-columns: minmax(0, 1fr) var(--toc-dock-w);
+    }
+
+    body.has-toc-dock .course-shell > main {
+        max-width: 1020px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 1.25rem 0 2rem;
+    }
+
+    body.has-toc-dock.is-toc-open .course-shell > main {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    body.has-toc-dock.is-toc-open .toc-dock {
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: calc(var(--site-header-h, 58px) + var(--sub-nav-h, 41px) + 0.85rem);
+        max-height: calc(100dvh - var(--site-header-h, 58px) - var(--sub-nav-h, 41px) - 1.7rem);
+        margin-top: 1.25rem;
+        background-color: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        box-shadow: var(--shadow-main);
+        overflow: hidden;
+        z-index: 40;
+    }
+
+    body.has-toc-dock.is-toc-open .toc-dock-edge-btn {
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(100%, -50%);
+    }
+}
+
+/* Mobile & Tablet slide-over right drawer */
+@media (max-width: 1023px) {
+    body.has-toc-dock.is-toc-open .toc-dock {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(88vw, 340px);
+        max-width: 100vw;
+        height: 100dvh;
+        background-color: var(--card-bg);
+        border-left: 1px solid var(--border-color);
+        box-shadow: -12px 0 36px rgba(11, 19, 43, 0.28);
+        z-index: 160;
+        overflow: hidden;
+        animation: g1-toc-slide-in 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.has-toc-dock.is-toc-open .toc-dock-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(11, 19, 43, 0.5);
+        backdrop-filter: blur(2px);
+        z-index: 155;
+    }
+
+    body.has-toc-dock.is-toc-open .toc-dock-edge-btn {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@keyframes g1-toc-slide-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.toc-dock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.72rem 0.85rem;
+    background: linear-gradient(135deg, var(--page-header-start) 0%, var(--page-header-end) 100%);
+    color: var(--white);
+    flex-shrink: 0;
+}
+
+.toc-dock-title {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toc-dock-collapse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--white);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.16s ease, transform 0.14s ease;
+}
+
+.toc-dock-collapse-btn:hover {
+    background-color: rgba(255, 255, 255, 0.26);
+}
+
+.toc-dock-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.75rem;
+}
+
+/* Strip outer card chrome when #course-toc lives inside the docked sidebar */
+.toc-dock-body .course-toc {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    border-radius: 0;
+}
+
+.toc-dock-body .course-toc > h2 {
+    display: none;
+}
+
+.toc-dock-body .toc-toolbar {
+    margin-bottom: 0.75rem;
+    gap: 0.45rem;
+}
+
+.toc-dock-body .toc-filter-input {
+    min-height: 38px;
+    padding: 0.38rem 0.65rem;
+    font-size: 0.86rem;
+    flex: 1 1 100%;
+}
+
+.toc-dock-body .toc-toggle-all-btn {
+    min-height: 36px;
+    padding: 0.32rem 0.7rem;
+    font-size: 0.8rem;
+}
+
+.toc-dock-body .toc-toggle-btn {
+    padding: 0.55rem 0.68rem;
+    font-size: 0.84rem;
+}
+
+.toc-dock-body .toc-count-badge {
+    font-size: 0.66rem;
+    padding: 0.14rem 0.38rem;
+}
+
+/* Auto-generated flat/grouped TOC list for review & guide pages */
+.toc-simple-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+}
+
+.toc-simple-list li {
+    margin: 0;
+    text-align: left;
+    hyphens: none;
+}
+
+.toc-simple-link:link,
+.toc-simple-link:visited {
+    display: block;
+    padding: 0.48rem 0.68rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--text-main);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-simple-link.is-sub:link,
+.toc-simple-link.is-sub:visited {
+    padding: 0.36rem 0.68rem 0.36rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.toc-simple-link:hover,
+.toc-simple-link:focus-visible {
+    background-color: var(--page-accent-soft);
+    color: var(--primary-dark);
+    border-left-color: var(--page-accent);
+    text-decoration: none;
+}
+
+.toc-simple-link.toc-current:link,
+.toc-simple-link.toc-current:visited {
+    background-color: var(--page-accent-soft);
+    color: var(--page-accent);
+    border-left-color: var(--page-accent);
+    font-weight: 700;
+}
+
+.toc-simple-list li.is-hidden {
+    display: none;
+}
+
+/* Right-edge pinned toggle button with LEFT-pointing arrow to open/maximize TOC */
+.toc-dock-edge-btn {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 96;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 40px;
+    padding: 0.7rem 0.42rem;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-right: none;
+    border-radius: 12px 0 0 12px;
+    background: linear-gradient(180deg, var(--page-header-start) 0%, var(--page-header-end) 100%);
+    color: var(--white);
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: -4px 6px 20px rgba(11, 19, 43, 0.28);
+    transition: transform 0.2s ease, opacity 0.2s ease, padding-right 0.16s ease, box-shadow 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.toc-dock-edge-btn:hover {
+    padding-right: 0.65rem;
+    box-shadow: -6px 8px 24px rgba(11, 19, 43, 0.36);
+}
+
+.toc-dock-edge-btn span {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    line-height: 1;
+}
+
+/* ==========================================================================
+   LEFT-SIDE FLOATING "BACK TO VIDEO" BUTTON (REPLACES BACK TO TOC)
+   ========================================================================== */
+.back-to-video-btn {
+    position: fixed;
+    left: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    max-width: min(260px, calc(100vw - 2.3rem));
+    padding: 0.52rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 19, 43, 0.14);
+    background-color: var(--card-bg);
+    color: var(--primary-dark);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(11, 19, 43, 0.2), 0 2px 6px rgba(11, 19, 43, 0.1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-video-btn.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-video-btn:hover,
+.back-to-video-btn:focus-visible {
+    color: var(--page-accent);
+    box-shadow: 0 12px 28px rgba(11, 19, 43, 0.26);
+}
+
+.btv-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #94a3b8;
+    flex-shrink: 0;
+}
+
+.back-to-video-btn.is-playing .btv-dot {
+    background-color: #ef4444;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    animation: g1-btv-pulse 1.6s infinite;
+}
+
+@keyframes g1-btv-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 7px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.btv-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Dark Mode for Docked TOC & Back to Video */
+html[data-theme="dark"] .toc-dock {
+    background-color: #161b24;
+    border-color: rgba(148, 163, 184, 0.18);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .toc-dock-body .course-toc {
+    background: transparent;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .toc-simple-link:link,
+html[data-theme="dark"] .toc-simple-link:visited {
+    color: #dce4f0;
+}
+
+html[data-theme="dark"] .toc-simple-link.is-sub:link,
+html[data-theme="dark"] .toc-simple-link.is-sub:visited {
+    color: #94a3b8;
+}
+
+html[data-theme="dark"] .toc-simple-link:hover,
+html[data-theme="dark"] .toc-simple-link:focus-visible {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .toc-simple-link.toc-current:link,
+html[data-theme="dark"] .toc-simple-link.toc-current:visited {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .back-to-video-btn {
+    background-color: #1f2735;
+    color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.25);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .back-to-video-btn:hover,
+html[data-theme="dark"] .back-to-video-btn:focus-visible {
+    background-color: #283244;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .back-to-video-btn {
+        left: 0.75rem;
+        bottom: 0.85rem;
+        padding: 0.48rem 0.85rem;
+        font-size: 0.82rem;
+    }
+
+    .toc-dock-edge-btn {
+        min-width: 36px;
+        padding: 0.6rem 0.34rem;
     }
 }

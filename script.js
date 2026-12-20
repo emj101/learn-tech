@@ -728,49 +728,110 @@
     }
 
     /* ----------------------------------------------------------------------
-       5. BACK-TO-TOC / TOP BUTTON FOR LONG PAGES
+       5. LEFT-SIDE "BACK TO VIDEO" BUTTON (REPLACES BACK TO TOC)
        ---------------------------------------------------------------------- */
-    function initBackToTop() {
-        const toc = document.getElementById('course-toc');
-        const backBtn = document.createElement('button');
-        backBtn.type = 'button';
-        backBtn.className = 'back-to-top-btn';
-        backBtn.textContent = toc ? '\u2191 Back to TOC' : '\u2191 Top';
-        backBtn.setAttribute('aria-label', toc ? 'Back to Table of Contents' : 'Scroll back to top');
+    function createBackToVideoController() {
+        let activeEntry = null;
+        let isPlaying = false;
+        let btn = null;
+        let textSpan = null;
 
-        document.body.appendChild(backBtn);
+        function ensureButton() {
+            if (btn) {
+                return;
+            }
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'back-to-video-btn';
+            btn.setAttribute('aria-label', 'Scroll back to playing video');
+            btn.tabIndex = -1;
+            btn.setAttribute('aria-hidden', 'true');
 
-        function updateVisibility() {
-            const shouldShow = window.scrollY > 420;
-            backBtn.classList.toggle('is-visible', shouldShow);
-            backBtn.tabIndex = shouldShow ? 0 : -1;
-            backBtn.setAttribute('aria-hidden', String(!shouldShow));
+            const dot = document.createElement('span');
+            dot.className = 'btv-dot';
+            dot.setAttribute('aria-hidden', 'true');
+
+            const iconSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            iconSvg.setAttribute('viewBox', '0 0 24 24');
+            iconSvg.setAttribute('width', '15');
+            iconSvg.setAttribute('height', '15');
+            iconSvg.setAttribute('fill', 'currentColor');
+            iconSvg.setAttribute('aria-hidden', 'true');
+            const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            poly.setAttribute('points', '7,5 19,12 7,19');
+            iconSvg.appendChild(poly);
+
+            textSpan = document.createElement('span');
+            textSpan.className = 'btv-text';
+            textSpan.textContent = 'Back to Video';
+
+            btn.appendChild(dot);
+            btn.appendChild(iconSvg);
+            btn.appendChild(textSpan);
+
+            btn.addEventListener('click', function () {
+                if (!activeEntry || !activeEntry.container) {
+                    return;
+                }
+                const target = activeEntry.container;
+                target.scrollIntoView({
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                    block: 'center'
+                });
+                highlightAnchorTarget(target);
+                if (activeEntry.iframe) {
+                    activeEntry.iframe.focus({ preventScroll: true });
+                }
+            });
+
+            document.body.appendChild(btn);
+            window.addEventListener('scroll', updateVisibility, { passive: true });
+            window.addEventListener('resize', updateVisibility, { passive: true });
         }
 
-        backBtn.addEventListener('click', function () {
-            if (toc) {
-                toc.scrollIntoView({
-                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
-                    block: 'start'
-                });
-                const tocHeading = toc.querySelector('h2') || toc;
-                tocHeading.setAttribute('tabindex', '-1');
-                tocHeading.focus({ preventScroll: true });
-            } else {
-                window.scrollTo({
-                    top: 0,
-                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
-                });
-                const firstHeading = document.querySelector('main h1');
-                if (firstHeading) {
-                    firstHeading.setAttribute('tabindex', '-1');
-                    firstHeading.focus({ preventScroll: true });
-                }
+        function isContainerInViewport(el) {
+            if (!el) {
+                return false;
             }
-        });
+            const rect = el.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const visibleH = Math.min(rect.bottom, vh) - Math.max(rect.top, 0);
+            return rect.height > 0 && visibleH >= Math.min(120, rect.height * 0.4);
+        }
 
-        window.addEventListener('scroll', updateVisibility, { passive: true });
-        updateVisibility();
+        function updateVisibility() {
+            if (!btn) {
+                return;
+            }
+            const shouldShow = Boolean(activeEntry && activeEntry.container && !isContainerInViewport(activeEntry.container));
+            btn.classList.toggle('is-visible', shouldShow);
+            btn.classList.toggle('is-playing', isPlaying);
+            btn.tabIndex = shouldShow ? 0 : -1;
+            btn.setAttribute('aria-hidden', String(!shouldShow));
+            if (activeEntry && textSpan) {
+                textSpan.textContent = isPlaying ? 'Back to Playing Video' : 'Back to Video';
+                btn.title = (isPlaying ? 'Return to playing video: ' : 'Return to video: ') + (activeEntry.title || 'YouTube Video');
+            }
+        }
+
+        return {
+            setActive: function (entry, playing) {
+                if (!entry || !entry.container) {
+                    return;
+                }
+                ensureButton();
+                activeEntry = entry;
+                isPlaying = Boolean(playing);
+                updateVisibility();
+            },
+            setPlaying: function (entry, playing) {
+                if (!entry || !activeEntry || activeEntry.id !== entry.id) {
+                    return;
+                }
+                isPlaying = Boolean(playing);
+                updateVisibility();
+            }
+        };
     }
 
     /* ----------------------------------------------------------------------
@@ -2392,7 +2453,7 @@
     /* ----------------------------------------------------------------------
        8. YOUTUBE FACADES & SINGLE-ACTIVE-PLAYER COORDINATION
        ---------------------------------------------------------------------- */
-    function initYouTubePlayers() {
+    function initYouTubePlayers(backToVideo) {
         const containers = Array.from(document.querySelectorAll('.video-container'));
         if (!containers.length) {
             return;
@@ -2586,6 +2647,9 @@
                 entry.iframe = iframe;
                 entry.loaded = true;
                 entry.isPlaying = true;
+                if (backToVideo) {
+                    backToVideo.setActive(entry, true);
+                }
 
                 iframe.addEventListener('load', function () {
                     if (iframe.contentWindow) {
@@ -2655,6 +2719,9 @@
                 } else if (currentTime >= senderEntry.endSeconds && !senderEntry.stoppedAtEnd && senderEntry.isPlaying) {
                     senderEntry.stoppedAtEnd = true;
                     senderEntry.isPlaying = false;
+                    if (backToVideo) {
+                        backToVideo.setPlaying(senderEntry, false);
+                    }
                     sendCommand(senderEntry, 'pauseVideo', []);
                     announce('Related video segment finished.');
                     return;
@@ -2665,8 +2732,14 @@
                 activePlayerId = senderEntry.id;
                 senderEntry.isPlaying = true;
                 pauseOtherPlayers(senderEntry.id);
+                if (backToVideo) {
+                    backToVideo.setActive(senderEntry, true);
+                }
             } else if (playerState === 2 || playerState === 0) {
                 senderEntry.isPlaying = false;
+                if (backToVideo) {
+                    backToVideo.setPlaying(senderEntry, false);
+                }
             }
         });
 
@@ -2683,6 +2756,9 @@
                     const entry = players.get(pid);
                     entry.isPlaying = true;
                     pauseOtherPlayers(pid);
+                    if (backToVideo) {
+                        backToVideo.setActive(entry, true);
+                    }
                 }
             }, 0);
         });
@@ -4076,6 +4152,7 @@
        ---------------------------------------------------------------------- */
     function syncStickyHeaderHeight() {
         const header = document.querySelector('.site-header');
+        const subNav = document.querySelector('.sub-nav-bar');
         if (!header) {
             return;
         }
@@ -4084,13 +4161,293 @@
             if (h > 0) {
                 document.documentElement.style.setProperty('--site-header-h', h + 'px');
             }
+            if (subNav) {
+                const sh = Math.round(subNav.getBoundingClientRect().height);
+                if (sh > 0) {
+                    document.documentElement.style.setProperty('--sub-nav-h', sh + 'px');
+                }
+            }
         };
         update();
         if (typeof ResizeObserver === 'function') {
             const ro = new ResizeObserver(update);
             ro.observe(header);
+            if (subNav) {
+                ro.observe(subNav);
+            }
         }
         window.addEventListener('resize', update, { passive: true });
+    }
+
+    /* ----------------------------------------------------------------------
+       11. RIGHT-SIDE DOCKED COLLAPSIBLE TABLE OF CONTENTS (1/4 SIDEBAR)
+       ---------------------------------------------------------------------- */
+    function initTocDock() {
+        const pageTheme = document.body.getAttribute('data-page-theme') || '';
+        const mainEl = document.querySelector('main');
+        if (!mainEl || pageTheme === 'hub') {
+            return false;
+        }
+
+        const existingToc = document.getElementById('course-toc');
+        let tocEl = existingToc;
+        let hasBuiltSimpleToc = false;
+
+        /* Create two-column shell: main (3/4) + right-side sticky TOC dock (1/4) */
+        const shell = document.createElement('div');
+        shell.className = 'course-shell';
+        mainEl.parentNode.insertBefore(shell, mainEl);
+        shell.appendChild(mainEl);
+
+        const aside = document.createElement('aside');
+        aside.id = 'toc-dock';
+        aside.className = 'toc-dock';
+        aside.setAttribute('aria-label', 'Course Table of Contents');
+
+        const dockHeader = document.createElement('div');
+        dockHeader.className = 'toc-dock-header';
+
+        const dockTitle = document.createElement('span');
+        dockTitle.className = 'toc-dock-title';
+        dockTitle.innerHTML =
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<line x1="8" y1="6" x2="21" y2="6"></line>' +
+                '<line x1="8" y1="12" x2="21" y2="12"></line>' +
+                '<line x1="8" y1="18" x2="21" y2="18"></line>' +
+                '<line x1="3" y1="6" x2="3.01" y2="6"></line>' +
+                '<line x1="3" y1="12" x2="3.01" y2="12"></line>' +
+                '<line x1="3" y1="18" x2="3.01" y2="18"></line>' +
+            '</svg>' +
+            '<span>Table of Contents</span>';
+
+        const collapseBtn = document.createElement('button');
+        collapseBtn.type = 'button';
+        collapseBtn.className = 'toc-dock-collapse-btn';
+        collapseBtn.setAttribute('aria-label', 'Minimize Table of Contents');
+        collapseBtn.title = 'Minimize Table of Contents';
+        collapseBtn.innerHTML =
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
+                '<polyline points="9 18 15 12 9 6"></polyline>' +
+            '</svg>';
+
+        dockHeader.appendChild(dockTitle);
+        dockHeader.appendChild(collapseBtn);
+
+        const dockBody = document.createElement('div');
+        dockBody.className = 'toc-dock-body';
+
+        if (tocEl) {
+            /* Re-parent existing rich TOC out of the intro banner card */
+            dockBody.appendChild(tocEl);
+        } else {
+            /* Auto-build a clean filterable TOC from page section/article headings */
+            const sections = Array.from(mainEl.querySelectorAll(':scope > section:not(.page-banner-intro):not(.banner-only-card)'));
+            if (!sections.length) {
+                return false;
+            }
+            hasBuiltSimpleToc = true;
+            tocEl = document.createElement('nav');
+            tocEl.id = 'course-toc';
+            tocEl.className = 'course-toc';
+            tocEl.setAttribute('aria-label', 'Table of contents');
+
+            const toolbar = document.createElement('div');
+            toolbar.className = 'toc-toolbar';
+            const filterInput = document.createElement('input');
+            filterInput.type = 'search';
+            filterInput.className = 'toc-filter-input';
+            filterInput.placeholder = 'Filter sections...';
+            filterInput.autocomplete = 'off';
+            filterInput.setAttribute('aria-label', 'Filter table of contents sections');
+            toolbar.appendChild(filterInput);
+
+            const list = document.createElement('ul');
+            list.className = 'toc-simple-list';
+
+            const linksMap = new Map();
+            const itemRecords = [];
+            const usedIds = new Set();
+
+            function cleanHeadingText(el) {
+                if (!el) {
+                    return '';
+                }
+                const clone = el.cloneNode(true);
+                clone.querySelectorAll('svg').forEach(function (s) { s.remove(); });
+                return (clone.textContent || '').replace(/\s+/g, ' ').trim();
+            }
+
+            function ensureSectionId(el, fallbackText, index) {
+                if (el.id) {
+                    usedIds.add(el.id);
+                    return el.id;
+                }
+                const slug = (fallbackText || ('section-' + (index + 1)))
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '')
+                    .slice(0, 48) || ('section-' + (index + 1));
+                let candidate = slug;
+                let suffix = 2;
+                while (usedIds.has(candidate) || document.getElementById(candidate)) {
+                    candidate = slug + '-' + suffix;
+                    suffix += 1;
+                }
+                el.id = candidate;
+                usedIds.add(candidate);
+                return candidate;
+            }
+
+            sections.forEach(function (sec, idx) {
+                const heading = sec.querySelector(':scope > h2, :scope > h1, :scope > h3');
+                const title = cleanHeadingText(heading);
+                if (title) {
+                    const secId = ensureSectionId(sec, title, idx);
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.className = 'toc-simple-link';
+                    a.href = '#' + secId;
+                    a.textContent = title;
+                    li.appendChild(a);
+                    list.appendChild(li);
+                    linksMap.set(secId, a);
+                    itemRecords.push({ li: li, text: title.toLowerCase() });
+                }
+
+                const articles = Array.from(sec.querySelectorAll(':scope > article[id]'));
+                articles.forEach(function (art) {
+                    const subHeading = art.querySelector(':scope > h3, :scope > h2, :scope > h4');
+                    const subTitle = cleanHeadingText(subHeading);
+                    if (!subTitle) {
+                        return;
+                    }
+                    const subLi = document.createElement('li');
+                    const subA = document.createElement('a');
+                    subA.className = 'toc-simple-link is-sub';
+                    subA.href = '#' + art.id;
+                    subA.textContent = subTitle;
+                    subLi.appendChild(subA);
+                    list.appendChild(subLi);
+                    linksMap.set(art.id, subA);
+                    itemRecords.push({ li: subLi, text: subTitle.toLowerCase() });
+                });
+            });
+
+            if (!itemRecords.length) {
+                return false;
+            }
+
+            filterInput.addEventListener('input', function () {
+                const q = filterInput.value.trim().toLowerCase();
+                itemRecords.forEach(function (rec) {
+                    rec.li.classList.toggle('is-hidden', Boolean(q && rec.text.indexOf(q) === -1));
+                });
+            });
+
+            /* Scroll spy for auto-generated TOC */
+            if ('IntersectionObserver' in window && linksMap.size > 0) {
+                let activeLink = null;
+                const observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+                        const matched = linksMap.get(entry.target.id);
+                        if (matched) {
+                            if (activeLink) {
+                                activeLink.classList.remove('toc-current');
+                                activeLink.removeAttribute('aria-current');
+                            }
+                            matched.classList.add('toc-current');
+                            matched.setAttribute('aria-current', 'location');
+                            activeLink = matched;
+                        }
+                    });
+                }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 });
+
+                linksMap.forEach(function (_link, id) {
+                    const el = document.getElementById(id);
+                    if (el) {
+                        observer.observe(el);
+                    }
+                });
+            }
+
+            tocEl.appendChild(toolbar);
+            tocEl.appendChild(list);
+            dockBody.appendChild(tocEl);
+        }
+
+        aside.appendChild(dockHeader);
+        aside.appendChild(dockBody);
+        shell.appendChild(aside);
+
+        /* Right-edge pinned toggle button with LEFT-pointing arrow */
+        const edgeBtn = document.createElement('button');
+        edgeBtn.type = 'button';
+        edgeBtn.className = 'toc-dock-edge-btn';
+        edgeBtn.setAttribute('aria-label', 'Open Table of Contents');
+        edgeBtn.setAttribute('aria-controls', 'toc-dock');
+        edgeBtn.title = 'Open Table of Contents';
+        edgeBtn.innerHTML =
+            '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' +
+                '<polyline points="15 18 9 12 15 6"></polyline>' +
+            '</svg>' +
+            '<span>TOC</span>';
+        document.body.appendChild(edgeBtn);
+
+        const backdrop = document.createElement('div');
+        backdrop.className = 'toc-dock-backdrop';
+        backdrop.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(backdrop);
+
+        document.body.classList.add('has-toc-dock');
+
+        function setOpen(open) {
+            document.body.classList.toggle('is-toc-open', open);
+            edgeBtn.setAttribute('aria-expanded', String(open));
+            collapseBtn.setAttribute('aria-expanded', String(open));
+        }
+
+        /* Open/maximized by default on desktop (>= 1024px) for 3/4 + 1/4 split view */
+        setOpen(window.innerWidth >= 1024);
+
+        edgeBtn.addEventListener('click', function () {
+            setOpen(true);
+        });
+
+        collapseBtn.addEventListener('click', function () {
+            setOpen(false);
+        });
+
+        backdrop.addEventListener('click', function () {
+            setOpen(false);
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && window.innerWidth < 1024 && document.body.classList.contains('is-toc-open')) {
+                setOpen(false);
+            }
+        });
+
+        /* Smooth jump & auto-close on mobile/tablet when clicking a TOC link */
+        tocEl.addEventListener('click', function (event) {
+            const link = event.target.closest('a[href^="#"]');
+            if (!link) {
+                return;
+            }
+            const raw = link.getAttribute('href') || '';
+            const tid = decodeURIComponent(raw.slice(1));
+            if (hasBuiltSimpleToc && tid && document.getElementById(tid)) {
+                event.preventDefault();
+                scrollToTargetId(tid, { pushHistory: true });
+            }
+            if (window.innerWidth < 1024) {
+                setOpen(false);
+            }
+        });
+
+        return !hasBuiltSimpleToc;
     }
 
     function initGlobalSearch() {
@@ -4410,13 +4767,16 @@
     syncStickyHeaderHeight();
     initHeroLanguageCycle();
     initGlobalMenu();
+    const hasRichToc = initTocDock();
+    if (hasRichToc) {
+        initCourseToc();
+    }
     initGlobalSearch();
-    initCourseToc();
     initCodePlaygrounds();
     initSyntaxReferences();
-    initYouTubePlayers();
+    const backToVideo = createBackToVideoController();
+    initYouTubePlayers(backToVideo);
     initHardwareLightboxes();
-    initBackToTop();
     initNumberConversionLabs();
 
     /* Ensure TOC details are closed on load */
