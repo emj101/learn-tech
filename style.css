@@ -2008,6 +2008,8 @@ main a:active,
     min-width: 0;
     max-width: 100%;
     overflow-wrap: anywhere;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 280px;
 }
 
 .question-theory pre,
@@ -4939,54 +4941,45 @@ html[data-theme="dark"] .conv-error {
     display: none;
 }
 
-/* Desktop split layout: ~3/4 course content + ~1/4 right-side sticky TOC */
+/* Desktop split layout: ~3/4 course content + ~1/4 fixed right-side TOC (ZERO DOM re-parenting reflow) */
 @media (min-width: 1024px) {
-    body.has-toc-dock .course-shell {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        align-items: start;
-        gap: 1.25rem;
-        width: 100%;
-        max-width: 1480px;
-        margin: 0 auto;
-        padding: 0 1.25rem;
+    /* Reserve right-side TOC column immediately on paint for zero layout shift on course pages */
+    body:not([data-page-theme="hub"]):not(.is-toc-collapsed) > main {
+        width: auto;
+        max-width: min(1040px, calc(100% - var(--toc-dock-w) - 2.75rem));
+        margin-left: max(1.25rem, calc((100% - var(--toc-dock-w) - 1040px - 2.75rem) / 2));
+        margin-right: calc(var(--toc-dock-w) + 1.5rem);
     }
 
-    body.has-toc-dock.is-toc-open .course-shell {
-        grid-template-columns: minmax(0, 1fr) var(--toc-dock-w);
-    }
-
-    body.has-toc-dock .course-shell > main {
-        max-width: 1020px;
-        width: 100%;
-        margin: 0 auto;
-        padding: 1.25rem 0 2rem;
-    }
-
-    body.has-toc-dock.is-toc-open .course-shell > main {
-        max-width: 100%;
-        margin: 0;
+    body.is-toc-collapsed > main {
+        max-width: 1040px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     body.has-toc-dock.is-toc-open .toc-dock {
         display: flex;
         flex-direction: column;
-        position: sticky;
+        position: fixed;
         top: calc(var(--site-header-h, 58px) + var(--sub-nav-h, 41px) + 0.85rem);
+        right: 1rem;
         max-height: calc(100dvh - var(--site-header-h, 58px) - var(--sub-nav-h, 41px) - 1.7rem);
-        margin-top: 1.25rem;
+        width: var(--toc-dock-w);
         background-color: var(--card-bg);
         border: 1px solid var(--border-color);
         border-radius: 14px;
         box-shadow: var(--shadow-main);
         overflow: hidden;
         z-index: 40;
+        transform: translate3d(0, 0, 0);
+        opacity: 1;
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     body.has-toc-dock.is-toc-open .toc-dock-edge-btn {
         opacity: 0;
         pointer-events: none;
-        transform: translate(100%, -50%);
+        transform: translate3d(100%, -50%, 0);
     }
 }
 
@@ -5014,8 +5007,7 @@ html[data-theme="dark"] .conv-error {
         display: block;
         position: fixed;
         inset: 0;
-        background-color: rgba(11, 19, 43, 0.5);
-        backdrop-filter: blur(2px);
+        background-color: rgba(11, 19, 43, 0.52);
         z-index: 155;
     }
 
@@ -5362,5 +5354,153 @@ html[data-theme="dark"] .back-to-video-btn:focus-visible {
     .toc-dock-edge-btn {
         min-width: 36px;
         padding: 0.6rem 0.34rem;
+    }
+}
+
+/* ==========================================================================
+   STUDY CONTENT EMPHASIS SYSTEM (.study-term)
+   ========================================================================== */
+.study-term {
+    text-decoration-line: underline;
+    text-decoration-style: solid;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-skip-ink: auto;
+    text-decoration-color: color-mix(in srgb, var(--page-accent) 62%, transparent);
+    cursor: text;
+}
+
+strong .study-term,
+.study-term strong {
+    font-weight: 700;
+}
+
+.question-theory p strong,
+.question-theory li strong,
+.main-theory > p strong,
+.main-theory > ul > li strong,
+.main-theory > ol > li strong,
+main > section > p strong,
+main > section > ul > li strong,
+main > section > ol > li strong {
+    color: var(--primary-dark);
+}
+
+.question-theory p em,
+.question-theory li em,
+.main-theory > p em,
+.main-theory > ul > li em,
+.main-theory > ol > li em,
+main > section > p em,
+main > section > ul > li em,
+main > section > ol > li em {
+    font-style: italic;
+}
+
+html[data-theme="dark"] .study-term {
+    text-decoration-color: color-mix(in srgb, var(--page-accent) 76%, transparent);
+}
+
+html[data-theme="dark"] .question-theory p strong,
+html[data-theme="dark"] .question-theory li strong,
+html[data-theme="dark"] .main-theory > p strong,
+html[data-theme="dark"] .main-theory > ul > li strong,
+html[data-theme="dark"] .main-theory > ol > li strong,
+html[data-theme="dark"] main > section > p strong,
+html[data-theme="dark"] main > section > ul > li strong,
+html[data-theme="dark"] main > section > ol > li strong {
+    color: #f8fafc;
+}
+
+/* ==========================================================================
+   SMOOTH FADED SLIDE PAGE TRANSITIONS (GPU-COMPOSITED, ZERO FPS DROPS)
+   ========================================================================== */
+@view-transition {
+    navigation: auto;
+}
+
+.site-header {
+    view-transition-name: g1-site-header;
+}
+
+.sub-nav-bar {
+    view-transition-name: g1-sub-nav;
+}
+
+html:not(.theme-anim-to-dark):not(.theme-anim-to-light)::view-transition-old(root) {
+    animation: g1-page-slide-out 0.18s cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html:not(.theme-anim-to-dark):not(.theme-anim-to-light)::view-transition-new(root) {
+    animation: g1-page-slide-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html::view-transition-old(g1-site-header),
+html::view-transition-new(g1-site-header),
+html::view-transition-old(g1-sub-nav),
+html::view-transition-new(g1-sub-nav) {
+    animation: none;
+}
+
+@keyframes g1-page-slide-out {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+@keyframes g1-page-slide-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+/* Lightweight GPU-only fallback entrance for smooth slide+fade on every browser */
+@keyframes g1-main-enter {
+    from {
+        opacity: 0.01;
+        transform: translate3d(0, 12px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+main {
+    animation: g1-main-enter 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+
+    html::view-transition-old(root),
+    html::view-transition-new(root),
+    main {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* Keep sticky TOC composited on its own layer for zero-lag scrolling */
+@media (min-width: 1024px) {
+    body.has-toc-dock.is-toc-open .toc-dock {
+        will-change: transform;
+        contain: layout style;
+    }
+
+    body.has-toc-dock .course-shell {
+        transition: grid-template-columns 0s;
     }
 }

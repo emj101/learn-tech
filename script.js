@@ -4193,12 +4193,7 @@
         let tocEl = existingToc;
         let hasBuiltSimpleToc = false;
 
-        /* Create two-column shell: main (3/4) + right-side sticky TOC dock (1/4) */
-        const shell = document.createElement('div');
-        shell.className = 'course-shell';
-        mainEl.parentNode.insertBefore(shell, mainEl);
-        shell.appendChild(mainEl);
-
+        /* Mount fixed right-side TOC dock directly on body (ZERO <main> re-parenting reflow!) */
         const aside = document.createElement('aside');
         aside.id = 'toc-dock';
         aside.className = 'toc-dock';
@@ -4380,7 +4375,7 @@
 
         aside.appendChild(dockHeader);
         aside.appendChild(dockBody);
-        shell.appendChild(aside);
+        document.body.appendChild(aside);
 
         /* Right-edge pinned toggle button with LEFT-pointing arrow */
         const edgeBtn = document.createElement('button');
@@ -4405,6 +4400,7 @@
 
         function setOpen(open) {
             document.body.classList.toggle('is-toc-open', open);
+            document.body.classList.toggle('is-toc-collapsed', !open);
             edgeBtn.setAttribute('aria-expanded', String(open));
             collapseBtn.setAttribute('aria-expanded', String(open));
         }
