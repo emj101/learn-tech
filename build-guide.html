@@ -30,9 +30,19 @@
 </head>
 <body data-page-theme="build">
     <header class="site-header">
-        <a href="index.html" class="brand-link">
-            <img src="images/logo.png" alt="IndevPhase Logo" />
-        </a>
+        <div class="header-brand-group">
+            <a href="index.html" class="brand-link">
+                <img src="images/logo.png" alt="IndevPhase Logo" />
+            </a>
+
+            <button type="button" class="header-search-btn" popovertarget="global-search" aria-label="Search courses and topics" title="Search courses and topics (Ctrl+K)">
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span class="header-search-label">Search</span>
+            </button>
+        </div>
 
         <div class="header-controls">
             <button type="button" class="icon-btn theme-toggle-btn" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
@@ -58,6 +68,20 @@
             </button>
         </div>
     </header>
+
+    <nav class="sub-nav-bar" aria-label="Primary course navigation">
+        <ul class="sub-nav-list">
+            <li><a href="index.html" class="sub-nav-link">Home</a></li>
+            <li><a href="webrespo.html" class="sub-nav-link">Web Response</a></li>
+            <li><a href="webrespo.html#html-curriculum" class="sub-nav-link">HTML</a></li>
+            <li><a href="webrespo.html#css-curriculum" class="sub-nav-link">CSS</a></li>
+            <li><a href="webreview.html" class="sub-nav-link">Web Review</a></li>
+            <li><a href="database.html" class="sub-nav-link">Databases</a></li>
+            <li><a href="computer-hardware-guide.html" class="sub-nav-link">Hardware</a></li>
+            <li><a href="build-guide.html" class="sub-nav-link" aria-current="page">PC Build</a></li>
+            <li><a href="conversions.html" class="sub-nav-link">Conversions</a></li>
+        </ul>
+    </nav>
 
     <nav id="global-menu" class="global-menu-drawer" popover aria-label="Website global navigation">
         <div class="global-menu-header">

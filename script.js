@@ -166,7 +166,11 @@
 
         const header = document.querySelector('.site-header');
         const headerHeight = header ? header.getBoundingClientRect().height : 0;
-        const offset = Math.round(headerHeight) + 16;
+        const subNav = document.querySelector('.sub-nav-bar');
+        const subNavHeight = (subNav && window.getComputedStyle(subNav).position === 'sticky')
+            ? subNav.getBoundingClientRect().height
+            : 0;
+        const offset = Math.round(headerHeight + subNavHeight) + 16;
         const targetTop = Math.max(0, window.scrollY + targetEl.getBoundingClientRect().top - offset);
         const distance = Math.abs(targetTop - window.scrollY);
         const instant = Boolean((options && options.instant) || prefersReducedMotion || distance > 3500);
@@ -4067,10 +4071,346 @@
         });
     }
 
+    /* ----------------------------------------------------------------------
+       10. STICKY HEADER HEIGHT SYNC & GLOBAL SEARCH POPOVER
+       ---------------------------------------------------------------------- */
+    function syncStickyHeaderHeight() {
+        const header = document.querySelector('.site-header');
+        if (!header) {
+            return;
+        }
+        const update = function () {
+            const h = Math.round(header.getBoundingClientRect().height);
+            if (h > 0) {
+                document.documentElement.style.setProperty('--site-header-h', h + 'px');
+            }
+        };
+        update();
+        if (typeof ResizeObserver === 'function') {
+            const ro = new ResizeObserver(update);
+            ro.observe(header);
+        }
+        window.addEventListener('resize', update, { passive: true });
+    }
+
+    function initGlobalSearch() {
+        const searchBtn = document.querySelector('.header-search-btn[popovertarget="global-search"]');
+        if (!searchBtn) {
+            return;
+        }
+
+        let dialog = document.getElementById('global-search');
+        if (!dialog) {
+            dialog = document.createElement('div');
+            dialog.id = 'global-search';
+            dialog.className = 'global-search-popover';
+            dialog.setAttribute('popover', '');
+            dialog.setAttribute('role', 'dialog');
+            dialog.setAttribute('aria-label', 'Search IndevPhase');
+            dialog.innerHTML =
+                '<div class="global-search-header">' +
+                    '<svg class="global-search-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<circle cx="11" cy="11" r="8"></circle>' +
+                        '<line x1="21" y1="21" x2="16.65" y2="16.65"></line>' +
+                    '</svg>' +
+                    '<input type="search" class="global-search-input" placeholder="Search courses, HTML, CSS, SQL, hardware, binary..." autocomplete="off" spellcheck="false" aria-label="Search courses and topics" />' +
+                    '<button type="button" class="close-btn" popovertarget="global-search" popovertargetaction="hide" aria-label="Close search">&times;</button>' +
+                '</div>' +
+                '<ul class="global-search-results" role="listbox" aria-label="Search results"></ul>' +
+                '<div class="global-search-footer">' +
+                    '<span><kbd class="global-search-kbd">↑</kbd> <kbd class="global-search-kbd">↓</kbd> navigate · <kbd class="global-search-kbd">Enter</kbd> open</span>' +
+                    '<span><kbd class="global-search-kbd">Esc</kbd> close</span>' +
+                '</div>';
+            document.body.appendChild(dialog);
+        }
+
+        const input = dialog.querySelector('.global-search-input');
+        const resultsList = dialog.querySelector('.global-search-results');
+        if (!input || !resultsList) {
+            return;
+        }
+
+        const currentPath = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+
+        const siteIndex = [
+            { title: 'Home — IndevPhase Learning Hub', meta: 'Overview of all self-paced courses & guides', href: 'index.html', group: 'Pages', keywords: 'home index courses guides start' },
+            { title: 'Web Response Course', meta: 'Full responsive web design: HTML, CSS & live playgrounds', href: 'webrespo.html', group: 'Pages', keywords: 'web response responsive html css freecodecamp' },
+            { title: 'HTML Curriculum', meta: 'Web Response · Semantic HTML, forms, tables, media & accessibility', href: 'webrespo.html#html-curriculum', group: 'Modules', keywords: 'html tags elements semantic forms tables accessibility' },
+            { title: 'CSS Curriculum', meta: 'Web Response · Selectors, box model, flexbox, grid & animations', href: 'webrespo.html#css-curriculum', group: 'Modules', keywords: 'css styles box model flexbox grid colors units responsive' },
+            { title: 'Web Review', meta: 'HTML Review, CSS Review & Computer Basics Review', href: 'webreview.html', group: 'Pages', keywords: 'review html css computer basics summary notes' },
+            { title: 'HTML Review', meta: 'Web Review · Core HTML reference and interactive syntax', href: 'webreview.html#basic-html-review', group: 'Modules', keywords: 'html review reference cheat sheet' },
+            { title: 'CSS Review', meta: 'Web Review · CSS theory, syntax reference & playgrounds', href: 'webreview.html#css-review', group: 'Modules', keywords: 'css review reference playground flexbox grid' },
+            { title: 'Computer Basics Review', meta: 'Web Review · Essential computer & OS concepts', href: 'webreview.html#computer-basics-review', group: 'Modules', keywords: 'computer basics os hardware software files review' },
+            { title: 'Relational Databases Course', meta: 'SQL, PostgreSQL, Bash scripting, Git & Nano fundamentals', href: 'database.html', group: 'Pages', keywords: 'database sql postgresql bash git terminal nano relational' },
+            { title: 'Computer Hardware Guide', meta: 'CPU, RAM, motherboard, GPU, PSU, storage & peripherals', href: 'computer-hardware-guide.html', group: 'Pages', keywords: 'hardware cpu ram gpu motherboard storage ssd psu cooling peripherals' },
+            { title: 'PC Build Guide', meta: 'Step-by-step computer assembly, safety & first boot', href: 'build-guide.html', group: 'Pages', keywords: 'build pc assembly thermal paste cables bios boot' },
+            { title: 'Number Conversions Guide', meta: 'Binary, decimal, octal, hex & interactive column math', href: 'conversions.html', group: 'Pages', keywords: 'number conversions binary decimal octal hexadecimal arithmetic carry borrow' }
+        ];
+
+        const pageIndex = [];
+        const seenIds = new Set();
+
+        function cleanText(text) {
+            return (text || '').replace(/\s+/g, ' ').trim();
+        }
+
+        function addPageEntry(id, title, meta) {
+            if (!id || seenIds.has(id) || !document.getElementById(id)) {
+                return;
+            }
+            const cleaned = cleanText(title);
+            if (!cleaned) {
+                return;
+            }
+            seenIds.add(id);
+            pageIndex.push({
+                title: cleaned,
+                meta: meta,
+                href: '#' + id,
+                targetId: id,
+                group: 'On this page',
+                keywords: (cleaned + ' ' + id.replace(/[-_]/g, ' ')).toLowerCase()
+            });
+        }
+
+        document.querySelectorAll('#course-toc a[href^="#"]').forEach(function (link) {
+            const rawHref = link.getAttribute('href') || '';
+            const id = decodeURIComponent(rawHref.slice(1));
+            if (!id) {
+                return;
+            }
+            addPageEntry(id, link.textContent, 'Jump to section on this page');
+        });
+
+        document.querySelectorAll('main > section[id], main .question-theory[id], main article[id]').forEach(function (el) {
+            const id = el.id;
+            if (!id || seenIds.has(id)) {
+                return;
+            }
+            const heading = el.querySelector('h1, h2, h3, h4');
+            if (!heading) {
+                return;
+            }
+            addPageEntry(id, heading.textContent, 'Section on this page');
+        });
+
+        const allEntries = pageIndex.concat(siteIndex.map(function (item) {
+            const parts = item.href.split('#');
+            const targetFile = (parts[0] || '').toLowerCase();
+            const isSamePage = !targetFile || targetFile === currentPath;
+            return {
+                title: item.title,
+                meta: item.meta,
+                href: isSamePage && parts[1] ? '#' + parts[1] : item.href,
+                targetId: isSamePage && parts[1] ? parts[1] : null,
+                group: item.group,
+                keywords: (item.title + ' ' + item.meta + ' ' + item.keywords).toLowerCase()
+            };
+        }));
+
+        let selectedIndex = -1;
+        let currentMatches = [];
+
+        function updateSelection(newIndex) {
+            const items = resultsList.querySelectorAll('.global-search-item');
+            if (!items.length) {
+                selectedIndex = -1;
+                return;
+            }
+            selectedIndex = ((newIndex % items.length) + items.length) % items.length;
+            items.forEach(function (el, idx) {
+                const active = idx === selectedIndex;
+                el.classList.toggle('is-selected', active);
+                el.setAttribute('aria-selected', String(active));
+                if (active) {
+                    el.scrollIntoView({ block: 'nearest' });
+                }
+            });
+        }
+
+        function closeDialog() {
+            if (typeof dialog.hidePopover === 'function' && dialog.matches(':popover-open')) {
+                dialog.hidePopover();
+            } else {
+                dialog.classList.remove('is-open-fallback');
+            }
+        }
+
+        function openDialog() {
+            if (typeof dialog.showPopover === 'function') {
+                if (!dialog.matches(':popover-open')) {
+                    dialog.showPopover();
+                }
+            } else {
+                dialog.classList.add('is-open-fallback');
+            }
+            renderResults(input.value);
+            window.requestAnimationFrame(function () {
+                input.focus();
+                input.select();
+            });
+        }
+
+        function renderResults(rawQuery) {
+            const query = cleanText(rawQuery).toLowerCase();
+            const tokens = query ? query.split(/\s+/) : [];
+
+            let matches;
+            if (!tokens.length) {
+                const onPageSample = pageIndex.slice(0, 6);
+                const siteSample = siteIndex.slice(0, 8).map(function (item) {
+                    const parts = item.href.split('#');
+                    const targetFile = (parts[0] || '').toLowerCase();
+                    const isSamePage = !targetFile || targetFile === currentPath;
+                    return {
+                        title: item.title,
+                        meta: item.meta,
+                        href: isSamePage && parts[1] ? '#' + parts[1] : item.href,
+                        targetId: isSamePage && parts[1] ? parts[1] : null,
+                        group: item.group
+                    };
+                });
+                matches = onPageSample.concat(siteSample);
+            } else {
+                matches = [];
+                allEntries.forEach(function (entry) {
+                    const hay = entry.keywords;
+                    if (tokens.every(function (t) { return hay.indexOf(t) !== -1; })) {
+                        let score = 0;
+                        const titleLower = entry.title.toLowerCase();
+                        if (titleLower === query) score += 100;
+                        else if (titleLower.indexOf(query) === 0) score += 60;
+                        else if (titleLower.indexOf(query) !== -1) score += 35;
+                        if (entry.group === 'On this page') score += 12;
+                        if (entry.group === 'Pages') score += 15;
+                        matches.push({ entry: entry, score: score });
+                    }
+                });
+                matches.sort(function (a, b) { return b.score - a.score; });
+                matches = matches.slice(0, 30).map(function (m) { return m.entry; });
+            }
+
+            currentMatches = matches;
+            resultsList.innerHTML = '';
+
+            if (!matches.length) {
+                const empty = document.createElement('li');
+                empty.className = 'global-search-empty';
+                empty.textContent = 'No matching courses or topics found for "' + cleanText(rawQuery) + '".';
+                resultsList.appendChild(empty);
+                selectedIndex = -1;
+                return;
+            }
+
+            let lastGroup = '';
+            matches.forEach(function (item, idx) {
+                if (item.group !== lastGroup) {
+                    lastGroup = item.group;
+                    const groupLi = document.createElement('li');
+                    groupLi.className = 'global-search-group-label';
+                    groupLi.setAttribute('role', 'presentation');
+                    groupLi.textContent = lastGroup;
+                    resultsList.appendChild(groupLi);
+                }
+
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.className = 'global-search-item';
+                a.href = item.href;
+                a.setAttribute('role', 'option');
+                a.setAttribute('aria-selected', 'false');
+                if (item.targetId) {
+                    a.dataset.targetId = item.targetId;
+                }
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'global-search-item-title';
+                titleSpan.textContent = item.title;
+
+                const metaSpan = document.createElement('span');
+                metaSpan.className = 'global-search-item-meta';
+                metaSpan.textContent = item.meta;
+
+                a.appendChild(titleSpan);
+                a.appendChild(metaSpan);
+                a.addEventListener('click', function (event) {
+                    const tid = a.dataset.targetId;
+                    if (tid && document.getElementById(tid)) {
+                        event.preventDefault();
+                        closeDialog();
+                        window.requestAnimationFrame(function () {
+                            scrollToTargetId(tid, { pushHistory: true });
+                        });
+                    } else {
+                        closeDialog();
+                    }
+                });
+                a.addEventListener('mouseenter', function () {
+                    updateSelection(idx);
+                });
+
+                li.appendChild(a);
+                resultsList.appendChild(li);
+            });
+
+            updateSelection(0);
+        }
+
+        input.addEventListener('input', function () {
+            renderResults(input.value);
+        });
+
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                updateSelection(selectedIndex + 1);
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                updateSelection(selectedIndex - 1);
+            } else if (event.key === 'Enter' && selectedIndex >= 0 && currentMatches[selectedIndex]) {
+                event.preventDefault();
+                const links = resultsList.querySelectorAll('.global-search-item');
+                if (links[selectedIndex]) {
+                    links[selectedIndex].click();
+                }
+            } else if (event.key === 'Escape') {
+                closeDialog();
+            }
+        });
+
+        dialog.addEventListener('toggle', function (event) {
+            const isOpen = event.newState === 'open';
+            searchBtn.setAttribute('aria-expanded', String(isOpen));
+            if (isOpen) {
+                renderResults(input.value);
+                window.requestAnimationFrame(function () {
+                    input.focus();
+                    input.select();
+                });
+            }
+        });
+
+        searchBtn.setAttribute('aria-expanded', 'false');
+
+        document.addEventListener('keydown', function (event) {
+            const isCtrlK = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k';
+            const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+            const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable);
+            const isSlash = event.key === '/' && !isTyping && !event.ctrlKey && !event.metaKey && !event.altKey;
+
+            if (isCtrlK || isSlash) {
+                event.preventDefault();
+                openDialog();
+            }
+        });
+    }
+
     /* Initialize all enhancements */
     initThemeToggle();
+    syncStickyHeaderHeight();
     initHeroLanguageCycle();
     initGlobalMenu();
+    initGlobalSearch();
     initCourseToc();
     initCodePlaygrounds();
     initSyntaxReferences();
