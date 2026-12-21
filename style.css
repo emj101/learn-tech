@@ -2106,7 +2106,8 @@ code {
     background-color: var(--secondary-dark);
 }
 
-.static-code-panel pre {
+.static-code-panel pre,
+.static-output-panel pre {
     margin: 0;
     padding: 1rem;
     overflow-x: auto;
@@ -2115,11 +2116,12 @@ code {
     line-height: 1.55;
 }
 
-.static-code-panel pre code {
+.static-code-panel pre code,
+.static-output-panel pre code {
     background-color: transparent;
     padding: 0;
     font-size: 0.9rem;
-    color: #0f172a;
+    color: inherit;
     white-space: pre;
 }
 
@@ -4146,7 +4148,8 @@ html[data-theme="dark"] .playground-editor-shell,
 html[data-theme="dark"] .playground-code-stage,
 html[data-theme="dark"] .code-ref-body,
 html[data-theme="dark"] .static-code-panel pre,
-html[data-theme="dark"] .static-code-panel.is-syntax-ref pre {
+html[data-theme="dark"] .static-code-panel.is-syntax-ref pre,
+html[data-theme="dark"] .static-output-panel pre {
     background-color: #131822;
     border-color: var(--border-color);
 }
@@ -4165,7 +4168,8 @@ html[data-theme="dark"] .playground-highlight,
 html[data-theme="dark"] .playground-highlight code,
 html[data-theme="dark"] .playground-textarea.no-highlight,
 html[data-theme="dark"] .static-code-panel pre code,
-html[data-theme="dark"] .static-code-panel.is-syntax-ref pre code {
+html[data-theme="dark"] .static-code-panel.is-syntax-ref pre code,
+html[data-theme="dark"] .static-output-panel pre code {
     color: #e6ecf5;
     background-color: transparent;
     border: none;

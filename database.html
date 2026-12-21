@@ -75,7 +75,7 @@
                     A structured freeCodeCamp-based Relational Databases curriculum organized into <strong>6 categories</strong> covering <strong>Code Editors</strong>, <strong>Bash Fundamentals</strong>, <strong>SQL &amp; PostgreSQL</strong>, <strong>Bash Scripting</strong>, <strong>SQL &amp; Bash</strong>, and <strong>Git</strong> across 39 lessons.
                 </p>
                 <p>
-                    Expand any category in the Table of Contents panel on the right to filter and jump straight to a specific lesson or syntax reference.
+                    Includes the Relational Databases Review (47 sections). Expand any category in the Table of Contents panel on the right to filter and jump straight to a specific lesson, review topic, or syntax reference.
                 </p>
             </div>
 
@@ -256,6 +256,175 @@
                                                         <li><a href="#db-git-branching-strategy">What Are Some Best Practices for Developing a Git Branching Strategy?</a></li>
                                                         <li><a href="#db-merge-conflicts">What Are Merge Conflicts, and How Can You Resolve Them?</a></li>
                                                         <li><a href="#db-ci-cd-github-actions">What Is CI/CD, and How Does CI Work with GitHub Actions?</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+
+                        <li class="toc-main-item">
+                            <button type="button" class="toc-toggle-btn toc-main-toggle" aria-expanded="false" aria-controls="toc-panel-database-review">
+                                <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-database" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 3C7.03 3 3.5 4.46 3.5 6.25V8.6C3.5 10.39 7.03 11.85 12 11.85C16.97 11.85 20.5 10.39 20.5 8.6V6.25C20.5 4.46 16.97 3 12 3Z" /><path d="M3.5 10.75V13.6C3.5 15.39 7.03 16.85 12 16.85C16.97 16.85 20.5 15.39 20.5 13.6V10.75C18.68 12.1 15.56 12.95 12 12.95C8.44 12.95 5.32 12.1 3.5 10.75Z" /><path d="M3.5 15.75V18.6C3.5 20.39 7.03 21.85 12 21.85C16.97 21.85 20.5 20.39 20.5 18.6V15.75C18.68 17.1 15.56 17.95 12 17.95C8.44 17.95 5.32 17.1 3.5 15.75Z" /></svg> RELATIONAL DATABASES REVIEW</span>
+                                <span class="toc-toggle-meta">
+                                    <span class="toc-count-badge">6 CATEGORIES</span>
+                                    <span class="toc-chevron" aria-hidden="true"></span>
+                                </span>
+                            </button>
+                            <div id="toc-panel-database-review" class="toc-level-panel" hidden>
+                                <a href="#relational-databases-review" class="toc-part-jump">Go to Relational Databases Review</a>
+                                <ul class="toc-category-list">
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-terminal">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><polyline points="7 10 10.5 13 7 16" /><line x1="12" y1="16" x2="17" y2="16" /></svg> 1. Terminal &amp; Bash Basics</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">4 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-terminal" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-terminal-shell-cli">Terminal, Shell, and Command Line Basics</a></li>
+                                                        <li><a href="#rdb-cli-shortcuts">Command Line Shortcuts</a></li>
+                                                        <li><a href="#rdb-bash-basics">Bash Basics</a></li>
+                                                        <li><a href="#rdb-command-options-flags">Command Options and Flags</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-sql-tables">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5" /><path d="M4.5 5.5v13c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5v-13" /><path d="M4.5 12c0 1.38 3.36 2.5 7.5 2.5s7.5-1.12 7.5-2.5" /></svg> 2. SQL, Tables &amp; Data Types</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">7 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-sql-tables" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-introduction">Introduction to Relational Databases</a></li>
+                                                        <li><a href="#rdb-key-concepts">Key Concepts</a></li>
+                                                        <li><a href="#rdb-sql-basics">SQL Basics</a></li>
+                                                        <li><a href="#rdb-table-operations">Table Operations</a></li>
+                                                        <li><a href="#rdb-constraints-data-integrity">Constraints &amp;amp; Data Integrity</a></li>
+                                                        <li><a href="#rdb-crud">Data Manipulation (CRUD)</a></li>
+                                                        <li><a href="#rdb-data-types">Data Types</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-joins-rdbms">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3" /><circle cx="18" cy="6" r="3" /><circle cx="18" cy="18" r="3" /><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4" /></svg> 3. Relationships, Joins &amp; RDBMS</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">6 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-joins-rdbms" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-database-relationships">Database Relationships</a></li>
+                                                        <li><a href="#rdb-advanced-sql-joins">Advanced SQL (Joins)</a></li>
+                                                        <li><a href="#rdb-postgresql-commands">PostgreSQL Specific Commands</a></li>
+                                                        <li><a href="#rdb-relational-vs-non-relational">Relational vs Non-Relational</a></li>
+                                                        <li><a href="#rdb-popular-rdbms">Popular RDBMS Systems</a></li>
+                                                        <li><a href="#rdb-best-practices">Best Practices</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-bash-script">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><polyline points="9 13 11.5 15.5 9 18" /><line x1="13" y1="18" x2="16" y2="18" /></svg> 4. Bash Scripting &amp; Flow</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">11 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-bash-script" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-bash-scripting-basics">Bash Scripting Basics</a></li>
+                                                        <li><a href="#rdb-double-parentheses">Double Parentheses Expressions (( ))</a></li>
+                                                        <li><a href="#rdb-control-flow-conditionals">Control Flow and Conditionals</a></li>
+                                                        <li><a href="#rdb-process-control">Command Execution and Process Control</a></li>
+                                                        <li><a href="#rdb-loops">Loops</a></li>
+                                                        <li><a href="#rdb-arrays-and-functions">Arrays</a></li>
+                                                        <li><a href="#rdb-random-math">Random Numbers and Mathematical Operations</a></li>
+                                                        <li><a href="#rdb-environment-system-info">Environment and System Information</a></li>
+                                                        <li><a href="#rdb-file-creation">File Creation and Management</a></li>
+                                                        <li><a href="#rdb-running-bash-scripts">Creating and Running Bash Scripts</a></li>
+                                                        <li><a href="#rdb-file-permissions">File Permissions and Script Execution</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-norm-security">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="6" rx="6" ry="2" /><path d="M4 6v10c0 1.1 2.7 2 6 2" /><polyline points="14 14 17 16.5 14 19" /><line x1="18" y1="19" x2="21" y2="19" /></svg> 5. Normalization, SQL in Bash &amp; Security</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">6 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-norm-security" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-database-normalization">Database Normalization</a></li>
+                                                        <li><a href="#rdb-key-sql-concepts">Key SQL Concepts</a></li>
+                                                        <li><a href="#rdb-sql-in-bash">Running SQL Commands in Bash</a></li>
+                                                        <li><a href="#rdb-query-results-bash">Retrieving and Using SQL Query Results in Bash</a></li>
+                                                        <li><a href="#rdb-sql-injection">SQL Injection</a></li>
+                                                        <li><a href="#rdb-n-plus-1-problem">N+1 Problem</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </li>
+
+                                    <li class="toc-category-item">
+                                        <button type="button" class="toc-toggle-btn toc-cat-toggle" aria-expanded="false" aria-controls="toc-cat-db-rev-git">
+                                            <span class="toc-toggle-label"><svg class="title-logo-icon title-logo-cat" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5" /><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="12" r="2.5" /><path d="M6 8.5v7M8.2 7.2c3.5 1.8 6 2.8 7.6 3.7" /></svg> 6. Version Control, Git &amp; GitHub</span>
+                                            <span class="toc-toggle-meta">
+                                                <span class="toc-count-badge">13 TOPICS</span>
+                                                <span class="toc-chevron" aria-hidden="true"></span>
+                                            </span>
+                                        </button>
+                                        <div id="toc-cat-db-rev-git" class="toc-cat-panel" hidden>
+                                            <ul class="toc-theory-list">
+                                                <li>
+                                                    <ul class="toc-question-list">
+                                                        <li><a href="#rdb-version-control">Introduction to Version Control</a></li>
+                                                        <li><a href="#rdb-cloud-vc-providers">Cloud-Based Version Control Providers</a></li>
+                                                        <li><a href="#rdb-open-vs-closed-source">Open vs. Closed Source Software</a></li>
+                                                        <li><a href="#rdb-github">GitHub</a></li>
+                                                        <li><a href="#rdb-common-git-commands">Common Git Commands</a></li>
+                                                        <li><a href="#rdb-working-with-branches">Working with Branches</a></li>
+                                                        <li><a href="#rdb-git-file-states">Five States for a Git Tracked File</a></li>
+                                                        <li><a href="#rdb-gitignore-files">.gitignore Files</a></li>
+                                                        <li><a href="#rdb-working-with-repositories">Working with Repositories</a></li>
+                                                        <li><a href="#rdb-pull-requests">Pull Requests</a></li>
+                                                        <li><a href="#rdb-contributing">Contributing to Other Repositories</a></li>
+                                                        <li><a href="#rdb-ssh-gpg-signing">SSH Keys and Signing Commits</a></li>
+                                                        <li><a href="#rdb-assignment">Assignment</a></li>
                                                     </ul>
                                                 </li>
                                             </ul>
@@ -2021,6 +2190,2041 @@ jobs:
                     </section>
                 </article>
             </section>
+
+        <!-- ================================================================
+             MAIN PART 3: RELATIONAL DATABASES REVIEW
+             Source: Relational Databases Review | Learn | freeCodeCamp.org
+             ================================================================ -->
+        <section id="relational-databases-review" class="card-section">
+            <h2><svg class="title-logo-icon title-logo-database" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><ellipse cx="12" cy="5.5" rx="8" ry="3.2" /><path d="M4 8.2v3.3c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2V8.2c-1.74 1.32-4.66 2-8 2s-6.26-.68-8-2Z" /><path d="M4 14v3.3c0 1.77 3.58 3.2 8 3.2s8-1.43 8-3.2V14c-1.74 1.32-4.66 2-8 2s-6.26-.68-8-2Z" /></svg> RELATIONAL DATABASES REVIEW</h2>
+
+            <article id="rdb-review-article" class="main-theory">
+                <h3>Relational Databases Review</h3>
+
+                <!-- Terminal, Shell, and Command Line Basics -->
+                <section id="rdb-terminal-shell-cli" class="question-theory">
+                    <h4>Terminal, Shell, and Command Line Basics</h4>
+                    <ul>
+                        <li><strong class="study-term">Command line</strong>: A text interface where users type commands.</li>
+                        <li><strong class="study-term">Terminal</strong>: The application that provides access to the command line.</li>
+                        <li><strong>Terminal emulator</strong>: Adds extra features to a terminal.</li>
+                        <li><strong class="study-term">Shell</strong>: Interprets the commands entered into the terminal (e.g., Bash).</li>
+                        <li><strong>PowerShell / Command Prompt / Microsoft Terminal</strong>: Options for accessing the command line on Windows.</li>
+                        <li><strong>Terminal (macOS)</strong>: Built-in option on macOS, with third-party alternatives like iTerm or Ghostty.</li>
+                        <li><strong>Terminal (Linux)</strong>: Options vary by distribution, with many third-party emulators like kitty.</li>
+                        <li><strong>Terminology</strong>: Though &quot;terminal,&quot; &quot;shell,&quot; and &quot;command line&quot; are often used interchangeably, they have specific meanings.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; BASH / SHELL CHECK</div>
+                        <pre><code>echo "$SHELL"
+bash --version
+pwd</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Command Line Shortcuts -->
+                <section id="rdb-cli-shortcuts" class="question-theory">
+                    <h4>Command Line Shortcuts</h4>
+                    <ul>
+                        <li><code>Up Arrow</code>/<code>Down Arrow</code>: Cycle through previous/next commands in history.</li>
+                        <li><code>Tab</code>: Autocomplete commands.</li>
+                        <li><code>Control</code> + <code>L</code> (Linux/macOS) or typing <code>cls</code> (Windows): Clear the terminal screen.</li>
+                        <li><code>Control</code> + <code>C</code>: Interrupt a running command (also used for copying in PowerShell if text is selected).</li>
+                        <li><code>Control</code> + <code>Z</code> (Linux/macOS only): Suspend a task to the background; use <code>fg</code> to resume it.</li>
+                        <li><code>!!</code>: Instantly rerun the last executed command.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Bash Basics -->
+                <section id="rdb-bash-basics" class="question-theory">
+                    <h4>Bash Basics</h4>
+                    <ul>
+                        <li><strong class="study-term">Bash</strong> (Bourne Again Shell): Widely used Unix-like shell.</li>
+                    </ul>
+                    <p>Key commands:</p>
+                    <ul>
+                        <li><code>pwd</code>: Show the current directory.</li>
+                        <li><code>cd</code>: Change directories.
+                            <ul>
+                                <li><code>..</code> refers to the parent directory (one level up).</li>
+                                <li><code>.</code> refers to the current directory.</li>
+                            </ul>
+                        </li>
+                        <li><code>ls</code>: List files and folders.
+                            <ul>
+                                <li><code>-a</code>: Show all files, including hidden files.</li>
+                                <li><code>-l</code>: Show detailed information about files.</li>
+                            </ul>
+                        </li>
+                        <li><code>less</code>: View file contents one page at a time with navigation options, including scrolling backward and searching.</li>
+                        <li><code>more</code>: Display file contents one screen at a time, with limited backward scrolling and basic navigation.</li>
+                        <li><code>cat</code>: Show the entire file content at once without scrolling or navigation, useful for smaller files.</li>
+                        <li><code>mkdir</code>: Create a new directory.</li>
+                        <li><code>rmdir</code>: Remove an empty directory.</li>
+                        <li><code>touch</code>: Create a new file.</li>
+                        <li><code>mv</code>: Move or rename files.
+                            <ul>
+                                <li>Rename: <code>mv oldname.txt newname.txt</code></li>
+                                <li>Move: <code>mv filename.txt /path/to/target/</code></li>
+                            </ul>
+                        </li>
+                        <li><code>cp</code>: Copy files.
+                            <ul>
+                                <li><code>-r</code>: Recursively copy directories and their contents.</li>
+                            </ul>
+                        </li>
+                        <li><code>rm</code>: Delete files.
+                            <ul>
+                                <li><code>-r</code>: Recursively delete directories and their contents.</li>
+                            </ul>
+                        </li>
+                        <li><code>echo</code>: Display a line of text or a variable's value.</li>
+                        <li><code>-name</code>: Search for files by name pattern (e.g., <code>find . -name "*.txt"</code>).</li>
+                        <li>Use <code>man</code> followed by a command (e.g., <code>man ls</code>) to access detailed manual/help pages.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; BASH COMMANDS</div>
+                        <pre><code>mkdir practice_dir
+cd practice_dir
+touch notes.txt
+ls -la
+mv notes.txt study_notes.txt
+echo "Hello from Bash" &gt; study_notes.txt
+cat study_notes.txt
+find . -name "*.txt"</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Command Options and Flags -->
+                <section id="rdb-command-options-flags" class="question-theory">
+                    <h4>Command Options and Flags</h4>
+                    <ul>
+                        <li><strong>Options or flags</strong>: modify a command's behavior and are usually prefixed with hyphens:
+                            <ul>
+                                <li>Long form (two hyphens):
+                                    <ul>
+                                        <li>Example: <code>--help</code>, <code>--version</code></li>
+                                        <li>Values are attached using an equals sign, e.g., <code>--width=50</code></li>
+                                    </ul>
+                                </li>
+                                <li>Short form (one hyphen):
+                                    <ul>
+                                        <li>Example: <code>-a</code>, <code>-l</code></li>
+                                        <li>Values are passed with a space, e.g., <code>-w 50</code></li>
+                                        <li>Multiple short options can be chained together, e.g., <code>ls -alh</code></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li><code>--help</code>: You can always use a command with this flag to understand the available options for any command.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Introduction to Relational Databases -->
+                <section id="rdb-introduction" class="question-theory">
+                    <h4>Introduction to Relational Databases</h4>
+                    <ul>
+                        <li><strong class="study-term">Relational Databases</strong>: Organize data into related tables made of rows and columns. Each row represents a record, and each column represents an attribute of the data.</li>
+                        <li><strong>Advantages of Relational Databases</strong>: Scalable, widely applicable across domains (e.g., healthcare, business, gaming), and structured to maintain reliable data.</li>
+                        <li><strong>Common Use Cases</strong>: Web development, inventory systems, e-commerce, healthcare, and enterprise applications.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Key Concepts -->
+                <section id="rdb-key-concepts" class="question-theory">
+                    <h4>Key Concepts</h4>
+                    <ul>
+                        <li><strong class="study-term">Schema</strong>: A relational database requires a schema that defines its structure&mdash;tables, columns, data types, constraints, and relationships.</li>
+                        <li><strong class="study-term">Primary Keys</strong>: Unique identifiers for each row in a table. They are essential for data integrity and are used to relate records between tables via foreign keys.</li>
+                        <li><strong>Foreign Keys</strong>: References to primary keys in another table, used to link related data across tables.</li>
+                        <li><strong>Relationships</strong>: By connecting tables through primary and foreign keys, you can structure normalized data and perform meaningful queries.</li>
+                        <li><strong>Entity Relationship Diagrams (ERDs)</strong>: Visualize how entities (tables) relate to each other in a database schema.</li>
+                        <li><strong>Data Integrity</strong>: Enforced using keys and data types. Ensures consistency and accuracy of stored data.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL SCHEMA &amp; KEYS</div>
+                        <pre><code>CREATE TABLE customers (
+    customer_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE orders (
+    order_id SERIAL PRIMARY KEY,
+    customer_id INT NOT NULL REFERENCES customers(customer_id),
+    order_date DATE NOT NULL
+);</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- SQL Basics -->
+                <section id="rdb-sql-basics" class="question-theory">
+                    <h4>SQL Basics</h4>
+                    <ul>
+                        <li><strong class="study-term">Queries</strong>: Requests to retrieve specific data from the database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; BASIC QUERY WITH WHERE</div>
+                        <pre><code>SELECT * FROM dogs WHERE age &lt; 3;</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>WHERE clause</strong>: Filter results based on conditions. Use comparison operators like <code>&lt;</code>, <code>=</code>, <code>&gt;</code>, etc.</li>
+                        <li><strong>Select with ORDER BY</strong>: Retrieve and sort results based on a column.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; SELECT WITH ORDER BY</div>
+                        <pre><code>SELECT columns FROM table_name ORDER BY column_name;</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Table Operations -->
+                <section id="rdb-table-operations" class="question-theory">
+                    <h4>Table Operations</h4>
+                    <ul>
+                        <li><code>CREATE TABLE</code> Statement: This statement is used to <strong class="study-term">create a new table</strong> in a database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; CREATE TABLE</div>
+                        <pre><code>CREATE TABLE first_table();</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE ADD COLUMN</code> Statement: This statement is used to add a column to an existing table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DROP COLUMN</div>
+                        <pre><code>ALTER TABLE table_name DROP COLUMN column_name;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE RENAME COLUMN</code> Statement: This statement is used to rename a column in a table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; RENAME COLUMN</div>
+                        <pre><code>ALTER TABLE table_name RENAME COLUMN column_name TO new_name;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>DROP TABLE</code> Statement: This statement is used to drop an entire table from the database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DROP TABLE</div>
+                        <pre><code>DROP TABLE table_name;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER DATABASE RENAME</code> Statement: This statement is used to rename a database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ALTER DATABASE RENAME</div>
+                        <pre><code>ALTER DATABASE database_name RENAME TO new_database_name;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>DROP DATABASE</code> Statement: This statement is used to drop an entire database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DROP DATABASE</div>
+                        <pre><code>DROP DATABASE database_name;</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Constraints & Data Integrity -->
+                <section id="rdb-constraints-data-integrity" class="question-theory">
+                    <h4>Constraints &amp; Data Integrity</h4>
+                    <ul>
+                        <li><code>ALTER TABLE ADD COLUMN</code> with Constraint: This statement is used to add a column with a constraint to an existing table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ADD COLUMN WITH CONSTRAINT</div>
+                        <pre><code>ALTER TABLE table_name ADD COLUMN column_name DATATYPE CONSTRAINT;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>NOT NULL</code> Constraint: This constraint ensures that a column cannot have NULL values.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; NOT NULL CONSTRAINT</div>
+                        <pre><code>column_name VARCHAR(50) NOT NULL</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE ADD PRIMARY KEY</code> Statement: This statement is used to add a primary key constraint to a table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ADD PRIMARY KEY</div>
+                        <pre><code>ALTER TABLE table_name ADD PRIMARY KEY(column_name);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE DROP CONSTRAINT</code> Statement: This statement is used to drop a constraint from a table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DROP CONSTRAINT</div>
+                        <pre><code>ALTER TABLE table_name DROP CONSTRAINT constraint_name;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE ADD COLUMN</code> with Foreign Key: This statement is used to add a foreign key column that references another table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ADD FOREIGN KEY COLUMN</div>
+                        <pre><code>ALTER TABLE table_name ADD COLUMN column_name DATATYPE REFERENCES referenced_table_name(referenced_column_name);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE ADD UNIQUE</code> Statement: This statement is used to add a UNIQUE constraint to a column.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ADD UNIQUE</div>
+                        <pre><code>ALTER TABLE table_name ADD UNIQUE(column_name);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>ALTER TABLE ALTER COLUMN SET NOT NULL</code> Statement: This statement is used to set a NOT NULL constraint on an existing column.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; SET NOT NULL</div>
+                        <pre><code>ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>INSERT</code> Statement with NULL Values: This statement demonstrates how to insert NULL values into a table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL INSERT WITH NULL</div>
+                        <pre><code>INSERT INTO table_name (column_1, column_2)
+VALUES ('value1', NULL);</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong class="study-term">Composite Primary Key</strong>: This constraint defines a primary key that consists of multiple columns.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; COMPOSITE PRIMARY KEY</div>
+                        <pre><code>CREATE TABLE course_enrollments (
+    student_id INT,
+    course_id INT,
+    PRIMARY KEY (student_id, course_id)
+);</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Data Manipulation (CRUD) -->
+                <section id="rdb-crud" class="question-theory">
+                    <h4>Data Manipulation (CRUD)</h4>
+                    <ul>
+                        <li><code>INSERT</code> Statement: This statement is used to insert a single row into a table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; INSERT SINGLE ROW</div>
+                        <pre><code>INSERT INTO table_name(column_1, column_2) VALUES(value1, value2);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>INSERT</code> Statement with Omitted Columns: This statement shows how to insert values <em>without explicitly listing the column names</em>, relying on the default column order in the table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; INSERT WITH OMITTED COLUMNS</div>
+                        <pre><code>INSERT INTO dogs VALUES ('Gino', 3);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>INSERT</code> Statement with Multiple Rows: This statement is used to insert multiple rows into a table in a single operation.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; INSERT MULTIPLE ROWS</div>
+                        <pre><code>INSERT INTO dogs (name, age) VALUES
+('Gino', 3),
+('Nora', 2);</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>UPDATE</code> Statement: This statement is used to update existing data in a table based on a condition.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; UPDATE</div>
+                        <pre><code>UPDATE table_name SET column_name=new_value WHERE condition;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>DELETE</code> Statement: This statement is used to delete rows from a table based on a condition.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DELETE</div>
+                        <pre><code>DELETE FROM table_name WHERE condition;</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Data Types -->
+                <section id="rdb-data-types" class="question-theory">
+                    <h4>Data Types</h4>
+                    <ul>
+                        <li><code>NUMERIC</code> Data Type: This data type is used to store <strong class="study-term">precise decimal numbers</strong> with a specified precision and scale.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; NUMERIC</div>
+                        <pre><code>price NUMERIC(10, 2)</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>TEXT</code> Data Type: This data type is used to store variable-length character strings with no specific length limit.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; TEXT</div>
+                        <pre><code>column_name TEXT</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>INTEGER</code> Data Type: This data type is used to store whole numbers without decimal places.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; INTEGER</div>
+                        <pre><code>units_sold INTEGER</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>SMALLINT</code> and <code>BIGINT</code> Data Types: These are variants of INTEGER with smaller and larger ranges respectively.</li>
+                        <li><code>SERIAL</code> Data Type: This data type is used to create <strong class="study-term">auto-incrementing integer columns</strong> in PostgreSQL.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; AUTO_INCREMENT</div>
+                        <pre><code>id INT AUTO_INCREMENT</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>VARCHAR</code> Data Type: This data type is used to store variable-length character strings with a specified maximum length.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; VARCHAR</div>
+                        <pre><code>name VARCHAR(50)</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>DATE</code> Data Type: This data type is used to store date values (year, month, day).</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; DATE</div>
+                        <pre><code>event_date DATE</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>TIME</code> Data Type: This data type is used to store time values (hour, minute, second).</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; TIME</div>
+                        <pre><code>start_time TIME</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>TIMESTAMP</code> Data Type: This data type is used to store date and time values, optionally with time zone information.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; TIMESTAMP</div>
+                        <pre><code>event_timestamp TIMESTAMP
+event_timestamp TIMESTAMP WITH TIME ZONE</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>BOOLEAN</code> Data Type: This data type is used to store true/false values.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; BOOLEAN</div>
+                        <pre><code>is_active BOOLEAN</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Database Relationships -->
+                <section id="rdb-database-relationships" class="question-theory">
+                    <h4>Database Relationships</h4>
+                    <ul>
+                        <li><strong>Types of Relationships</strong>: These are the different ways tables can be related to each other in a relational database.
+                            <ul>
+                                <li>One-to-one</li>
+                                <li>One-to-many</li>
+                                <li>Many-to-one</li>
+                                <li>Many-to-many</li>
+                                <li>Self-referencing (recursive)</li>
+                            </ul>
+                        </li>
+                        <li><strong class="study-term">One-to-One Relationship</strong>: This relationship type means that each record in one table corresponds to exactly one record in another table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ONE-TO-ONE EXAMPLE</div>
+                        <pre><code>One employee is assigned exactly one vehicle.
+Tables: employees, vehicles</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong class="study-term">One-to-Many Relationship</strong>: This relationship type means that one record in a table can be associated with multiple records in another table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; ONE-TO-MANY EXAMPLE</div>
+                        <pre><code>One customer can have many orders.
+Tables: customers &rarr; orders</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Many-to-Many Relationship via Junction Table</strong>: This relationship type is implemented using a junction table that contains foreign keys from both related tables.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; JUNCTION TABLE (EXCERPT)</div>
+                        <pre><code>CREATE TABLE books_authors (
+    author_id INT REFERENCES authors(id),</code></pre>
+                    </div>
+                    <p>An employee table where each employee may report to another employee.</p>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL MANY-TO-MANY &amp; SELF-REFERENCING</div>
+                        <pre><code>CREATE TABLE books_authors (
+    author_id INT REFERENCES authors(id),
+    book_id INT REFERENCES books(id),
+    PRIMARY KEY (author_id, book_id)
+);
+
+CREATE TABLE employees (
+    employee_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    manager_id INT REFERENCES employees(employee_id)
+);</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Advanced SQL (Joins) -->
+                <section id="rdb-advanced-sql-joins" class="question-theory">
+                    <h4>Advanced SQL (Joins)</h4>
+                    <ul>
+                        <li><code>INNER JOIN</code> Statement: This join returns <em>only</em> the rows that have <strong class="study-term">matching values in both tables</strong>.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; INNER JOIN</div>
+                        <pre><code>SELECT *
+FROM products
+INNER JOIN sales ON products.product_id = sales.product_id;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>FULL OUTER JOIN</code> Statement: This join returns all rows from both tables, including unmatched rows from either table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; FULL OUTER JOIN</div>
+                        <pre><code>SELECT *
+FROM products
+FULL OUTER JOIN sales ON products.product_id = sales.product_id;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>LEFT OUTER JOIN</code> Statement: This join returns all rows from the left table and matching rows from the right table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; LEFT OUTER JOIN</div>
+                        <pre><code>SELECT *
+FROM products
+LEFT JOIN sales ON products.product_id = sales.product_id;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>RIGHT OUTER JOIN</code> Statement: This join returns all rows from the right table and matching rows from the left table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; RIGHT OUTER JOIN</div>
+                        <pre><code>SELECT *
+FROM products
+RIGHT JOIN sales ON products.product_id = sales.product_id;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>SELF JOIN</code> Statement: This join is used to join a table with itself to compare rows within the same table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; SELF JOIN</div>
+                        <pre><code>SELECT A.column_name, B.column_name
+FROM table_name A
+JOIN table_name B ON A.related_column = B.related_column;</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>CROSS JOIN</code> Statement: This join returns the <strong class="study-term">Cartesian product</strong> of two tables, combining every row from the first table with every row from the second table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; CROSS JOIN</div>
+                        <pre><code>SELECT *
+FROM table1
+CROSS JOIN table2;</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- PostgreSQL Specific Commands -->
+                <section id="rdb-postgresql-commands" class="question-theory">
+                    <h4>PostgreSQL Specific Commands</h4>
+                    <ul>
+                        <li><code>psql</code> Login Command: This command is used to log in to PostgreSQL with specific username and database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">PSQL &mdash; LOGIN</div>
+                        <pre><code>psql --username=freecodecamp --dbname=postgres</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>\l</code> Command: This command lists all databases in the PostgreSQL instance.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">PSQL / SQL &mdash; CREATE &amp; CONNECT</div>
+                        <pre><code>CREATE DATABASE database_name;
+\c database_name</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>\d</code> Command: This command lists all tables in the current database.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">PSQL &mdash; LIST TABLES</div>
+                        <pre><code>\d</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>\d table_name</code> Command: This command displays the schema/structure of a specific table.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">PSQL &mdash; DESCRIBE TABLE</div>
+                        <pre><code>\d table_name</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>\q</code> Command: This command exits the PostgreSQL client.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">PSQL &mdash; QUIT</div>
+                        <pre><code>\q</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Relational vs Non-Relational -->
+                <section id="rdb-relational-vs-non-relational" class="question-theory">
+                    <h4>Relational vs Non-Relational</h4>
+                    <ul>
+                        <li><strong class="study-term">Non-Relational (NoSQL) Databases</strong>: Store unstructured or semi-structured data. Do not require a rigid schema and are more flexible for evolving data models.</li>
+                        <li><strong>Choosing Between Relational and Non-Relational</strong>: Depends on the nature of your data and application requirements.</li>
+                        <li><strong>Relational vs Non-Relational</strong>: Choose relational for structured data and consistency; NoSQL for flexibility and fast-changing data.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Popular RDBMS Systems -->
+                <section id="rdb-popular-rdbms" class="question-theory">
+                    <h4>Popular RDBMS Systems</h4>
+                    <ul>
+                        <li><strong class="study-term">MySQL</strong>: Open-source, reliable, widely used in web development, supported by a large community.</li>
+                        <li><strong class="study-term">PostgreSQL</strong>: Open-source, advanced, extensible. Supports custom data types and server-side programming.</li>
+                        <li><strong>SQLite</strong>: Lightweight, file-based, serverless. Ideal for small applications.</li>
+                        <li><strong>Microsoft SQL Server</strong>: Proprietary, enterprise-grade database.</li>
+                        <li><strong>Oracle Database</strong>: Commercial RDBMS known for large-scale performance and scalability.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Best Practices -->
+                <section id="rdb-best-practices" class="question-theory">
+                    <h4>Best Practices</h4>
+                    <ul>
+                        <li><strong class="study-term">Naming Convention</strong>: Use <code>snake_case</code> (e.g., <code>delivery_orders</code>) for table and column names.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Bash Scripting Basics -->
+                <section id="rdb-bash-scripting-basics" class="question-theory">
+                    <h4>Bash Scripting Basics</h4>
+                    <ul>
+                        <li><strong class="study-term">Bash scripting</strong>: Writing a sequence of Bash commands in a file, which you can then execute with Bash to run the contents of the file.</li>
+                        <li><strong class="study-term">Shebang</strong>: The commented line at the beginning of a script (e.g., <code>#!/bin/bash</code>) that indicates what interpreter should be used for the script.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SHEBANG</div>
+                        <pre><code>#!/bin/bash</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable assignment</strong>: Instantiate variables using the syntax <code>variable_name=value</code>.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARRAY VARIABLE ASSIGNMENT</div>
+                        <pre><code>servers=("prod" "dev")</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable creation rules</strong>: Create variables with <code>VARIABLE_NAME=VALUE</code> syntax. No spaces are allowed around the equal sign (<code>=</code>). Use double quotes if the value contains spaces.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLE CREATION</div>
+                        <pre><code>NAME=John
+MESSAGE="Hello World"
+echo $NAME
+echo "The message is: $MESSAGE"</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable interpolation</strong>: Use <code>$variable_name</code> to access the value of a variable within strings and commands.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLE INTERPOLATION</div>
+                        <pre><code>TEXT="The next number is, "
+NUMBER=42
+echo $TEXT B:$NUMBER
+echo $TEXT I:$NUMBER
+
+echo "Pulling $server"
+rsync --archive --verbose $server:/etc/nginx/conf.d/server.conf configs/$server.conf</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable scope</strong>: Shell scripts run from top to bottom, so variables can only be used below where they are created.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLE SCOPE</div>
+                        <pre><code>NAME="Alice"
+echo $NAME</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>User input</strong>: Use <code>read</code> to accept input from users and store it in a variable.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; USER INPUT</div>
+                        <pre><code>read USERNAME
+echo "Hello $USERNAME"</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Comments</strong>: Add comments to your scripts using <code>#</code> followed by your comment text.
+                            <ul>
+                                <li>Single-line comments start with <code>#</code> and continue to the end of the line</li>
+                                <li>Comments are ignored by the shell and don't affect script execution</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SINGLE-LINE COMMENTS</div>
+                        <pre><code># This is a single-line comment
+NAME="John"  # Comment at end of line</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Multi-line comments</strong>: Comment out blocks of code using colon and quotes.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; MULTI-LINE COMMENTS</div>
+                        <pre><code>: '
+This is a multi-line comment
+Everything between the quotes is ignored
+Useful for debugging or documentation
+'</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Built-in commands and help</strong>:
+                            <ul>
+                                <li>Use <code>help</code> to see a list of built-in bash commands</li>
+                                <li>Use <code>help &lt;command&gt;</code> to get information about specific built-in commands</li>
+                                <li>Some commands (like <code>if</code>) are built-ins and don't have man pages</li>
+                                <li>Built-in commands are executed directly by the shell rather than as external programs</li>
+                                <li>Use <code>help function</code> to see information about creating functions</li>
+                            </ul>
+                        </li>
+                        <li><strong>Finding command locations</strong>: Use <code>which</code> to locate where executables are installed.
+                            <ul>
+                                <li>Shows the full path to executable files</li>
+                                <li>Useful for finding interpreter locations (like bash)</li>
+                                <li>Helps verify which version of a command will be executed</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; WHICH</div>
+                        <pre><code>which bash
+which python
+which ls</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Manual pages</strong>: Use <code>man</code> to access detailed documentation for commands.
+                            <ul>
+                                <li>Provides comprehensive information about command usage</li>
+                                <li>Shows all available options and examples</li>
+                                <li>Use <code>arrow keys</code> to navigate, <code>q</code> to quit</li>
+                                <li>Not all commands have manual pages (built-ins use <code>help</code> instead)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; MAN</div>
+                        <pre><code>man echo
+man ls
+man bash</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Help flags</strong>: Many commands support <code>--help</code> for quick help information.
+                            <ul>
+                                <li>Alternative to manual pages for quick reference</li>
+                                <li>Shows command syntax and common options</li>
+                                <li>Not all commands support this flag (some may show error)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; HELP FLAGS</div>
+                        <pre><code>ls --help
+chmod --help
+mv --help</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Echo command options</strong>: The <code>echo</code> command supports various options:
+                            <ul>
+                                <li><code>-e</code> option enables interpretation of backslash escapes</li>
+                                <li><code>\n</code> creates a new line</li>
+                                <li>Empty lines are only printed when values are enclosed in quotes</li>
+                                <li>Useful for creating formatted output and program titles</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ECHO OPTIONS</div>
+                        <pre><code>echo -e "Line 1\nLine 2"
+echo ""
+echo -e "\n~~ Program Title ~~\n"
+echo "Line 1\nLine 2"</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Script arguments</strong>: Programs can accept arguments that are accessible using <code>$</code> variables.
+                            <ul>
+                                <li><code>$*</code> prints all arguments passed to the script</li>
+                                <li><code>$@</code> prints all arguments passed to the script as separate quoted strings</li>
+                                <li><code>$&lt;number&gt;</code> accesses specific arguments by position (e.g., <code>$1</code>, <code>$2</code>, <code>$3</code>)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SCRIPT ARGUMENTS</div>
+                        <pre><code>echo $*
+echo $@</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Double bracket syntax</strong>: Use <code>[[ ]]</code> for conditional testing and pattern matching.
+                            <ul>
+                                <li>Must have spaces inside the brackets and around operators</li>
+                                <li>Returns exit status 0 (true) or 1 (false) based on the test result</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; DOUBLE BRACKET SYNTAX</div>
+                        <pre><code>[[ $variable == "value" ]]
+[[ $number -gt 10 ]]
+[[ -f filename.txt ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>String comparison operators</strong>: Compare strings using various operators within <code>[[ ]]</code>.
+                            <ul>
+                                <li><code>==</code> (equal): Tests if two strings are identical</li>
+                                <li><code>!=</code> (not equal): Tests if two strings are different</li>
+                                <li><code>&lt;</code> (lexicographically less): String comparison in alphabetical order</li>
+                                <li><code>&gt;</code> (lexicographically greater): String comparison in alphabetical order</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; STRING COMPARISON</div>
+                        <pre><code>[[ "apple" == "apple" ]]
+[[ "apple" != "orange" ]]
+[[ "apple" &lt; "banana" ]]
+[[ "zebra" &gt; "apple" ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Numeric comparison operators</strong>: Compare numbers using specific numeric operators.
+                            <ul>
+                                <li><code>-eq</code> (equal): Numeric equality comparison</li>
+                                <li><code>-ne</code> (not equal): Numeric inequality comparison</li>
+                                <li><code>-lt</code> (less than): Numeric less than comparison</li>
+                                <li><code>-le</code> (less than or equal): Numeric less than or equal comparison</li>
+                                <li><code>-gt</code> (greater than): Numeric greater than comparison</li>
+                                <li><code>-ge</code> (greater than or equal): Numeric greater than or equal comparison</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; NUMERIC COMPARISON</div>
+                        <pre><code>[[ $number -eq 5 ]]
+[[ $count -ne 0 ]]
+[[ $age -ge 18 ]]
+[[ $score -lt 100 ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Logical operators</strong>: Combine multiple conditions using logical operators.
+                            <ul>
+                                <li><code>&amp;&amp;</code> (and): Both conditions must be true</li>
+                                <li><code>||</code> (or): At least one condition must be true</li>
+                                <li><code>!</code> (not): Negates the condition (makes true false, false true)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; LOGICAL OPERATORS</div>
+                        <pre><code>[[ $age -ge 18 &amp;&amp; $age -le 65 ]]
+[[ $name == "John" || $name == "Jane" ]]
+[[ ! -f missing_file.txt ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>File test operators</strong>: Test file properties and existence.
+                            <ul>
+                                <li><code>-e file</code>: True if file exists</li>
+                                <li><code>-f file</code>: True if file exists and is a regular file</li>
+                                <li><code>-d file</code>: True if file exists and is a directory</li>
+                                <li><code>-r file</code>: True if file exists and is readable</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; FILE TEST OPERATORS</div>
+                        <pre><code>[[ -f script.sh ]]
+[[ -d /home/user ]]
+[[ -x program ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Pattern matching with <code>=~</code></strong>: Use regular expressions for advanced pattern matching.
+                            <ul>
+                                <li><code>=~</code> operator enables regex pattern matching</li>
+                                <li>Pattern should not be quoted when using regex metacharacters</li>
+                                <li>Supports full regular expression syntax</li>
+                                <li>Case-sensitive by default</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; REGEX PATTERN MATCHING</div>
+                        <pre><code>[[ "hello123" =~ [0-9]+ ]]
+[[ "email@domain.com" =~ ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]]
+[[ "filename.txt" =~ \.txt$ ]]</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable existence testing</strong>: Check if variables are set or empty.
+                            <ul>
+                                <li>Test if variable is empty: <code>[[ ! $variable ]]</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLE EXISTENCE</div>
+                        <pre><code>[[ ! $undefined_var ]]</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Double Parentheses Expressions (( )) -->
+                <section id="rdb-double-parentheses" class="question-theory">
+                    <h4>Double Parentheses Expressions <code>(( ))</code></h4>
+                    <ul>
+                        <li><strong class="study-term">Arithmetic evaluation</strong>: Use <code>(( ))</code> for mathematical calculations and numeric comparisons.
+                            <ul>
+                                <li>Evaluates arithmetic expressions using C-style syntax</li>
+                                <li>Variables don't need <code>$</code> prefix inside double parentheses</li>
+                                <li>Returns exit status 0 if result is non-zero, 1 if result is zero</li>
+                                <li>Supports all standard arithmetic operators</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARITHMETIC EVALUATION</div>
+                        <pre><code>(( result = 10 + 5 ))
+(( count++ ))
+(( total += value ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Arithmetic operators</strong>: Mathematical operators available in <code>(( ))</code>.
+                            <ul>
+                                <li><code>+</code> (addition): Add two numbers</li>
+                                <li><code>-</code> (subtraction): Subtract second number from first</li>
+                                <li><code>*</code> (multiplication): Multiply two numbers</li>
+                                <li><code>/</code> (division): Divide first number by second (integer division)</li>
+                                <li><code>%</code> (modulo): Remainder after division</li>
+                                <li><code>**</code> (exponentiation): Raise first number to power of second</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARITHMETIC OPERATORS</div>
+                        <pre><code>(( sum = a + b ))
+(( diff = x - y ))
+(( product = width * height ))
+(( remainder = num % 10 ))
+(( power = base ** exponent ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Assignment operators</strong>: Modify variables using arithmetic assignment operators.
+                            <ul>
+                                <li><code>%=</code> (modulo and assign): Set variable to remainder</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ASSIGNMENT OPERATORS</div>
+                        <pre><code>(( counter = 0 ))
+(( counter += 5 ))
+(( total -= cost ))
+(( area *= 2 ))
+(( value /= 3 ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Increment and decrement operators</strong>: Modify variables by one.
+                            <ul>
+                                <li><code>++variable</code> (pre-increment): Increment before use</li>
+                                <li><code>variable++</code> (post-increment): Increment after use</li>
+                                <li><code>--variable</code> (pre-decrement): Decrement before use</li>
+                                <li><code>variable--</code> (post-decrement): Decrement after use</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; INCREMENT &amp; DECREMENT</div>
+                        <pre><code>(( ++counter ))
+(( index++ ))
+(( --remaining ))
+(( attempts-- ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Comparison operators</strong>: Compare numbers using arithmetic comparison.
+                            <ul>
+                                <li><code>==</code> (equal): Numbers are equal</li>
+                                <li><code>!=</code> (not equal): Numbers are not equal</li>
+                                <li><code>&lt;</code> (less than): First number is less than second</li>
+                                <li><code>&lt;=</code> (less than or equal): First number is less than or equal to second</li>
+                                <li><code>&gt;</code> (greater than): First number is greater than second</li>
+                                <li><code>&gt;=</code> (greater than or equal): First number is greater than or equal to second</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; COMPARISON OPERATORS</div>
+                        <pre><code>(( age &gt;= 18 ))
+(( score &lt; 100 ))
+(( count == 0 ))
+(( temperature &gt; freezing ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Logical operators</strong>: Combine arithmetic conditions.
+                            <ul>
+                                <li><code>&amp;&amp;</code> (and): Both conditions must be true</li>
+                                <li><code>||</code> (or): At least one condition must be true</li>
+                                <li><code>!</code> (not): Negates the condition</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARITHMETIC LOGICAL OPERATORS</div>
+                        <pre><code>(( age &gt;= 18 &amp;&amp; age &lt;= 65 ))
+(( score &gt;= 90 || extra_credit &gt; 0 ))
+(( !(count == 0) ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Bitwise operators</strong>: Perform bit-level operations on integers.
+                            <ul>
+                                <li><code>&amp;</code> (bitwise AND): AND operation on each bit</li>
+                                <li><code>|</code> (bitwise OR): OR operation on each bit</li>
+                                <li><code>^</code> (bitwise XOR): XOR operation on each bit</li>
+                                <li><code>~</code> (bitwise NOT): Invert all bits</li>
+                                <li><code>&lt;&lt;</code> (left shift): Shift bits to the left</li>
+                            </ul>
+                        </li>
+                        <li><strong>Conditional (ternary) operator</strong>: Use <code>condition ? true_value : false_value</code> syntax.
+                            <ul>
+                                <li>Provides a concise way to assign values based on conditions</li>
+                                <li>Similar to the ternary operator in C-style languages</li>
+                                <li>Evaluates condition and returns one of two values</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; TERNARY OPERATOR</div>
+                        <pre><code>(( result = (score &gt;= 60) ? 1 : 0 ))
+(( max = (a &gt; b) ? a : b ))
+(( sign = (num &gt;= 0) ? 1 : -1 ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Command substitution with arithmetic</strong>: Use <code>$(( ))</code> to capture arithmetic results.
+                            <ul>
+                                <li>Returns the result of the arithmetic expression as a string</li>
+                                <li>Can be used in assignments or command arguments</li>
+                                <li>Useful for calculations that need to be used elsewhere</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARITHMETIC SUBSTITUTION</div>
+                        <pre><code>result=$(( 10 + 5 ))
+echo "The answer is $(( a * b ))"
+array_index=$(( RANDOM % array_length ))</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Control Flow and Conditionals -->
+                <section id="rdb-control-flow-conditionals" class="question-theory">
+                    <h4>Control Flow and Conditionals</h4>
+                    <ul>
+                        <li><strong>Conditional statements</strong>: Use <code>if</code> statements to execute code based on conditions.
+                            <ul>
+                                <li>Basic syntax: <code>if [[ CONDITION ]] then STATEMENTS fi</code></li>
+                                <li>Full syntax: <code>if [[ CONDITION ]] then STATEMENTS elif [[ CONDITION ]] then STATEMENTS else STATEMENTS fi</code></li>
+                                <li>Can use both <code>[[ ]]</code> and <code>(( ))</code> expressions for different types of conditions</li>
+                                <li><code>elif</code> (else if): Optional, can be repeated multiple times to test additional conditions in sequence</li>
+                                <li><code>else</code>: Optional, executes when all previous conditions are false</li>
+                                <li>Can mix double parentheses <code>(( ... ))</code> and double brackets <code>[[ ... ]]</code> in same conditional chain</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; IF / ELIF / ELSE</div>
+                        <pre><code>if (( NUMBER &lt;= 15 ))
+then
+    echo "B:$NUMBER"
+elif [[ $NUMBER -le 30 ]]
+then
+    echo "I:$NUMBER"
+elif (( NUMBER &lt; 46 ))
+then
+    echo "N:$NUMBER"
+elif [[ $NUMBER -lt 61 ]]
+then
+    echo "G:$NUMBER"
+else
+    echo "O:$NUMBER"
+fi</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Command Execution and Process Control -->
+                <section id="rdb-process-control" class="question-theory">
+                    <h4>Command Execution and Process Control</h4>
+                    <ul>
+                        <li><strong>Command separation</strong>: Use semicolon (<code>;</code>) to run multiple commands on a single line.</li>
+                        <li><strong class="study-term">Exit status</strong>: Every command has an exit status that indicates success or failure.
+                            <ul>
+                                <li>Access exit status of the last command with <code>$?</code></li>
+                                <li>Exit status <code>0</code> means success (true/no errors)</li>
+                                <li>Any non-zero exit status means failure (false/errors occurred)</li>
+                                <li>Common error codes: <code>127</code> (command not found), <code>1</code> (general error)</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; EXIT STATUS</div>
+                        <pre><code>echo $?
+[[ 4 -le 5 ]]; echo $?
+ls; echo $?
+bad_command; echo $?</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Subshells and command substitution</strong>: Different uses of parentheses for execution contexts.
+                            <ul>
+                                <li>Single parentheses (<code>( ... )</code>) create a subshell</li>
+                                <li><code>$( ... )</code> performs command substitution</li>
+                                <li>Subshells run in separate environments and don't affect parent shell variables</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SUBSHELLS &amp; COMMAND SUBSTITUTION</div>
+                        <pre><code>( cd /tmp; echo "Current dir: $(pwd)" )
+current_date=$(date)
+file_count=$(ls | wc -l)
+echo "Today is $current_date"
+echo "Found $file_count files"</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Sleep command</strong>: Pause script execution for a specified number of seconds.
+                            <ul>
+                                <li>Useful for creating delays in scripts</li>
+                                <li>Can be used with decimal values for subsecond delays</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SLEEP</div>
+                        <pre><code>sleep 3
+sleep 0.5
+sleep 1</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Loops -->
+                <section id="rdb-loops" class="question-theory">
+                    <h4>Loops</h4>
+                    <ul>
+                        <li><strong class="study-term">While loops</strong>: Execute code repeatedly while a condition is true.
+                            <ul>
+                                <li>Syntax: <code>while [[ CONDITION ]] do STATEMENTS done</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; WHILE LOOP</div>
+                        <pre><code>I=5
+while [[ $I -ge 0 ]]
+do
+    echo $I
+    (( I-- ))
+    sleep 1
+done</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Until loops</strong>: Execute code repeatedly until a condition becomes true.
+                            <ul>
+                                <li>Syntax: <code>until [[ CONDITION ]] do STATEMENTS done</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; UNTIL LOOP</div>
+                        <pre><code>until [[ $QUESTION =~ \?$ ]]
+do
+    GET_FORTUNE again
+done</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>For loops</strong>: Iterate through arrays or lists using <code>for</code> loops with <code>do</code> and <code>done</code> to define the loop's logical block.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; FOR LOOPS</div>
+                        <pre><code>for server in "${servers[@]}"
+do
+    echo "Processing $server"
+done
+for (( i = 1; i &lt;= 5; i++ ))
+do
+    echo "Number: $i"
+done
+for (( i = 5; i &gt;= 1; i-- ))
+do
+    echo "Countdown: $i"
+done
+for i in {1..5}
+do
+    echo "Count: $i"
+done</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Arrays -->
+                <section id="rdb-arrays-and-functions" class="question-theory">
+                    <h4>Arrays</h4>
+                    <ul>
+                        <li><strong class="study-term">Arrays</strong>: Store multiple values in a single variable.
+                            <ul>
+                                <li>Create arrays with parentheses: <code>ARRAY=("value1" "value2" "value3")</code></li>
+                                <li>Access elements by index: <code>${ARRAY[0]}</code>, <code>${ARRAY[1]}</code></li>
+                                <li>Access all elements: <code>${ARRAY[@]}</code> or <code>${ARRAY[*]}</code></li>
+                                <li>Array indexing starts at 0</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ARRAYS</div>
+                        <pre><code>RESPONSES=("Yes" "No" "Maybe" "Ask again later")
+
+echo ${RESPONSES[0]}    # Yes
+echo ${RESPONSES[1]}    # No
+echo ${RESPONSES[5]}    # Index 5 doesn't exist; empty string
+echo ${RESPONSES[@]}    # Yes No Maybe Ask again later
+echo ${RESPONSES[*]}    # Yes No Maybe Ask again later</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Array inspection with declare</strong>: Use <code>declare -p</code> to view array details.
+                            <ul>
+                                <li>Shows the array type with <code>-a</code> flag</li>
+                                <li>Displays all array elements and their structure</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; DECLARE -P</div>
+                        <pre><code>ARR=("a" "b" "c")
+declare -p ARR # ARR=([0]="a" [1]="b" [2]="c")</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong class="study-term">Functions</strong>: Create reusable blocks of code.
+                            <ul>
+                                <li>Define with <code>FUNCTION_NAME() { STATEMENTS }</code></li>
+                                <li>Call by using the function name</li>
+                                <li>Can accept arguments accessible as <code>$1</code>, <code>$2</code>, etc.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; FUNCTIONS</div>
+                        <pre><code>GET_FORTUNE() {
+    echo "Ask a question:"
+    read QUESTION
+}
+GET_FORTUNE</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Function arguments</strong>: Functions can accept arguments just like scripts.
+                            <ul>
+                                <li>Arguments are passed when calling the function</li>
+                                <li>Access arguments inside function using <code>$1</code>, <code>$2</code>, etc.</li>
+                                <li>Use conditional logic to handle different arguments</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; FUNCTION ARGUMENTS</div>
+                        <pre><code>GET_FORTUNE() {
+    if [[ ! $1 ]]
+    then
+        echo "Ask a yes or no question:"
+    else
+        echo "Try again. Make sure it ends with a question mark:"
+    fi
+    read QUESTION
+}
+GET_FORTUNE
+GET_FORTUNE again</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Random Numbers and Mathematical Operations -->
+                <section id="rdb-random-math" class="question-theory">
+                    <h4>Random Numbers and Mathematical Operations</h4>
+                    <ul>
+                        <li><strong>Random numbers</strong>: Generate random values using the <code>$RANDOM</code> variable.
+                            <ul>
+                                <li><code>$RANDOM</code> generates numbers between 0 and 32767</li>
+                                <li>Use modulo operator to limit range: <code>$RANDOM % 75</code></li>
+                                <li>Add 1 to avoid zero: <code>$(( RANDOM % 75 + 1 ))</code></li>
+                                <li>Must use <code>$(( ... ))</code> syntax for calculations with <code>$RANDOM</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; $RANDOM</div>
+                        <pre><code>NUMBER=$(( RANDOM % 6 ))
+DICE=$(( RANDOM % 6 + 1 ))
+BINGO=$(( RANDOM % 75 + 1 ))
+echo $(( RANDOM % 10 ))</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Random array access</strong>: Use random numbers to access array elements randomly.
+                            <ul>
+                                <li>Generate random index within array bounds</li>
+                                <li>Use random index to access array elements</li>
+                                <li>Useful for random selections from predefined options</li>
+                            </ul>
+                        </li>
+                        <li><strong>Modulo operator</strong>: Use <code>%</code> to get the remainder of division operations.
+                            <ul>
+                                <li>Essential for limiting random number ranges</li>
+                                <li>Works with <code>$RANDOM</code> to create bounded random values</li>
+                                <li><code>RANDOM % n</code> gives numbers from 0 to n-1</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; MODULO OPERATOR</div>
+                        <pre><code>echo $(( 15 % 4 ))
+echo $(( RANDOM % 100 ))
+echo $(( RANDOM % 10 + 1 ))</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Environment and System Information -->
+                <section id="rdb-environment-system-info" class="question-theory">
+                    <h4>Environment and System Information</h4>
+                    <ul>
+                        <li><strong class="study-term">Environment variables</strong>: Predefined variables available in the shell environment.
+                            <ul>
+                                <li><code>$RANDOM</code>: Generates random numbers between 0 and 32767</li>
+                                <li><code>$LANG</code>: System language setting</li>
+                                <li><code>$HOME</code>: User's home directory path</li>
+                                <li><code>$PATH</code>: Directories searched for executable commands</li>
+                                <li>View all with <code>printenv</code> or <code>declare -p</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; ENVIRONMENT VARIABLES</div>
+                        <pre><code>echo $RANDOM
+echo $HOME
+echo $LANG
+printenv</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Variable inspection</strong>: Use <code>declare</code> to view and work with variables.
+                            <ul>
+                                <li><code>declare -p</code>: Print all variables and their values</li>
+                                <li><code>declare -p VARIABLE</code>: Print specific variable details</li>
+                                <li>Shows variable type (string, array, etc.) and attributes</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLE INSPECTION</div>
+                        <pre><code>declare -p
+declare -p RANDOM
+declare -p MY_ARRAY</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Command types</strong>: Different categories of commands available in bash.
+                            <ul>
+                                <li>Built-in commands: Executed directly by the shell (e.g., <code>echo</code>, <code>read</code>, <code>if</code>)</li>
+                                <li>External commands: Binary files in system directories (e.g., <code>ls</code>, <code>sleep</code>, <code>bash</code>)</li>
+                                <li>Shell keywords: Language constructs (e.g., <code>then</code>, <code>do</code>, <code>done</code>)</li>
+                                <li>Use <code>type &lt;command&gt;</code> to see what type a command is</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; COMMAND TYPES</div>
+                        <pre><code>type echo
+type ls
+type if
+type ./script.sh</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- File Creation and Management -->
+                <section id="rdb-file-creation" class="question-theory">
+                    <h4>File Creation and Management</h4>
+                    <ul>
+                        <li><strong>File creation</strong>: Use <code>touch</code> to create new empty files.
+                            <ul>
+                                <li>Creates a new file if it doesn't exist</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; TOUCH</div>
+                        <pre><code>touch filename.txt</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Creating and Running Bash Scripts -->
+                <section id="rdb-running-bash-scripts" class="question-theory">
+                    <h4>Creating and Running Bash Scripts</h4>
+                    <ul>
+                        <li><strong>Script execution methods</strong>: Multiple ways to run bash scripts:
+                            <ul>
+                                <li><code>sh scriptname.sh</code>: Run with the sh shell interpreter.</li>
+                                <li><code>bash scriptname.sh</code>: Run with the bash shell interpreter.</li>
+                                <li><code>./scriptname.sh</code>: Execute directly (requires executable permissions).</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; RUNNING SCRIPTS</div>
+                        <pre><code>sh questionnaire.sh
+bash questionnaire.sh
+./questionnaire.sh</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- File Permissions and Script Execution -->
+                <section id="rdb-file-permissions" class="question-theory">
+                    <h4>File Permissions and Script Execution</h4>
+                    <ul>
+                        <li><strong>Permission denied error</strong>: When using <code>./scriptname.sh</code> you may get &quot;permission denied&quot; if the file lacks executable permissions.</li>
+                        <li><strong>Checking permissions</strong>: Use <code>ls -l</code> to view file permissions.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; CHECK PERMISSIONS</div>
+                        <pre><code>ls -l questionnaire.sh</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong class="study-term">Permission format</strong>: The output shows permissions as <code>-rw-r--r--</code> where:
+                            <ul>
+                                <li>First character (<code>-</code>): File type (- for regular file, d for directory)</li>
+                                <li>Next 9 characters: Permissions for owner, group, and others</li>
+                                <li><code>r</code> = read, <code>w</code> = write, <code>x</code> = execute</li>
+                            </ul>
+                        </li>
+                        <li><strong>Adding executable permissions</strong>: Use <code>chmod +x</code> to give executable permissions to everyone.</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; CHMOD +X</div>
+                        <pre><code>chmod +x questionnaire.sh</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Script organization</strong>: Best practices for structuring bash scripts.
+                            <ul>
+                                <li>Start with shebang (<code>#!/bin/bash</code>)</li>
+                                <li>Add descriptive comments about script purpose</li>
+                                <li>Define variables at the top</li>
+                                <li>Group related functions together</li>
+                                <li>Main script logic at the bottom</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SCRIPT ORGANIZATION</div>
+                        <pre><code>#!/bin/bash
+NAME="value"
+ARRAY=("item1" "item2")
+my_function() {
+    echo "Function code here"
+}
+my_function
+echo "Script complete"</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Sequential script execution</strong>: Create master scripts that run multiple programs in sequence.
+                            <ul>
+                                <li>Useful for automating workflows that involve multiple scripts</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; SEQUENTIAL SCRIPT EXECUTION</div>
+                        <pre><code>#!/bin/bash
+./setup.sh
+./interactive.sh
+./processing.sh
+./cleanup.sh</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Database Normalization -->
+                <section id="rdb-database-normalization" class="question-theory">
+                    <h4>Database Normalization</h4>
+                    <p>This is the process of organizing a relational database to reduce <strong class="study-term">data redundancy</strong> and improve integrity.</p>
+                    <p>Its benefits include:</p>
+                    <ul>
+                        <li>Minimizing duplicated data, which saves storage and reduces inconsistencies.</li>
+                        <li>Enforcing data integrity through the use of primary and foreign keys.</li>
+                        <li>Making databases easier to maintain and understand.</li>
+                    </ul>
+                    <p><strong>Normal Forms</strong></p>
+                    <ul>
+                        <li><strong class="study-term">1NF (First Normal Form)</strong>
+                            <ul>
+                                <li>Each cell contains a single (atomic) value.</li>
+                                <li>Each record is unique (enforced by a primary key).</li>
+                                <li>Order of rows/columns is irrelevant.</li>
+                                <li>Example: Move multiple phone numbers from a <code>students</code> table into a separate <code>student_phones</code> table.</li>
+                            </ul>
+                        </li>
+                        <li><strong class="study-term">2NF (Second Normal Form)</strong>
+                            <ul>
+                                <li>Meets 1NF requirements.</li>
+                                <li>No partial dependencies: every non-key attribute must depend on the entire composite primary key.</li>
+                                <li>Example: Split <code>orders</code> table into <code>order_header</code> and <code>order_items</code> to avoid attributes depending on only part of the key.</li>
+                            </ul>
+                        </li>
+                        <li><strong>3NF (Third Normal Form)</strong>
+                            <ul>
+                                <li>Meets 2NF requirements.</li>
+                                <li>No transitive dependencies: non-key attributes cannot depend on other non-key attributes.</li>
+                                <li>Example: Move <code>city_postal_code</code> to a <code>cities</code> table instead of storing it with every order.</li>
+                            </ul>
+                        </li>
+                        <li><strong>BCNF (Boyce-Codd Normal Form)</strong>
+                            <ul>
+                                <li>Meets 3NF requirements.</li>
+                                <li>Every determinant (left-hand side of a functional dependency) must be a superkey.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p><em>Tip:</em> Aim for 3NF in most designs for a good balance of integrity and performance.</p>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL NORMALIZATION (1NF &ndash; 3NF)</div>
+                        <pre><code>-- 1NF: Separate repeating phone numbers
+CREATE TABLE students (
+    student_id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE student_phones (
+    phone_id SERIAL PRIMARY KEY,
+    student_id INT NOT NULL REFERENCES students(student_id),
+    phone_number VARCHAR(20) NOT NULL
+);
+
+-- 2NF: Split orders into header and items
+CREATE TABLE order_header (
+    order_id SERIAL PRIMARY KEY,
+    customer_id INT NOT NULL
+);
+
+CREATE TABLE order_items (
+    order_id INT NOT NULL REFERENCES order_header(order_id),
+    product_id INT NOT NULL,
+    quantity INT NOT NULL,
+    PRIMARY KEY (order_id, product_id)
+);
+
+-- 3NF: Separate city attributes from orders
+CREATE TABLE cities (
+    city_postal_code VARCHAR(20) PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL
+);</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Key SQL Concepts -->
+                <section id="rdb-key-sql-concepts" class="question-theory">
+                    <h4>Key SQL Concepts</h4>
+                    <ul>
+                        <li><strong class="study-term">SQL</strong> is a Structured Query Language for communicating with relational databases.</li>
+                        <li><strong>Basic commands</strong> &rarr; <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>CREATE TABLE</code>, <code>ALTER TABLE</code>, etc.</li>
+                        <li><strong>Joins</strong> &rarr; Combines data from multiple tables (<code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>RIGHT JOIN</code>, <code>FULL JOIN</code>).</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Running SQL Commands in Bash -->
+                <section id="rdb-sql-in-bash" class="question-theory">
+                    <h4>Running SQL Commands in Bash</h4>
+                    <p>You can run SQL commands directly from the command line using the <code>psql</code> command-line client for PostgreSQL or similar tools for other databases.</p>
+                    <p>For example, to run a SQL file in PostgreSQL:</p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; MYSQL INLINE QUERY</div>
+                        <pre><code>mysql -u username -p database_name -e "SELECT * FROM students;"</code></pre>
+                    </div>
+                    <p><strong>Run SQL from a File</strong></p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; RUN SQL FROM A FILE</div>
+                        <pre><code># PostgreSQL
+psql -U username -d database_name -f script.sql
+
+# MySQL
+mysql -u username -p database_name &lt; script.sql</code></pre>
+                    </div>
+                    <p><strong>Embed SQL in a Bash Script</strong></p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; EMBED SQL IN A BASH SCRIPT</div>
+                        <pre><code>#!/bin/bash
+DB_USER="school_admin"
+DB_NAME="school"
+
+# Insert student data
+psql -U "$DB_USER" -d "$DB_NAME" -c \
+"INSERT INTO students (name, age, major) VALUES ('Alice', 20, 'CS');"</code></pre>
+                    </div>
+                    <p><strong>Use of Variables in SQL</strong></p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; VARIABLES IN SQL</div>
+                        <pre><code>#!/bin/bash
+DB_USER="school_admin"
+DB_NAME="school"
+STUDENT_NAME="Bob"
+AGE=21
+
+psql -U "$DB_USER" -d "$DB_NAME" -c \
+"INSERT INTO students (name, age) VALUES ('$STUDENT_NAME', $AGE);"</code></pre>
+                    </div>
+                    <p><em>Tip:</em> Sanitize variables to avoid SQL injection.</p>
+                </section>
+
+                <br>
+
+                <!-- Retrieving and Using SQL Query Results in Bash -->
+                <section id="rdb-query-results-bash" class="question-theory">
+                    <h4>Retrieving and Using SQL Query Results in Bash</h4>
+                    <p>When you run SQL queries via <code>psql</code>, you can capture and process the returned values in your Bash scripts.</p>
+                    <p><strong>Capturing a Single Value</strong></p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; CAPTURING A SINGLE VALUE</div>
+                        <pre><code>#!/bin/bash
+DB_USER="school_admin"
+DB_NAME="school"
+
+# Get total student count
+STUDENT_COUNT=$(psql -U "$DB_USER" -d "$DB_NAME" -t -A -c \
+"SELECT COUNT(*) FROM students;")
+
+echo "Total students: $STUDENT_COUNT"</code></pre>
+                    </div>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; CAPTURING MULTIPLE ROWS</div>
+                        <pre><code>DB_USER="school_admin"
+DB_NAME="school"
+
+# Get top 3 students' names and ages
+RESULTS=$(psql -U "$DB_USER" -d "$DB_NAME" -t -A -F"," -c \
+"SELECT name, age FROM students LIMIT 3;")
+
+echo "Top 3 students:"
+echo "$RESULTS"</code></pre>
+                    </div>
+                    <div class="static-output-panel">
+                        <div class="static-output-label">OUTPUT</div>
+                        <pre><code>Alice,20
+Bob,21
+Charlie,22</code></pre>
+                    </div>
+                    <p><strong>Looping Through Query Results</strong></p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; LOOPING THROUGH QUERY RESULTS</div>
+                        <pre><code>#!/bin/bash
+DB_USER="school_admin"
+DB_NAME="school"
+
+# Get student names and majors
+psql -U "$DB_USER" -d "$DB_NAME" -t -A -F"," -c \
+"SELECT name, major FROM students;" | while IFS="," read -r name major
+do
+    echo "Student: $name | Major: $major"
+done</code></pre>
+                    </div>
+                    <div class="static-output-panel">
+                        <div class="static-output-label">SHAPE OF OUTPUT</div>
+                        <pre><code>Student: Alice | Major: CS
+Student: Bob | Major: Math
+Student: Carol | Major: Physics</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- SQL Injection -->
+                <section id="rdb-sql-injection" class="question-theory">
+                    <h4>SQL Injection</h4>
+                    <p>It is a web security vulnerability where attackers insert <strong class="study-term">malicious SQL code</strong> into input fields to manipulate the database.</p>
+                    <p>This can lead to risky actions like:</p>
+                    <ul>
+                        <li>Bypassing authentication.</li>
+                        <li>Stealing sensitive data.</li>
+                        <li>Modifying or deleting records.</li>
+                    </ul>
+                    <p>An example of an SQL injection attack:</p>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; SQL INJECTION EXAMPLE</div>
+                        <pre><code>SELECT * FROM users WHERE username = ' " " OR "1"="1" -- ' AND password = 'anything';</code></pre>
+                    </div>
+                    <div class="static-code-panel static-code-js is-syntax-ref">
+                        <div class="static-code-label">JAVASCRIPT &mdash; PARAMETERIZED QUERY</div>
+                        <pre><code>client.query('SELECT * FROM users WHERE username = $1 AND password = $2', [username, password]);</code></pre>
+                    </div>
+                    <ol start="2">
+                        <li><strong>Input Validation</strong>: Sanitize and validate all user inputs to ensure they conform to expected formats.</li>
+                        <li><strong>Least Privilege</strong>: Use database accounts with the minimum permissions necessary for the application.</li>
+                    </ol>
+                    <p><em>Note:</em> Never grant admin rights to application accounts.</p>
+                </section>
+
+                <br>
+
+                <!-- N+1 Problem -->
+                <section id="rdb-n-plus-1-problem" class="question-theory">
+                    <h4>N+1 Problem</h4>
+                    <p>The <strong class="study-term">N+1 problem</strong> occurs when an application makes one query to retrieve a list of items (N) and then makes an additional query for each item to retrieve related data, resulting in N+1 queries.</p>
+                    <p><strong>Why It's Bad</strong></p>
+                    <ul>
+                        <li>Each query adds network and processing overhead.</li>
+                        <li>Multiple small queries are slower than one optimized query.</li>
+                    </ul>
+                    <p><strong>Example of N+1 Pattern</strong></p>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; N+1 PATTERN</div>
+                        <pre><code>-- 1: Get list of orders
+SELECT * FROM orders LIMIT 50;
+
+-- N: For each order, get customer
+SELECT * FROM customers WHERE customer_id = ...;</code></pre>
+                    </div>
+                    <p><strong>Solution</strong>: Use <code>JOINs</code> or other set-based operations.</p>
+                    <div class="static-code-panel static-code-sql is-syntax-ref">
+                        <div class="static-code-label">SQL &mdash; JOIN SOLUTION</div>
+                        <pre><code>SELECT
+    orders.order_id,
+    orders.product,
+    orders.quantity,
+    customers.customer_id,
+    customers.name,
+    customers.email,
+    customers.address
+FROM orders
+JOIN customers
+    ON orders.customer_id = customers.customer_id
+WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
+                    </div>
+                    <p>Always look for opportunities to combine related data into a single query.</p>
+                </section>
+
+                <br>
+
+                <!-- Introduction to Version Control -->
+                <section id="rdb-version-control" class="question-theory">
+                    <h4>Introduction to Version Control</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: A <strong class="study-term">version control system</strong> allows you to track and manage changes in your project. Examples of version control systems used in software are Git, SVN, or Mercurial.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Cloud-Based Version Control Providers -->
+                <section id="rdb-cloud-vc-providers" class="question-theory">
+                    <h4>Cloud-Based Version Control Providers</h4>
+                    <ul>
+                        <li><strong>List of Cloud-Based Version Control Providers</strong>: GitHub and GitLab are popular examples of cloud-based version control providers that allow software teams to collaborate and manage repositories.</li>
+                    </ul>
+                    <p>If you see a version number, that means Git is installed. If not, then you will need to install it.</p>
+                    <p>For Linux systems, Git often comes preinstalled with most distros. If you do not have Git pre-installed, you should be able to install it with your package manager commands such as <code>sudo apt-get install git</code> or <code>sudo pacman -S git</code>.</p>
+                    <p>For Mac users, you can install Git via Homebrew with <code>brew install git</code>, or you can download the executable installer from Git's website.</p>
+                    <p>For Windows, you can download the executable installer from Git's website. Or, if you have set up Chocolatey, you can run <code>choco install git.install</code> in PowerShell. Note that on Windows, you may also want to download Git Bash so you have a Unix-like shell environment available.</p>
+                    <p>To make sure the installation worked, run the <code>git --version</code> command again in the terminal.</p>
+                    <ul>
+                        <li><strong>Git Configurations</strong>: <code>git config</code> is used to set configuration variables that are responsible for how Git operates on your machine. To view your current setting variables and where they are stored on your system, you can run the following command:</li>
+                    </ul>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; LIST CONFIG</div>
+                        <pre><code>git config --list --show-origin</code></pre>
+                    </div>
+                    <p>Right now you should be seeing only system-level configuration settings if you just installed Git for the first time.</p>
+                    <p>To set your user name, you can run the following command:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SET USER NAME</div>
+                        <pre><code>git config --global user.name "Jane Doe"</code></pre>
+                    </div>
+                    <p>The <code>--global</code> flag is used here to set the user name for all projects on your system that use Git. If you need to override the user name for a particular project, then you can run the command in that particular project directory without the <code>--global</code> flag.</p>
+                    <p>To set the user email address, you can run the following command:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SET USER EMAIL</div>
+                        <pre><code>git config --global user.email janedoe@example.com</code></pre>
+                    </div>
+                    <p>Another configuration you can set is the preferred editor you want Git to use. Here is an example of how to set your preferred editor to Emacs:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SET EDITOR</div>
+                        <pre><code>git config --global core.editor emacs</code></pre>
+                    </div>
+                    <p>If you choose not to set a preferred editor, then Git will default to your system's default editor.</p>
+                </section>
+
+                <br>
+
+                <!-- Open vs. Closed Source Software -->
+                <section id="rdb-open-vs-closed-source" class="question-theory">
+                    <h4>Open vs. Closed Source Software</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: &quot;Open-source&quot; means people can see the code you publish, propose changes, report issues, and even run a modified version. &quot;Closed-source&quot; means the only people who can see and interact with the project are the people you explicitly authorize.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- GitHub -->
+                <section id="rdb-github" class="question-theory">
+                    <h4>GitHub</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: GitHub is a cloud-based solution that offers storage of version-controlled projects in something called &quot;repositories&quot;, and enables collaboration features to use with those projects.</li>
+                        <li><strong>GitHub CLI</strong>: This tool is used to do GitHub-specific tasks without leaving the command line. If you do not have it installed, you can get instructions to do so from GitHub's documentation - but you should have it available in your system's package manager.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Common Git Commands -->
+                <section id="rdb-common-git-commands" class="question-theory">
+                    <h4>Common Git Commands</h4>
+                    <ul>
+                        <li><code>git init</code>: This will initialize an empty Git repository so Git can begin tracking changes for this project. When you initialize an empty Git repository to a project, a new <code>.git</code> hidden directory will be added. This <code>.git</code> directory contains important information for Git to manage your project.</li>
+                        <li><code>git status</code>: This command is used to show the current state of your working directory - you will be using this command a lot in your workflow.</li>
+                        <li><code>git add</code>: This command is used to stage your changes. Anything in the staging area will be added for the next commit. If you want to stage all unstaged changes, then you can use <code>git add .</code>. The period (<code>.</code>) is an alias for the current directory you are in.</li>
+                        <li><code>git commit</code>: This command is used to commit your changes. A commit is a <strong class="study-term">snapshot of your project state</strong> at that given time. If you run <code>git commit</code> it will open up your preferred editor you set in the Git configuration. Once the editor is open, you can provide a detailed message of your changes. You can also choose to provide a shorter message by using the <code>git commit -m</code> command like this:</li>
+                    </ul>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; COMMIT WITH MESSAGE</div>
+                        <pre><code>git commit -m "short message goes here"</code></pre>
+                    </div>
+                    <ul>
+                        <li><code>git log</code>: This will list all prior commits with helpful information like the author, date of commit, commit message and commit hash. The <strong class="study-term">commit hash</strong> is a long string which serves as a unique identifier for a commit.</li>
+                        <li><code>git remote add</code>: This command is used to setup the remote connection to your remote repo.</li>
+                        <li><code>git push</code>: This command is used to push up your changes to a remote repository.</li>
+                        <li><code>git pull</code>: This command is used to pull down the latest changes from your remote repository into your local repository.</li>
+                        <li><code>git clone</code>: This command will clone a repository. This means you will have a copy of the repository. This copy includes the repository history, all files/folders and commits on your local device.</li>
+                        <li><code>git remote -v</code>: This command will show the list of remote repositories associated with your local Git repository.</li>
+                        <li><code>git branch</code>: This command will list all of your local branches.</li>
+                        <li><code>git fetch upstream</code>: This command tells Git to go get the latest changes that are on your upstream remote (which is the original repo).</li>
+                        <li><code>git merge upstream/main</code>: This command tells Git to merge the latest changes from the <code>main</code> branch in the upstream remote into your current branch.</li>
+                        <li><code>git reset</code>: This command allows you to reset the current state of a branch. Passing the <code>--hard</code> flag tells Git to force the local files to match the branch state. This ensures that you have a clean slate to work from.</li>
+                        <li><code>git rebase</code>: A rebase in Git is a way to move or combine a sequence of commits from one branch onto another.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Working with Branches -->
+                <section id="rdb-working-with-branches" class="question-theory">
+                    <h4>Working with Branches</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: A <strong class="study-term">branch</strong> in Git is a separate workspace where you can make changes. The <code>main</code> branch will often represent the primary or production branch in a real world application. Developer teams will create multiple branches for new features and bug fixes and then merge those changes back into the <code>main</code> branch.</li>
+                        <li><strong>Creating a New Branch</strong>: To create a new branch you can run the following command:</li>
+                    </ul>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; CREATE BRANCH</div>
+                        <pre><code>git branch feature</code></pre>
+                    </div>
+                    <p>To checkout that branch, you can run the following command:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; CHECKOUT BRANCH</div>
+                        <pre><code>git checkout feature</code></pre>
+                    </div>
+                    <p>Most developers will use the shorthand command for creating and checking out a branch which is the following:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; CREATE &amp; CHECKOUT BRANCH</div>
+                        <pre><code>git checkout -b new-branch-name</code></pre>
+                    </div>
+                    <p>A newer and alternative command would be the <code>git switch</code> command. Here is an example for creating and switching to a new branch:</p>
+                    <ul>
+                        <li><strong>Merge Conflicts</strong>: This happens when Git tries to automatically merge changes from different branches but can't decide which changes to keep. This usually happens when there are conflicting changes for the same portion of the file.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Five States for a Git Tracked File -->
+                <section id="rdb-git-file-states" class="question-theory">
+                    <h4>Five States for a Git Tracked File</h4>
+                    <ul>
+                        <li>&quot;<strong class="study-term">Untracked</strong>&quot;: This means that the file is new to the repository, and Git has not &quot;seen&quot; it before.</li>
+                        <li>&quot;<strong>Modified</strong>&quot;: This file existed in the previous commit, and has changes that have not been committed.</li>
+                        <li>&quot;<strong>Ignored</strong>&quot;: You likely won't see ignored files in Git, but your IDE might have an indicator for them. Ignored files are excluded from Git operations, typically because they are included in the <code>.gitignore</code> file.</li>
+                        <li>&quot;<strong>Deleted</strong>&quot;: A deleted file is the opposite of an untracked file - it's a file that previously existed, and has been removed.</li>
+                        <li>&quot;<strong>Renamed</strong>&quot;: A renamed file is a file where the contents are unchanged, but the name or location of the file was modified. In some cases, a file can be considered renamed even if it has a small amount of changes.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- .gitignore Files -->
+                <section id="rdb-gitignore-files" class="question-theory">
+                    <h4><code>.gitignore</code> Files</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: The <code>.gitignore</code> file is a special type of file related to Git operations. The name suggests that this file is used to tell Git to ignore things, and that's the common use case. But what it actually does is it tells Git to stop tracking a file.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Working with Repositories -->
+                <section id="rdb-working-with-repositories" class="question-theory">
+                    <h4>Working with Repositories</h4>
+                    <ul>
+                        <li><strong>Definition</strong>: A <strong class="study-term">repository</strong> is like a container for a project - if you are working on an app, you would keep the files for that app together in a repository. Repositories can be local on your computer, or remote on a service like GitHub.</li>
+                        <li><strong>Public vs. Private Repositories</strong>: A public repository can be viewed and downloaded by anyone. A private repository can only be accessed by you, and anyone you grant explicit access to.</li>
+                        <li><strong>Creating Repositories on GitHub</strong>: To create a new repository on GitHub, you can click on the &quot;New Repository&quot; button and walk through the GitHub UI of setting up a new repository.</li>
+                        <li><strong>Pushing Local Repositories to GitHub</strong>: If you have a local project on your computer, you can push up that repository to GitHub. Here is a step-by-step overview of the process:</li>
+                    </ul>
+                    <ol>
+                        <li>Initialize an empty git repository in the project directory (<code>git init</code>).</li>
+                        <li>Make changes to your project.</li>
+                        <li>Run the <code>git status</code> command to see all changes made that are being tracked by git.</li>
+                        <li>Stage your changes (<code>git add</code>).</li>
+                        <li>Commit your changes (<code>git commit</code>).</li>
+                        <li>Setup the remote connection (<code>git remote add</code>).</li>
+                        <li>Push your changes to GitHub (<code>git push</code>).</li>
+                    </ol>
+                </section>
+
+                <br>
+
+                <!-- Pull Requests -->
+                <section id="rdb-pull-requests" class="question-theory">
+                    <h4>Pull Requests</h4>
+                    <ul>
+                        <li><strong class="study-term">Pull Requests</strong>: A pull request is a request to pull changes in from your branch into the target branch. Pull requests are the flow you use when you want to contribute code changes to a project. This approach allows the maintainers of the project to review your changes. They can leave comments, ask questions, and suggest tweaks. Then once the review process is complete, it can be approved and merged into the main branch.</li>
+                    </ul>
+                </section>
+
+                <br>
+
+                <!-- Contributing to Other Repositories -->
+                <section id="rdb-contributing" class="question-theory">
+                    <h4>Contributing to Other Repositories</h4>
+                    <ul>
+                        <li><strong>Process</strong>: There are thousands of projects that you can contribute to. Here is the basic process on how to contribute to another repository:</li>
+                    </ul>
+                    <ol>
+                        <li>Read the contributing documentation</li>
+                        <li>Find an available issue to work on</li>
+                        <li>Fork the repository</li>
+                        <li>Clone your forked copy of the repository</li>
+                        <li>Create a new branch</li>
+                        <li>Make the changes according to the issue</li>
+                        <li>Create a PR (Pull Request)</li>
+                        <li>Wait for a review for that PR</li>
+                    </ol>
+                </section>
+
+                <br>
+
+                <!-- SSH Keys and Commit Signing -->
+                <section id="rdb-ssh-gpg-signing" class="question-theory">
+                    <h4>SSH Keys and Signing Commits</h4>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; GENERATE GPG KEY</div>
+                        <pre><code>gpg --full-generate-key</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong class="study-term">SSH Keys</strong>: SSH, or Secure SHell, keys are typically used to authenticate a remote connection to a server - via the <code>ssh</code> utility. You can also use an SSH key to sign commits.</li>
+                    </ul>
+                    <p>For an SSH key, you'll run:</p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; GENERATE SSH KEY</div>
+                        <pre><code>ssh-keygen -t ed25519 -C "your_email@example.com"</code></pre>
+                    </div>
+                    <p><code>ed25519</code> is a modern public-key signature algorithm.</p>
+                    <ul>
+                        <li><strong>Signing Commits with GPG Keys</strong>: In order to sign your commits with your GPG key, you'll need to upload your public key, not the private key, to your GitHub account. To list your public keys, you will need to run the following:</li>
+                    </ul>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; LIST GPG KEYS</div>
+                        <pre><code>gpg --list-secret-keys --keyid-format=long</code></pre>
+                    </div>
+                    <p>Then, to get the public key, use:</p>
+                    <div class="static-code-panel static-code-bash is-syntax-ref">
+                        <div class="static-code-label">BASH &mdash; EXPORT PUBLIC GPG KEY</div>
+                        <pre><code>gpg --armor --export "&lt;key id&gt;"</code></pre>
+                    </div>
+                    <p>Then, take the short ID you got from listing the keys and run this command to set it as your git signing key:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SET GPG SIGNING KEY</div>
+                        <pre><code>git config --global user.signingkey &lt;your_gpg_key_id&gt;</code></pre>
+                    </div>
+                    <p>Then, you can pass the <code>-S</code> flag to your <code>git commit</code> command to sign a specific commit - you'll need to provide your passphrase. Alternatively, if you want to sign every commit automatically, you can set the autosign config to <code>true</code>:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; ENABLE AUTOSIGN</div>
+                        <pre><code>git config --global commit.gpgsign true</code></pre>
+                    </div>
+                    <ul>
+                        <li><strong>Signing Commits with SSH Keys</strong>: To sign with an SSH key, which is a relatively new feature on GitHub, you'll need to start by uploading the key to your GitHub account. Then you'll need to set the signing mode for git to use SSH:</li>
+                    </ul>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SSH SIGNING FORMAT</div>
+                        <pre><code>git config --global gpg.format ssh</code></pre>
+                    </div>
+                    <p>Then, to set the signing key, you'll pass the file path instead of an ID:</p>
+                    <div class="static-code-panel static-code-git is-syntax-ref">
+                        <div class="static-code-label">GIT &mdash; SET SSH SIGNING KEY</div>
+                        <pre><code>git config --global user.signingkey &lt;path_to_your_ssh_keys&gt;</code></pre>
+                    </div>
+                </section>
+
+                <br>
+
+                <!-- Assignment -->
+                <section id="rdb-assignment" class="question-theory">
+                    <h4>Assignment</h4>
+                    <p>Review Bash, SQL and other Relational Database topics and concepts.</p>
+                    <p><em>Please complete the assignment</em></p>
+                </section>
+            </article>
+        </section>
         </main>
     </body>
 </html>
