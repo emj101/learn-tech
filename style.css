@@ -126,6 +126,24 @@ body[data-page-theme="conversions"],
     --shadow-rgb: 14, 42, 46;
 }
 
+body[data-page-theme="python"],
+[data-card-theme="python"] {
+    --bg-color: #dbe8f5;
+    --surface-subtle: #edf4fc;
+    --code-bg: #f3f8fe;
+    --primary-dark: #0f2238;
+    --secondary-dark: #1d466d;
+    --page-accent: #306998;
+    --page-accent-soft: rgba(48, 105, 152, 0.14);
+    --accent-gold: #ffd43b;
+    --accent-gold-hover: #f0be1c;
+    --accent-gold-text: #8f6500;
+    --link-blue: #235886;
+    --page-header-start: #1d466d;
+    --page-header-end: #0d2238;
+    --shadow-rgb: 15, 34, 56;
+}
+
 /* RESET */
 *,
 *::before,
@@ -1314,6 +1332,7 @@ h2 .title-logo-icon {
 .title-logo-hardware { color: #b45309; }
 .title-logo-build { color: #c25e00; }
 .title-logo-conversions { color: #0f766e; }
+.title-logo-python { color: #306998; }
 .title-logo-cat { color: var(--page-accent); }
 
 .course-card-centered {
@@ -2093,12 +2112,17 @@ code {
     background-color: #155e75;
 }
 
+.static-code-python .static-code-label {
+    background-color: #2b5b84;
+}
+
 .static-code-css,
 .static-code-html,
 .static-code-sql,
 .static-code-bash,
 .static-code-git,
-.static-code-yaml {
+.static-code-yaml,
+.static-code-python {
     border-left: none;
 }
 
@@ -2732,6 +2756,85 @@ code {
     font-weight: 700;
 }
 
+/* PYTHON & SQL LIVE PLAYGROUND OUTPUT PANES */
+.playground-terminal-wrap {
+    width: 100%;
+    min-height: 180px;
+    max-height: 360px;
+    overflow: auto;
+    padding: 0.9rem 1rem;
+    background-color: var(--code-bg);
+    color: var(--text-main);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.87rem;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.playground-terminal-pre {
+    margin: 0;
+    padding: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+.playground-terminal-pre.is-error {
+    color: #b91c1c;
+}
+
+.playground-terminal-note {
+    font-family: inherit;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin: 0;
+    padding-top: 0.45rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.playground-sql-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+}
+
+.playground-sql-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.82rem;
+    margin: 0;
+}
+
+.playground-sql-table th {
+    background-color: var(--primary-dark);
+    color: #ffffff;
+    text-align: left;
+    padding: 0.45rem 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.playground-sql-table td {
+    padding: 0.4rem 0.7rem;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-main);
+    white-space: nowrap;
+}
+
+.playground-sql-table tr:nth-child(even) td {
+    background-color: var(--surface-subtle);
+}
+
 /* SYNTAX REFERENCE — BORDERLESS ELEVATED & UNIFIED */
 .static-code-panel.is-syntax-ref {
     margin: 0.95rem 0 1.25rem 0;
@@ -3140,37 +3243,91 @@ td img:hover {
 
 .modal-content {
     background-color: var(--card-bg);
-    padding: 25px;
+    padding: 18px 22px 22px;
     border-radius: 16px;
     width: 100%;
     text-align: center;
     position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.38);
     border: none;
 }
 
 .modal-content .close-btn {
-    position: absolute;
-    right: 14px;
-    top: 12px;
+    position: static;
+    align-self: flex-end;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 50%;
+    margin: 0;
+    padding: 0;
+    font-size: 1.35rem;
+    line-height: 1;
+    flex-shrink: 0;
 }
 
 .modal-content img {
     width: 100%;
-    max-height: 66vh;
+    max-height: 68vh;
     object-fit: contain;
     border-radius: 10px;
     border: none;
-    margin-top: 1.75rem;
-    margin-bottom: 12px;
+    margin: 0;
+    background-color: #ffffff;
     box-shadow: var(--shadow-main);
 }
 
 .modal-caption {
-    font-size: 1.15rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--primary-dark);
-    margin-top: 6px;
+    margin: 0.1rem 0 0;
+    line-height: 1.35;
+}
+
+.py-diagram-figure {
+    margin: 1.1rem auto;
+    max-width: 680px;
+    text-align: center;
+}
+
+.py-diagram-figure .preview-trigger {
+    width: 100%;
+    padding: 0.65rem;
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: var(--shadow-subtle);
+    border: 1px solid var(--border-color);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: zoom-in;
+}
+
+.py-diagram-figure .preview-trigger:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.py-diagram-figure img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 440px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+.py-diagram-caption {
+    margin-top: 0.45rem;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 600;
 }
 
 .modal-nav {
@@ -3629,6 +3786,19 @@ html[data-theme="dark"] [data-card-theme="conversions"] {
     --shadow-rgb: 0, 0, 0;
 }
 
+html[data-theme="dark"] body[data-page-theme="python"],
+html[data-theme="dark"] [data-card-theme="python"] {
+    --bg-color: #0e1622;
+    --surface-subtle: #1c2838;
+    --page-accent: #5da0d6;
+    --page-accent-soft: rgba(93, 160, 214, 0.18);
+    --accent-gold-text: #ffd43b;
+    --link-blue: #78b7eb;
+    --page-header-start: #16304c;
+    --page-header-end: #0a1624;
+    --shadow-rgb: 0, 0, 0;
+}
+
 html[data-theme="dark"] body {
     background-color: var(--bg-color);
     color: var(--text-main);
@@ -3803,6 +3973,7 @@ html[data-theme="dark"] .title-logo-database { color: #a5b4fc; }
 html[data-theme="dark"] .title-logo-hardware { color: #fbbf24; }
 html[data-theme="dark"] .title-logo-build { color: #fb923c; }
 html[data-theme="dark"] .title-logo-conversions { color: #2dd4bf; }
+html[data-theme="dark"] .title-logo-python { color: #ffd43b; }
 
 html[data-theme="dark"] .main-theory > h3 {
     background-color: var(--surface-subtle);
@@ -4202,6 +4373,34 @@ html[data-theme="dark"] .playground-console-line { color: #e6ecf5; }
 html[data-theme="dark"] .playground-console-line.is-alert { color: #fde68a; }
 html[data-theme="dark"] .playground-console-line.is-error { color: #fecaca; }
 
+html[data-theme="dark"] .playground-terminal-wrap {
+    background-color: #131822;
+    color: #e6ecf5;
+}
+
+html[data-theme="dark"] .playground-terminal-pre.is-error {
+    color: #fca5a5;
+}
+
+html[data-theme="dark"] .playground-sql-table-wrap {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .playground-sql-table th {
+    background-color: #252f44;
+    color: #f8fafc;
+}
+
+html[data-theme="dark"] .playground-sql-table td {
+    color: #e6ecf5;
+    border-top-color: var(--border-color);
+}
+
+html[data-theme="dark"] .playground-sql-table tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
 /* Video Containers, Tables, Modals & Footer in Dark Mode */
 html[data-theme="dark"] .video-container {
     border: none;
@@ -4281,10 +4480,16 @@ html[data-theme="dark"] .modal-content {
 
 html[data-theme="dark"] .modal-content img {
     border: none;
+    background-color: #ffffff;
 }
 
 html[data-theme="dark"] .modal-caption {
     color: #f8fafc;
+}
+
+html[data-theme="dark"] .py-diagram-figure .preview-trigger {
+    background-color: #f8fafc;
+    border-color: rgba(148, 163, 184, 0.25);
 }
 
 html[data-theme="dark"] .modal-nav {

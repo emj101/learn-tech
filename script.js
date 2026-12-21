@@ -629,7 +629,7 @@
     }
 
     /* ----------------------------------------------------------------------
-       3. HARDWARE IMAGE LIGHTBOX PREV/NEXT & FOCUS RESTORATION
+       3. IMAGE LIGHTBOX FOCUS MANAGEMENT (TITLE & CLOSE BUTTON ONLY)
        ---------------------------------------------------------------------- */
     function initHardwareLightboxes() {
         const modals = Array.from(document.querySelectorAll('.modal-popover[popover]'));
@@ -638,7 +638,6 @@
         }
 
         let lastTrigger = null;
-        let switchingModal = false;
 
         document.addEventListener('click', function (event) {
             const trigger = event.target.closest('.preview-trigger[popovertarget]');
@@ -647,83 +646,17 @@
             }
         });
 
-        function openModalAt(index) {
-            const targetIndex = (index + modals.length) % modals.length;
-            const currentOpen = modals.find(function (m) {
-                return m.matches(':popover-open');
-            });
-
-            switchingModal = true;
-            if (currentOpen) {
-                currentOpen.hidePopover();
-            }
-            modals[targetIndex].showPopover();
-            lastTrigger = document.querySelector('.preview-trigger[popovertarget="' + modals[targetIndex].id + '"]');
-        }
-
-        modals.forEach(function (modal, index) {
-            const content = modal.querySelector('.modal-content');
-            if (!content) {
-                return;
-            }
-
-            if (modals.length > 1) {
-                const navBar = document.createElement('div');
-                navBar.className = 'modal-nav';
-
-                const prevBtn = document.createElement('button');
-                prevBtn.type = 'button';
-                prevBtn.className = 'modal-nav-btn';
-                prevBtn.textContent = '\u2190 Previous';
-                prevBtn.addEventListener('click', function () {
-                    openModalAt(index - 1);
-                });
-
-                const counter = document.createElement('span');
-                counter.className = 'modal-counter';
-                counter.textContent = (index + 1) + ' / ' + modals.length;
-
-                const nextBtn = document.createElement('button');
-                nextBtn.type = 'button';
-                nextBtn.className = 'modal-nav-btn';
-                nextBtn.textContent = 'Next \u2192';
-                nextBtn.addEventListener('click', function () {
-                    openModalAt(index + 1);
-                });
-
-                navBar.appendChild(prevBtn);
-                navBar.appendChild(counter);
-                navBar.appendChild(nextBtn);
-                content.appendChild(navBar);
-            }
-
+        modals.forEach(function (modal) {
             modal.addEventListener('toggle', function (event) {
                 if (event.newState === 'open') {
-                    switchingModal = false;
                     const closeBtn = modal.querySelector('.close-btn');
                     if (closeBtn) {
                         closeBtn.focus();
                     }
-                } else if (!switchingModal && lastTrigger) {
+                } else if (lastTrigger) {
                     lastTrigger.focus();
                 }
             });
-        });
-
-        document.addEventListener('keydown', function (event) {
-            const openIndex = modals.findIndex(function (m) {
-                return m.matches(':popover-open');
-            });
-            if (openIndex === -1) {
-                return;
-            }
-            if (event.key === 'ArrowRight') {
-                event.preventDefault();
-                openModalAt(openIndex + 1);
-            } else if (event.key === 'ArrowLeft') {
-                event.preventDefault();
-                openModalAt(openIndex - 1);
-            }
         });
     }
 
@@ -1266,6 +1199,133 @@
         }
     }
 
+    function renderHighlightedPython(codeEl, source) {
+        const keywords = new Set([
+            'and', 'as', 'assert', 'async', 'await', 'break', 'case', 'class',
+            'continue', 'def', 'del', 'elif', 'else', 'except', 'False', 'finally',
+            'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'match',
+            'None', 'nonlocal', 'not', 'or', 'pass', 'raise', 'return', 'True',
+            'try', 'while', 'with', 'yield'
+        ]);
+        const builtins = new Set([
+            'abs', 'all', 'any', 'bool', 'dict', 'enumerate', 'filter', 'float',
+            'getattr', 'hasattr', 'delattr', 'setattr', 'input', 'int', 'isinstance',
+            'issubclass', 'iter', 'len', 'list', 'map', 'max', 'min', 'next',
+            'object', 'open', 'print', 'range', 'repr', 'reversed', 'round', 'set',
+            'slice', 'sorted', 'str', 'sum', 'super', 'tuple', 'type', 'zip'
+        ]);
+        codeEl.textContent = '';
+        let i = 0;
+        const len = source.length;
+
+        while (i < len) {
+            const ch = source[i];
+
+            if (ch === '#') {
+                const nl = source.indexOf('\n', i);
+                const end = nl === -1 ? len : nl;
+                appendToken(codeEl, 'tok-comment', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '@' && (i === 0 || source[i - 1] === '\n' || source[i - 1] === ' ')) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_.]/.test(source[end])) {
+                    end += 1;
+                }
+                if (end > i + 1) {
+                    appendToken(codeEl, 'tok-kw', source.slice(i, end));
+                    i = end;
+                    continue;
+                }
+            }
+
+            if ((ch === 'f' || ch === 'r' || ch === 'b' || ch === 'F' || ch === 'R' || ch === 'B') &&
+                (source[i + 1] === '"' || source[i + 1] === "'")) {
+                const quote = source[i + 1];
+                const isTriple = source[i + 2] === quote && source[i + 3] === quote;
+                let end = i + (isTriple ? 4 : 2);
+                if (isTriple) {
+                    const closeIdx = source.indexOf(quote.repeat(3), end);
+                    end = closeIdx === -1 ? len : closeIdx + 3;
+                } else {
+                    while (end < len && source[end] !== quote && source[end] !== '\n') {
+                        end += (source[end] === '\\' && end + 1 < len) ? 2 : 1;
+                    }
+                    if (end < len && source[end] === quote) {
+                        end += 1;
+                    }
+                }
+                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (ch === '"' || ch === "'") {
+                const quote = ch;
+                const isTriple = source[i + 1] === quote && source[i + 2] === quote;
+                let end = i + (isTriple ? 3 : 1);
+                if (isTriple) {
+                    const closeIdx = source.indexOf(quote.repeat(3), end);
+                    end = closeIdx === -1 ? len : closeIdx + 3;
+                } else {
+                    while (end < len && source[end] !== quote && source[end] !== '\n') {
+                        end += (source[end] === '\\' && end + 1 < len) ? 2 : 1;
+                    }
+                    if (end < len && source[end] === quote) {
+                        end += 1;
+                    }
+                }
+                appendToken(codeEl, 'tok-val', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/\d/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[0-9._xXbBoOa-fA-FjJ]/.test(source[end])) {
+                    end += 1;
+                }
+                appendToken(codeEl, 'tok-num', source.slice(i, end));
+                i = end;
+                continue;
+            }
+
+            if (/[a-zA-Z_]/.test(ch)) {
+                let end = i + 1;
+                while (end < len && /[a-zA-Z0-9_]/.test(source[end])) {
+                    end += 1;
+                }
+                const word = source.slice(i, end);
+                if (keywords.has(word)) {
+                    appendToken(codeEl, 'tok-kw', word);
+                } else if (builtins.has(word) && source[end] === '(') {
+                    appendToken(codeEl, 'tok-fn', word);
+                } else if (source[end] === '(') {
+                    appendToken(codeEl, 'tok-fn', word);
+                } else {
+                    appendToken(codeEl, 'tok-attr', word);
+                }
+                i = end;
+                continue;
+            }
+
+            if (/[{}()[\]:,.]/.test(ch)) {
+                appendToken(codeEl, 'tok-bracket', ch);
+                i += 1;
+                continue;
+            }
+
+            appendToken(codeEl, '', ch);
+            i += 1;
+        }
+
+        if (source.endsWith('\n')) {
+            codeEl.appendChild(document.createTextNode(' '));
+        }
+    }
+
     function renderHighlightedSql(codeEl, source) {
         const keywords = new Set([
             'SELECT', 'FROM', 'WHERE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET',
@@ -1756,8 +1816,90 @@
         const roleMeta = {
             html: { label: 'HTML', file: 'index.html' },
             css: { label: 'CSS', file: 'styles.css' },
-            js: { label: 'JS', file: 'script.js' }
+            js: { label: 'JS', file: 'script.js' },
+            python: { label: 'PYTHON', file: 'main.py' },
+            sql: { label: 'SQL', file: 'query.sql' }
         };
+
+        function loadExternalScript(src) {
+            return new Promise(function (resolve, reject) {
+                const existing = document.querySelector('script[src="' + src + '"]');
+                if (existing) {
+                    if (existing.getAttribute('data-loaded') === 'true') {
+                        resolve();
+                        return;
+                    }
+                    existing.addEventListener('load', resolve, { once: true });
+                    existing.addEventListener('error', function () { reject(new Error('Failed to load ' + src)); }, { once: true });
+                    return;
+                }
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.addEventListener('load', function () {
+                    s.setAttribute('data-loaded', 'true');
+                    resolve();
+                }, { once: true });
+                s.addEventListener('error', function () { reject(new Error('Failed to load ' + src)); }, { once: true });
+                document.head.appendChild(s);
+            });
+        }
+
+        function ensurePyodide() {
+            if (!window.__g1PyodidePromise) {
+                window.__g1PyodidePromise = loadExternalScript('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js')
+                    .then(function () {
+                        return window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/' });
+                    })
+                    .catch(function (err) {
+                        window.__g1PyodidePromise = null;
+                        throw err;
+                    });
+            }
+            return window.__g1PyodidePromise;
+        }
+
+        function ensureSqlJs() {
+            if (!window.__g1SqlJsPromise) {
+                window.__g1SqlJsPromise = loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js')
+                    .then(function () {
+                        return window.initSqlJs({
+                            locateFile: function (file) {
+                                return 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/' + file;
+                            }
+                        });
+                    })
+                    .catch(function (err) {
+                        window.__g1SqlJsPromise = null;
+                        throw err;
+                    });
+            }
+            return window.__g1SqlJsPromise;
+        }
+
+        function normalizeSqlForSqlite(rawSql) {
+            const notes = [];
+            const lines = rawSql.split('\n').filter(function (ln) {
+                const t = ln.trim();
+                if (/^psql\s+/i.test(t) || /^\\(c|l|dt|d|q|du|conninfo)\b/i.test(t) || /^CREATE\s+DATABASE\b/i.test(t) || /^DROP\s+DATABASE\b/i.test(t) || /^USE\s+/i.test(t)) {
+                    notes.push('Skipped psql/server command: ' + t);
+                    return false;
+                }
+                return true;
+            });
+            let sql = lines.join('\n');
+            sql = sql.replace(/\bSERIAL\s+PRIMARY\s+KEY\b/gi, 'INTEGER PRIMARY KEY AUTOINCREMENT');
+            sql = sql.replace(/\bSERIAL\b/gi, 'INTEGER');
+            sql = sql.replace(/\bBIGSERIAL\b/gi, 'INTEGER');
+            sql = sql.replace(/\bILIKE\b/gi, 'LIKE');
+            sql = sql.replace(/\bNOW\(\)/gi, 'CURRENT_TIMESTAMP');
+            sql = sql.replace(/\bALTER\s+TABLE\s+(\S+)\s+ALTER\s+COLUMN\s+[^\n;]+;/gi, function (m) {
+                notes.push('Skipped Postgres-specific ALTER COLUMN: ' + m.trim());
+                return '';
+            });
+            sql = sql.replace(/\bALTER\s+TABLE\s+(\S+)\s+DROP\s+COLUMN\s+/gi, 'ALTER TABLE $1 DROP COLUMN ');
+            return { sql: sql.trim(), notes: notes };
+        }
 
         const playgroundRegistry = new Map();
 
@@ -1786,9 +1928,16 @@
             rawTextareas.forEach(function (ta) {
                 const roleAttr = (ta.getAttribute('data-role') || '').trim().toLowerCase();
                 const langAttr = (ta.getAttribute('data-lang') || container.getAttribute('data-lang') || 'html').trim().toLowerCase();
-                const role = (roleAttr === 'html' || roleAttr === 'css' || roleAttr === 'js')
-                    ? roleAttr
-                    : (langAttr === 'css' || langAttr === 'js' ? langAttr : 'html');
+                let role = 'html';
+                if (roleAttr === 'html' || roleAttr === 'css' || roleAttr === 'js' || roleAttr === 'python' || roleAttr === 'sql') {
+                    role = roleAttr;
+                } else if (langAttr === 'css' || langAttr === 'js' || langAttr === 'javascript') {
+                    role = 'js' === langAttr || langAttr === 'javascript' ? 'js' : 'css';
+                } else if (langAttr === 'python' || langAttr === 'py') {
+                    role = 'python';
+                } else if (langAttr === 'sql' || langAttr === 'postgresql' || langAttr === 'postgres') {
+                    role = 'sql';
+                }
 
                 if (!editors[role]) {
                     editors[role] = {
@@ -1806,6 +1955,8 @@
 
             const defaultTabAttr = (container.getAttribute('data-default-tab') || '').trim().toLowerCase();
             let activeRole = editors[defaultTabAttr] ? defaultTabAttr : editorOrder[0];
+            const isTerminalMode = editorOrder.length === 1 && (activeRole === 'python' || activeRole === 'sql');
+            const initialExpectedOutput = container.getAttribute('data-expected-output') || '';
             let isPlaygroundOpen = false;
             let hasExecuted = false;
             let lastRenderedSignature = null;
@@ -1983,7 +2134,9 @@
 
                 const previewLabel = document.createElement('span');
                 previewLabel.className = 'playground-pane-label';
-                previewLabel.textContent = 'LIVE OUTPUT';
+                previewLabel.textContent = isTerminalMode
+                    ? (activeRole === 'python' ? 'PYTHON OUTPUT' : 'SQL OUTPUT')
+                    : 'LIVE OUTPUT';
 
                 const previewStatus = document.createElement('span');
                 previewStatus.className = 'playground-status-pill';
@@ -2000,6 +2153,11 @@
                 previewFrame.setAttribute('sandbox', 'allow-forms');
                 previewFrame.setAttribute('title', 'Output preview ' + (idx + 1));
 
+                const terminalWrap = document.createElement('div');
+                terminalWrap.className = 'playground-terminal-wrap';
+                terminalWrap.setAttribute('role', 'region');
+                terminalWrap.setAttribute('aria-live', 'polite');
+
                 const placeholder = document.createElement('div');
                 placeholder.className = 'playground-preview-placeholder';
 
@@ -2015,8 +2173,14 @@
                 placeholder.appendChild(placeholderText);
                 placeholder.appendChild(placeholderRunBtn);
 
-                previewWrap.appendChild(previewFrame);
-                previewWrap.appendChild(placeholder);
+                if (isTerminalMode) {
+                    previewWrap.appendChild(terminalWrap);
+                    previewFrame.hidden = true;
+                    placeholder.hidden = true;
+                } else {
+                    previewWrap.appendChild(previewFrame);
+                    previewWrap.appendChild(placeholder);
+                }
 
                 const consolePanel = document.createElement('div');
                 consolePanel.className = 'playground-console';
@@ -2087,6 +2251,10 @@
                         renderHighlightedCss(highlightCode, value);
                     } else if (activeRole === 'js') {
                         renderHighlightedJs(highlightCode, value);
+                    } else if (activeRole === 'python') {
+                        renderHighlightedPython(highlightCode, value);
+                    } else if (activeRole === 'sql') {
+                        renderHighlightedSql(highlightCode, value);
                     } else {
                         renderHighlightedHtml(highlightCode, value);
                     }
@@ -2114,10 +2282,185 @@
                     syncEditorVisuals();
                 }
 
+                function showTerminalText(text, isError, note) {
+                    terminalWrap.textContent = '';
+                    const pre = document.createElement('pre');
+                    pre.className = 'playground-terminal-pre' + (isError ? ' is-error' : '');
+                    pre.textContent = text;
+                    terminalWrap.appendChild(pre);
+                    if (note) {
+                        const p = document.createElement('p');
+                        p.className = 'playground-terminal-note';
+                        p.textContent = note;
+                        terminalWrap.appendChild(p);
+                    }
+                }
+
+                function showInitialTerminalOutput() {
+                    if (initialExpectedOutput) {
+                        showTerminalText(initialExpectedOutput, false, 'Expected output shown. Click Run to execute live in your browser.');
+                        setPreviewStatus('Expected', 'is-rendered');
+                    } else {
+                        showTerminalText('Click Run (or press Ctrl+Enter) to execute this ' + (activeRole === 'python' ? 'Python' : 'SQL') + ' code live in your browser.', false, '');
+                        setPreviewStatus('Ready', '');
+                    }
+                }
+
+                function runPythonPlayground(code, silent) {
+                    if (/\binput\s*\(/.test(code)) {
+                        showTerminalText('Interactive input() prompts are skipped in the browser runner. Edit variables directly and click Run.', false, 'Tip: replace input(...) with a test string or number to try it out.');
+                        setPreviewStatus('Edit Input', 'is-dirty');
+                        return;
+                    }
+                    setPreviewStatus('Running…', 'is-dirty');
+                    if (!window.__g1PyodidePromise) {
+                        showTerminalText('Loading Python 3 runtime (first run only)…', false, '');
+                    }
+                    ensurePyodide().then(function (pyodide) {
+                        const outLines = [];
+                        const errLines = [];
+                        pyodide.setStdout({ batched: function (line) { outLines.push(line); } });
+                        pyodide.setStderr({ batched: function (line) { errLines.push(line); } });
+                        return pyodide.runPythonAsync(code).then(function () {
+                            const out = outLines.join('\n');
+                            const err = errLines.join('\n');
+                            if (err) {
+                                showTerminalText((out ? out + '\n' : '') + err, true, 'Executed with Python 3 (Pyodide).');
+                                setPreviewStatus('Error', 'is-error');
+                            } else {
+                                showTerminalText(out || '(Finished with no printed output)', false, 'Executed live with Python 3.');
+                                setPreviewStatus('Executed', 'is-rendered');
+                            }
+                            if (!silent) {
+                                announce('Python code executed.');
+                            }
+                        }).catch(function (pyErr) {
+                            const out = outLines.join('\n');
+                            const msg = String(pyErr && pyErr.message ? pyErr.message : pyErr);
+                            const lines = msg.trim().split('\n');
+                            const compact = lines.length > 6 ? lines.slice(-6).join('\n') : msg.trim();
+                            showTerminalText((out ? out + '\n' : '') + compact, true, 'Executed live with Python 3.');
+                            setPreviewStatus('Error', 'is-error');
+                            if (!silent) {
+                                announce('Python code raised an error.');
+                            }
+                        });
+                    }).catch(function () {
+                        if (initialExpectedOutput) {
+                            showTerminalText(initialExpectedOutput, false, 'Live Python runtime could not be loaded (offline or blocked). Showing verified output.');
+                            setPreviewStatus('Expected', 'is-rendered');
+                        } else {
+                            showTerminalText('Could not load the in-browser Python runtime. Please check your internet connection and try again.', true, '');
+                            setPreviewStatus('Offline', 'is-error');
+                        }
+                    });
+                }
+
+                function runSqlPlayground(code, silent) {
+                    setPreviewStatus('Running…', 'is-dirty');
+                    if (!window.__g1SqlJsPromise) {
+                        showTerminalText('Loading SQL engine (first run only)…', false, '');
+                    }
+                    ensureSqlJs().then(function (SQL) {
+                        const db = new SQL.Database();
+                        const prep = normalizeSqlForSqlite(code);
+                        terminalWrap.textContent = '';
+                        if (!prep.sql) {
+                            showTerminalText('This block contains psql/server commands only.', false, prep.notes.join(' | '));
+                            setPreviewStatus('CLI Only', '');
+                            db.close();
+                            return;
+                        }
+                        try {
+                            const results = db.exec(prep.sql);
+                            if (results.length) {
+                                results.forEach(function (res) {
+                                    const wrap = document.createElement('div');
+                                    wrap.className = 'playground-sql-table-wrap';
+                                    const tbl = document.createElement('table');
+                                    tbl.className = 'playground-sql-table';
+                                    const thead = document.createElement('thead');
+                                    const htr = document.createElement('tr');
+                                    res.columns.forEach(function (col) {
+                                        const th = document.createElement('th');
+                                        th.textContent = col;
+                                        htr.appendChild(th);
+                                    });
+                                    thead.appendChild(htr);
+                                    tbl.appendChild(thead);
+                                    const tbody = document.createElement('tbody');
+                                    res.values.forEach(function (row) {
+                                        const tr = document.createElement('tr');
+                                        row.forEach(function (cell) {
+                                            const td = document.createElement('td');
+                                            td.textContent = cell === null ? 'NULL' : String(cell);
+                                            tr.appendChild(td);
+                                        });
+                                        tbody.appendChild(tr);
+                                    });
+                                    tbl.appendChild(tbody);
+                                    wrap.appendChild(tbl);
+                                    terminalWrap.appendChild(wrap);
+                                });
+                            } else {
+                                const pre = document.createElement('pre');
+                                pre.className = 'playground-terminal-pre';
+                                const modified = db.getRowsModified();
+                                pre.textContent = 'Query executed successfully.' + (modified ? ' (' + modified + ' row(s) affected)' : '');
+                                terminalWrap.appendChild(pre);
+                            }
+                            const noteText = ['Executed live in SQLite (in-memory).'].concat(prep.notes).join(' ');
+                            const noteEl = document.createElement('p');
+                            noteEl.className = 'playground-terminal-note';
+                            noteEl.textContent = noteText;
+                            terminalWrap.appendChild(noteEl);
+                            setPreviewStatus('Executed', 'is-rendered');
+                            if (!silent) {
+                                announce('SQL query executed.');
+                            }
+                        } catch (sqlErr) {
+                            const msg = String(sqlErr && sqlErr.message ? sqlErr.message : sqlErr);
+                            showTerminalText(msg, true, prep.notes.length ? prep.notes.join(' | ') : 'Note: standalone SELECT/JOIN queries need a CREATE TABLE + INSERT in the same box.');
+                            setPreviewStatus('Error', 'is-error');
+                        } finally {
+                            db.close();
+                        }
+                    }).catch(function () {
+                        if (initialExpectedOutput) {
+                            showTerminalText(initialExpectedOutput, false, 'Live SQL engine could not be loaded (offline or blocked). Showing verified output.');
+                            setPreviewStatus('Expected', 'is-rendered');
+                        } else {
+                            showTerminalText('Could not load the in-browser SQL engine. Please check your internet connection and try again.', true, '');
+                            setPreviewStatus('Offline', 'is-error');
+                        }
+                    });
+                }
+
                 function runPlayground(options) {
                     const force = Boolean(options && options.force);
                     const silent = Boolean(options && options.silent);
                     const sig = getCodeSignature();
+
+                    if (isTerminalMode) {
+                        if (!force && !hasExecuted) {
+                            hasExecuted = true;
+                            lastRenderedSignature = sig;
+                            showInitialTerminalOutput();
+                            return;
+                        }
+                        if (!force && hasExecuted && sig === lastRenderedSignature) {
+                            return;
+                        }
+                        hasExecuted = true;
+                        lastRenderedSignature = sig;
+                        const codeVal = editors[activeRole].textarea.value;
+                        if (activeRole === 'python') {
+                            runPythonPlayground(codeVal, silent);
+                        } else {
+                            runSqlPlayground(codeVal, silent);
+                        }
+                        return;
+                    }
 
                     if (!force && hasExecuted && sig === lastRenderedSignature) {
                         placeholder.hidden = true;
@@ -2177,7 +2520,11 @@
                     consolePanel.textContent = '';
                     consolePanel.hidden = true;
                     syncEditorVisuals();
-                    if (isPlaygroundOpen || hasExecuted) {
+                    if (isTerminalMode) {
+                        hasExecuted = true;
+                        lastRenderedSignature = getCodeSignature();
+                        showInitialTerminalOutput();
+                    } else if (isPlaygroundOpen || hasExecuted) {
                         runPlayground({ force: true, silent: true });
                     }
                     announce('Playground reset to original code and output.');
@@ -2187,7 +2534,7 @@
                     frame: previewFrame,
                     onSandboxMessage: appendConsoleLine,
                     refreshTheme: function () {
-                        if (hasExecuted) {
+                        if (!isTerminalMode && hasExecuted) {
                             runPlayground({ force: true, silent: true });
                         }
                     }
@@ -2252,18 +2599,22 @@
                             const start = ta.selectionStart;
                             const end = ta.selectionEnd;
                             const value = ta.value;
+                            const indentUnit = role === 'python' ? '    ' : '  ';
+                            const indentLen = indentUnit.length;
 
                             if (event.shiftKey) {
                                 const lineStart = value.lastIndexOf('\n', start - 1) + 1;
-                                if (value.slice(lineStart, lineStart + 2) === '  ') {
-                                    ta.value = value.slice(0, lineStart) + value.slice(lineStart + 2);
-                                    const nextStart = Math.max(lineStart, start - 2);
-                                    const nextEnd = Math.max(lineStart, end - 2);
+                                const leading = value.slice(lineStart, lineStart + indentLen);
+                                const removeLen = leading.startsWith(indentUnit) ? indentLen : (leading.startsWith('  ') ? 2 : 0);
+                                if (removeLen) {
+                                    ta.value = value.slice(0, lineStart) + value.slice(lineStart + removeLen);
+                                    const nextStart = Math.max(lineStart, start - removeLen);
+                                    const nextEnd = Math.max(lineStart, end - removeLen);
                                     ta.setSelectionRange(nextStart, nextEnd);
                                 }
                             } else {
-                                ta.value = value.slice(0, start) + '  ' + value.slice(end);
-                                ta.setSelectionRange(start + 2, start + 2);
+                                ta.value = value.slice(0, start) + indentUnit + value.slice(end);
+                                ta.setSelectionRange(start + indentLen, start + indentLen);
                             }
 
                             syncEditorVisuals();
@@ -2323,6 +2674,8 @@
        ---------------------------------------------------------------------- */
     function highlightStaticCodeElement(panel, codeEl, rawCode, labelText) {
         const hasHtmlClass = panel.classList.contains('static-code-html');
+        const hasPythonClass = panel.classList.contains('static-code-python') ||
+            /\bPYTHON\b|\bPY\b/i.test(labelText);
         const hasSqlClass = panel.classList.contains('static-code-sql') ||
             /\bSQL\b|\bPSQL\b|\bPOSTGRES/i.test(labelText);
         const hasYamlClass = panel.classList.contains('static-code-yaml') ||
@@ -2338,6 +2691,8 @@
 
         if (hasHtmlClass) {
             renderHighlightedHtml(codeEl, rawCode);
+        } else if (hasPythonClass) {
+            renderHighlightedPython(codeEl, rawCode);
         } else if (hasJsClass) {
             renderHighlightedJs(codeEl, rawCode);
         } else if (hasSqlClass) {
@@ -4496,6 +4851,7 @@
             { title: 'Computer Basics Review', meta: 'Web Review · Essential computer & OS concepts', href: 'webreview.html#computer-basics-review', group: 'Modules', keywords: 'computer basics os hardware software files review' },
             { title: 'Relational Databases Course', meta: 'SQL, PostgreSQL, Bash scripting, Git & Nano fundamentals', href: 'database.html', group: 'Pages', keywords: 'database sql postgresql bash git terminal nano relational' },
             { title: 'Relational Databases Review', meta: 'Databases · Bash, SQL, PostgreSQL, normalization & Git review', href: 'database.html#relational-databases-review', group: 'Modules', keywords: 'relational databases review bash sql postgresql joins normalization git github' },
+            { title: 'Python Course', meta: 'Basics, strings, loops, dicts, regex, OOP, data structures, graphs & DP', href: 'pyth.html', group: 'Pages', keywords: 'python oop classes recursion algorithms graphs trees dynamic programming data structures freecodecamp' },
             { title: 'Computer Hardware Guide', meta: 'CPU, RAM, motherboard, GPU, PSU, storage & peripherals', href: 'computer-hardware-guide.html', group: 'Pages', keywords: 'hardware cpu ram gpu motherboard storage ssd psu cooling peripherals' },
             { title: 'PC Build Guide', meta: 'Step-by-step computer assembly, safety & first boot', href: 'build-guide.html', group: 'Pages', keywords: 'build pc assembly thermal paste cables bios boot' },
             { title: 'Number Conversions Guide', meta: 'Binary, decimal, octal, hex & interactive column math', href: 'conversions.html', group: 'Pages', keywords: 'number conversions binary decimal octal hexadecimal arithmetic carry borrow' }

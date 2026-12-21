@@ -69,6 +69,7 @@
             <li><a href="webrespo.html#css-curriculum" class="sub-nav-link">CSS</a></li>
             <li><a href="webreview.html" class="sub-nav-link">Web Review</a></li>
             <li><a href="database.html" class="sub-nav-link">Databases</a></li>
+            <li><a href="pyth.html" class="sub-nav-link">Python</a></li>
             <li><a href="computer-hardware-guide.html" class="sub-nav-link">Hardware</a></li>
             <li><a href="build-guide.html" class="sub-nav-link">PC Build</a></li>
             <li><a href="conversions.html" class="sub-nav-link" aria-current="page">Conversions</a></li>
@@ -105,10 +106,6 @@
 
         <section>
             <h2>1. Decimal Number System (Base-10)</h2>
-            <p>The <strong class="study-term">decimal system</strong> consists of <strong>10 digits</strong> (0 through 9). Each column position represents a <strong>power of 10</strong>, making every place value <em>ten times greater</em> than the column to its right.</p>
-
-            <div class="conv-lab" data-conv-lab="decimal"></div>
-
             <div class="video-container">
                 <iframe
                     src="https://www.youtube.com/embed/FFDMzbrEXaE?start=0&end=76"
@@ -121,6 +118,9 @@
                 <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
                 <em>The Organic Chemistry Tutor</em>
             </p>
+            <p>The <strong class="study-term">decimal system</strong> consists of <strong>10 digits</strong> (0 through 9). Each column position represents a <strong>power of 10</strong>, making every place value <em>ten times greater</em> than the column to its right.</p>
+
+            <div class="conv-lab" data-conv-lab="decimal"></div>
         </section>
 
         <section>
@@ -128,15 +128,6 @@
             <p>The <strong class="study-term">binary system</strong> uses <em>only</em> two symbols (0 and 1). Each binary digit is called a <strong class="study-term">bit</strong>. Electronic circuits apply <strong>logic gates</strong> to store and compute binary values column by column.</p>
 
             <h3>Decimal to Binary Conversion (Vertical Repeated Division)</h3>
-            <ol>
-                <li>Divide the decimal number <strong>vertically by 2</strong>.</li>
-                <li>Record each <strong>integer quotient</strong> and <strong>remainder</strong> (0 or 1).</li>
-                <li>Repeat <em>until the quotient reaches 0</em>.</li>
-                <li>Read remainders from <strong>bottom to top</strong> (<strong class="study-term">Most Significant Bit</strong> to <strong class="study-term">Least Significant Bit</strong>).</li>
-            </ol>
-
-            <div class="conv-lab" data-conv-lab="dec-to-bin"></div>
-
             <div class="video-container">
                 <iframe
                     src="https://www.youtube.com/embed/rsxT4FfRBaM?start=443&end=586"
@@ -149,8 +140,28 @@
                 <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
                 <em>The Organic Chemistry Tutor</em>
             </p>
+            <ol>
+                <li>Divide the decimal number <strong>vertically by 2</strong>.</li>
+                <li>Record each <strong>integer quotient</strong> and <strong>remainder</strong> (0 or 1).</li>
+                <li>Repeat <em>until the quotient reaches 0</em>.</li>
+                <li>Read remainders from <strong>bottom to top</strong> (<strong class="study-term">Most Significant Bit</strong> to <strong class="study-term">Least Significant Bit</strong>).</li>
+            </ol>
+
+            <div class="conv-lab" data-conv-lab="dec-to-bin"></div>
 
             <h3>Vertical Column Arithmetic &amp; Carrying Process</h3>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/C5EkxfNEMjE?start=0&end=840"
+                    title="How To Add and Subtract Binary Numbers"
+                    loading="lazy"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <p class="video-attribution">
+                <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                <em>The Organic Chemistry Tutor</em>
+            </p>
             <p>Step through stacked column equations <em>right-to-left</em> to observe how <strong class="study-term">carrying</strong> (<code>+1</code> when a column reaches or exceeds its base) and <strong class="study-term">borrowing</strong> work in both Decimal and Binary arithmetic.</p>
 
             <div class="conv-lab" data-conv-lab="column-arith"></div>
@@ -188,26 +199,10 @@
                     </tbody>
                 </table>
             </div>
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube.com/embed/C5EkxfNEMjE?start=0&end=840"
-                    title="How To Add and Subtract Binary Numbers"
-                    loading="lazy"
-                    allowfullscreen
-                ></iframe>
-            </div>
-            <p class="video-attribution">
-                <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
-                <em>The Organic Chemistry Tutor</em>
-            </p>
         </section>
 
         <section>
             <h2>3. Octal Number System (Base-8)</h2>
-            <p>The <strong class="study-term">octal number system</strong> uses digits <strong>0 through 7</strong>, where each position represents a <strong>power of 8</strong> (8<sup>0</sup>, 8<sup>1</sup>, 8<sup>2</sup>...). Convert decimal values by dividing vertically by 8, <em>or</em> convert binary values by grouping <strong>3 bits</strong> from right to left.</p>
-
-            <div class="conv-lab" data-conv-lab="octal"></div>
-
             <div class="video-container">
                 <iframe
                     src="https://www.youtube.com/embed/FFDMzbrEXaE?start=389&end=522"
@@ -220,14 +215,13 @@
                 <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
                 <em>The Organic Chemistry Tutor</em>
             </p>
+            <p>The <strong class="study-term">octal number system</strong> uses digits <strong>0 through 7</strong>, where each position represents a <strong>power of 8</strong> (8<sup>0</sup>, 8<sup>1</sup>, 8<sup>2</sup>...). Convert decimal values by dividing vertically by 8, <em>or</em> convert binary values by grouping <strong>3 bits</strong> from right to left.</p>
+
+            <div class="conv-lab" data-conv-lab="octal"></div>
         </section>
 
         <section>
             <h2>4. Hexadecimal Number System (Base-16)</h2>
-            <p>The <strong class="study-term">hexadecimal system</strong> uses <strong>16 symbols</strong>: 0&ndash;9 plus letters A&ndash;F for values 10&ndash;15 (A=10, B=11, C=12, D=13, E=14, F=15). Divide decimal numbers vertically by 16 <em>or</em> split binary numbers into <strong class="study-term">4-bit nibbles</strong>.</p>
-
-            <div class="conv-lab" data-conv-lab="hex"></div>
-
             <div class="video-container">
                 <iframe
                     src="https://www.youtube.com/embed/QJW6qnfhC70?start=540&end=723"
@@ -240,10 +234,25 @@
                 <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
                 <em>The Organic Chemistry Tutor</em>
             </p>
+            <p>The <strong class="study-term">hexadecimal system</strong> uses <strong>16 symbols</strong>: 0&ndash;9 plus letters A&ndash;F for values 10&ndash;15 (A=10, B=11, C=12, D=13, E=14, F=15). Divide decimal numbers vertically by 16 <em>or</em> split binary numbers into <strong class="study-term">4-bit nibbles</strong>.</p>
+
+            <div class="conv-lab" data-conv-lab="hex"></div>
         </section>
 
         <section>
             <h2>Number Systems Reference Table (0 to 15)</h2>
+            <div class="video-container">
+                <iframe
+                    src="https://www.youtube.com/embed/tSLKOKGQq0Y?start=0&end=260"
+                    title="Binary to Hexadecimal &amp; Grouping Reference"
+                    loading="lazy"
+                    allowfullscreen
+                ></iframe>
+            </div>
+            <p class="video-attribution">
+                <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
+                <em>The Organic Chemistry Tutor</em>
+            </p>
             <div class="table-scroll">
                 <table>
                     <thead>
@@ -274,18 +283,6 @@
                     </tbody>
                 </table>
             </div>
-            <div class="video-container">
-                <iframe
-                    src="https://www.youtube.com/embed/tSLKOKGQq0Y?start=0&end=260"
-                    title="Binary to Hexadecimal &amp; Grouping Reference"
-                    loading="lazy"
-                    allowfullscreen
-                ></iframe>
-            </div>
-            <p class="video-attribution">
-                <img src="images/ytlogo.png" alt="YouTube" class="youtube-source-logo" />
-                <em>The Organic Chemistry Tutor</em>
-            </p>
             <p>External Practice Tool: <a href="https://www.rapidtables.com/convert/number/decimal-to-binary.html" target="_blank" rel="noopener noreferrer">Interactive Number System Converter</a></p>
         </section>
     </main>
