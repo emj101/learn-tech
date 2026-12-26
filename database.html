@@ -828,15 +828,25 @@ code .</code></pre>
                         </ul>
                         <div class="static-code-panel static-code-bash is-syntax-ref">
                             <div class="static-code-label">BASH &mdash; ESSENTIAL FILE &amp; DIRECTORY COMMANDS</div>
-                            <pre><code>pwd
+                            <pre><code># Print the current working directory path
+pwd
+# Move into the /var/www/app directory
 cd /var/www/app
+# List all files (including hidden) with details
 ls -la
+# Create a folder and an empty file inside it
 mkdir configs &amp;&amp; touch configs/notes.txt
+# Write text to a file (overwrites existing content)
 echo "server=prod" &gt; configs/notes.txt
+# Append text to the end of a file
 echo "port=5432" &gt;&gt; configs/notes.txt
+# Print the contents of the file
 cat configs/notes.txt
+# Recursively copy the folder to a backup
 cp -r configs configs-backup
+# Force-remove the backup folder and its contents
 rm -rf configs-backup
+# Open the manual page for ls
 man ls</code></pre>
                         </div>
                     </section>
@@ -867,13 +877,21 @@ man ls</code></pre>
                         </ul>
                         <div class="static-code-panel static-code-bash is-syntax-ref">
                             <div class="static-code-label">BASH &mdash; SHORT FLAGS, LONG FLAGS &amp; OPTION VALUES</div>
-                            <pre><code>ls --version
+                            <pre><code># Display the installed version of ls (long flag)
+ls --version
+# Show usage help for ls (long flag)
 ls --help
+# List all files including dotfiles (short flag)
 ls -a
+# Combined short flags: all, human-readable sizes, block size
 ls -ahs
+# Short flag with a space-separated value (set width to 50)
 ls -w 50
+# Long flag with an equals-separated value
 ls --width=50
+# Long flag with a space-separated value
 ls --width 50
+# Disable colored output with an option value
 ls --color=never</code></pre>
                         </div>
                     </section>
@@ -1048,7 +1066,8 @@ CREATE TABLE delivery_orders (
                             <li><strong>Date &amp; Time:</strong> <code>DATE</code> (calendar date), <code>TIME</code> (time of day), <code>TIMESTAMP</code> (date + time), and <code>TIMESTAMP WITH TIME ZONE</code> (stored in UTC).</li>
                         </ul>
                         <div class="code-playground" data-lang="SQL">
-    <textarea class="playground-textarea" data-role="sql" data-lang="sql">CREATE TABLE events (
+    <textarea class="playground-textarea" data-role="sql" data-lang="sql">-- Create an events table with a unique ID and name column
+CREATE TABLE events (
     id SERIAL PRIMARY KEY,
     title VARCHAR(120) NOT NULL,
     description TEXT,
@@ -1513,7 +1532,8 @@ for (const order of orders) {
                         </div>
                         <div class="static-code-panel static-code-sql is-syntax-ref">
                             <div class="static-code-label">SQL &mdash; SINGLE JOIN QUERY SOLUTION (1 ROUND TRIP)</div>
-                            <pre><code>SELECT
+                            <pre><code>-- Fetch orders with matching customer names in one JOIN query
+SELECT
     orders.order_id,
     orders.product,
     orders.quantity,
@@ -1558,7 +1578,8 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                         </p>
                         <div class="static-code-panel static-code-bash is-syntax-ref">
                             <div class="static-code-label">BASH &mdash; OPENING FILES &amp; READING NANO SHORTCUT BAR</div>
-                            <pre><code>nano &lt;filename&gt;
+                            <pre><code># Open or create a file in the nano terminal editor
+nano &lt;filename&gt;
 
 # Bottom shortcut bar notation:
 # ^  = Hold Ctrl + key    (e.g., ^G Help, ^O Write Out, ^X Exit, ^\ Replace)
@@ -1784,7 +1805,8 @@ git commit -S -m "feat: signed commit"</code></pre>
                         </ul>
                         <div class="static-code-panel static-code-git is-syntax-ref">
                             <div class="static-code-label">GIT &mdash; INIT, STAGE, COMMIT, LOG &amp; PUSH</div>
-                            <pre><code>git init
+                            <pre><code># Initialize a new Git repository, stage, commit, inspect history, and push
+git init
 ls -a
 git status
 
@@ -1897,7 +1919,9 @@ git push -u origin feature</code></pre>
                         </ul>
                         <div class="static-code-panel static-code-git is-syntax-ref">
                             <div class="static-code-label">GIT &mdash; UPDATING LOCAL MAIN AFTER PR MERGE</div>
-                            <pre><code>git checkout main
+                            <pre><code># Switch back to the local main branch
+git checkout main
+# Fetch and merge the latest changes from origin/main
 git pull</code></pre>
                         </div>
                     </section>
@@ -1955,7 +1979,8 @@ git pull</code></pre>
                         </p>
                         <div class="static-code-panel static-code-html is-syntax-ref">
                             <div class="static-code-label">HTML &mdash; BASIC STARTER PAGE FOR GITHUB PAGES</div>
-                            <pre><code>&lt;!DOCTYPE html&gt;
+                            <pre><code>&lt;!-- Minimal starter HTML page for publishing on GitHub Pages --&gt;
+&lt;!DOCTYPE html&gt;
 &lt;html&gt;
   &lt;head&gt;
     &lt;title&gt;freeCodeCamp&lt;/title&gt;
@@ -2141,7 +2166,8 @@ git rebase --continue</code></pre>
                         </p>
                         <div class="static-code-panel static-code-yaml is-syntax-ref">
                             <div class="static-code-label">YAML &mdash; GITHUB ACTIONS WORKFLOW (.github/workflows/ci.yml)</div>
-                            <pre><code>name: Node.js CI
+                            <pre><code># GitHub Actions workflow that runs checks on push or pull request
+name: Node.js CI
 on:
   push:
     branches:
@@ -2225,8 +2251,11 @@ jobs:
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; BASH / SHELL CHECK</div>
-                        <pre><code>echo "$SHELL"
+                        <pre><code># Print the path of the current default shell
+echo "$SHELL"
+# Show the installed GNU Bash version
 bash --version
+# Print the current working directory path
 pwd</code></pre>
                     </div>
                 </section>
@@ -2321,13 +2350,21 @@ pwd</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; BASH COMMANDS</div>
-                        <pre><code>mkdir practice_dir
+                        <pre><code># Create a new folder named practice_dir
+mkdir practice_dir
+# Change into the newly created folder
 cd practice_dir
+# Create an empty file named notes.txt
 touch notes.txt
+# List all files with permissions and sizes
 ls -la
+# Rename notes.txt to study_notes.txt
 mv notes.txt study_notes.txt
+# Write a line of text into study_notes.txt
 echo "Hello from Bash" &gt; study_notes.txt
+# Display the contents of study_notes.txt
 cat study_notes.txt
+# Search recursively for all .txt files
 find . -name "*.txt"</code></pre>
                     </div>
                 </section>
@@ -2421,7 +2458,8 @@ find . -name "*.txt"</code></pre>
                         <li><strong>Data Integrity</strong>: Enforced using keys and data types. Ensures consistency and accuracy of stored data.</li>
                     </ul>
                     <div class="code-playground" data-lang="SQL">
-    <textarea class="playground-textarea" data-role="sql" data-lang="sql">CREATE TABLE customers (
+    <textarea class="playground-textarea" data-role="sql" data-lang="sql">-- Create a customers table storing unique customer records
+CREATE TABLE customers (
     customer_id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
@@ -2456,7 +2494,8 @@ CREATE TABLE orders (
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; BASIC QUERY WITH WHERE</div>
-                        <pre><code>SELECT * FROM dogs WHERE age &lt; 3;</code></pre>
+                        <pre><code>-- Filter rows matching a condition using WHERE
+SELECT * FROM dogs WHERE age &lt; 3;</code></pre>
                     </div>
                     <ul>
                         <li><strong>WHERE clause</strong>: Filter results based on conditions. Use comparison operators like <code>&lt;</code>, <code>=</code>, <code>&gt;</code>, etc.</li>
@@ -2464,7 +2503,8 @@ CREATE TABLE orders (
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; SELECT WITH ORDER BY</div>
-                        <pre><code>SELECT columns FROM table_name ORDER BY column_name;</code></pre>
+                        <pre><code>-- Sort returned rows by a specified column using ORDER BY
+SELECT columns FROM table_name ORDER BY column_name;</code></pre>
                     </div>
                 </section>
 
@@ -2489,42 +2529,48 @@ CREATE TABLE orders (
                         <li><code>CREATE TABLE</code> Statement: This statement is used to <strong class="study-term">create a new table</strong> in a database.</li>
                     </ul>
                     <div class="code-playground" data-lang="SQL">
-    <textarea class="playground-textarea" data-role="sql" data-lang="sql">CREATE TABLE first_table();</textarea>
+    <textarea class="playground-textarea" data-role="sql" data-lang="sql">-- Create a minimal empty table using CREATE TABLE
+CREATE TABLE first_table();</textarea>
 </div>
                     <ul>
                         <li><code>ALTER TABLE ADD COLUMN</code> Statement: This statement is used to add a column to an existing table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DROP COLUMN</div>
-                        <pre><code>ALTER TABLE table_name DROP COLUMN column_name;</code></pre>
+                        <pre><code>-- Remove an existing column from a table
+ALTER TABLE table_name DROP COLUMN column_name;</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE RENAME COLUMN</code> Statement: This statement is used to rename a column in a table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; RENAME COLUMN</div>
-                        <pre><code>ALTER TABLE table_name RENAME COLUMN column_name TO new_name;</code></pre>
+                        <pre><code>-- Rename an existing column without losing data
+ALTER TABLE table_name RENAME COLUMN column_name TO new_name;</code></pre>
                     </div>
                     <ul>
                         <li><code>DROP TABLE</code> Statement: This statement is used to drop an entire table from the database.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DROP TABLE</div>
-                        <pre><code>DROP TABLE table_name;</code></pre>
+                        <pre><code>-- Permanently delete a table and all of its rows
+DROP TABLE table_name;</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER DATABASE RENAME</code> Statement: This statement is used to rename a database.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; ALTER DATABASE RENAME</div>
-                        <pre><code>ALTER DATABASE database_name RENAME TO new_database_name;</code></pre>
+                        <pre><code>-- Rename an existing database
+ALTER DATABASE database_name RENAME TO new_database_name;</code></pre>
                     </div>
                     <ul>
                         <li><code>DROP DATABASE</code> Statement: This statement is used to drop an entire database.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DROP DATABASE</div>
-                        <pre><code>DROP DATABASE database_name;</code></pre>
+                        <pre><code>-- Permanently delete a database and all of its tables
+DROP DATABASE database_name;</code></pre>
                     </div>
                 </section>
 
@@ -2550,63 +2596,72 @@ CREATE TABLE orders (
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; ADD COLUMN WITH CONSTRAINT</div>
-                        <pre><code>ALTER TABLE table_name ADD COLUMN column_name DATATYPE CONSTRAINT;</code></pre>
+                        <pre><code>-- Add a new column with a data type and constraint
+ALTER TABLE table_name ADD COLUMN column_name DATATYPE CONSTRAINT;</code></pre>
                     </div>
                     <ul>
                         <li><code>NOT NULL</code> Constraint: This constraint ensures that a column cannot have NULL values.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; NOT NULL CONSTRAINT</div>
-                        <pre><code>column_name VARCHAR(50) NOT NULL</code></pre>
+                        <pre><code>-- Prevent NULL (missing) values in this column
+column_name VARCHAR(50) NOT NULL</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE ADD PRIMARY KEY</code> Statement: This statement is used to add a primary key constraint to a table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; ADD PRIMARY KEY</div>
-                        <pre><code>ALTER TABLE table_name ADD PRIMARY KEY(column_name);</code></pre>
+                        <pre><code>-- Set a column as the table primary key
+ALTER TABLE table_name ADD PRIMARY KEY(column_name);</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE DROP CONSTRAINT</code> Statement: This statement is used to drop a constraint from a table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DROP CONSTRAINT</div>
-                        <pre><code>ALTER TABLE table_name DROP CONSTRAINT constraint_name;</code></pre>
+                        <pre><code>-- Remove a named constraint from a table
+ALTER TABLE table_name DROP CONSTRAINT constraint_name;</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE ADD COLUMN</code> with Foreign Key: This statement is used to add a foreign key column that references another table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; ADD FOREIGN KEY COLUMN</div>
-                        <pre><code>ALTER TABLE table_name ADD COLUMN column_name DATATYPE REFERENCES referenced_table_name(referenced_column_name);</code></pre>
+                        <pre><code>-- Add a foreign key column referencing another table
+ALTER TABLE table_name ADD COLUMN column_name DATATYPE REFERENCES referenced_table_name(referenced_column_name);</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE ADD UNIQUE</code> Statement: This statement is used to add a UNIQUE constraint to a column.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; ADD UNIQUE</div>
-                        <pre><code>ALTER TABLE table_name ADD UNIQUE(column_name);</code></pre>
+                        <pre><code>-- Enforce unique values across all rows in this column
+ALTER TABLE table_name ADD UNIQUE(column_name);</code></pre>
                     </div>
                     <ul>
                         <li><code>ALTER TABLE ALTER COLUMN SET NOT NULL</code> Statement: This statement is used to set a NOT NULL constraint on an existing column.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; SET NOT NULL</div>
-                        <pre><code>ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;</code></pre>
+                        <pre><code>-- Update an existing column to reject NULL values
+ALTER TABLE table_name ALTER COLUMN column_name SET NOT NULL;</code></pre>
                     </div>
                     <ul>
                         <li><code>INSERT</code> Statement with NULL Values: This statement demonstrates how to insert NULL values into a table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL INSERT WITH NULL</div>
-                        <pre><code>INSERT INTO table_name (column_1, column_2)
+                        <pre><code>-- Insert a row where an optional column is explicitly NULL
+INSERT INTO table_name (column_1, column_2)
 VALUES ('value1', NULL);</code></pre>
                     </div>
                     <ul>
                         <li><strong class="study-term">Composite Primary Key</strong>: This constraint defines a primary key that consists of multiple columns.</li>
                     </ul>
                     <div class="code-playground" data-lang="SQL">
-    <textarea class="playground-textarea" data-role="sql" data-lang="sql">CREATE TABLE course_enrollments (
+    <textarea class="playground-textarea" data-role="sql" data-lang="sql">-- Create a junction table with a composite primary key
+CREATE TABLE course_enrollments (
     student_id INT,
     course_id INT,
     PRIMARY KEY (student_id, course_id)
@@ -2636,21 +2691,24 @@ VALUES ('value1', NULL);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; INSERT SINGLE ROW</div>
-                        <pre><code>INSERT INTO table_name(column_1, column_2) VALUES(value1, value2);</code></pre>
+                        <pre><code>-- Insert one row by specifying target columns and values
+INSERT INTO table_name(column_1, column_2) VALUES(value1, value2);</code></pre>
                     </div>
                     <ul>
                         <li><code>INSERT</code> Statement with Omitted Columns: This statement shows how to insert values <em>without explicitly listing the column names</em>, relying on the default column order in the table.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; INSERT WITH OMITTED COLUMNS</div>
-                        <pre><code>INSERT INTO dogs VALUES ('Gino', 3);</code></pre>
+                        <pre><code>-- Insert a row supplying values for every column in order
+INSERT INTO dogs VALUES ('Gino', 3);</code></pre>
                     </div>
                     <ul>
                         <li><code>INSERT</code> Statement with Multiple Rows: This statement is used to insert multiple rows into a table in a single operation.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; INSERT MULTIPLE ROWS</div>
-                        <pre><code>INSERT INTO dogs (name, age) VALUES
+                        <pre><code>-- Insert multiple rows in a single INSERT statement
+INSERT INTO dogs (name, age) VALUES
 ('Gino', 3),
 ('Nora', 2);</code></pre>
                     </div>
@@ -2659,14 +2717,16 @@ VALUES ('value1', NULL);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; UPDATE</div>
-                        <pre><code>UPDATE table_name SET column_name=new_value WHERE condition;</code></pre>
+                        <pre><code>-- Modify existing rows matching the WHERE condition
+UPDATE table_name SET column_name=new_value WHERE condition;</code></pre>
                     </div>
                     <ul>
                         <li><code>DELETE</code> Statement: This statement is used to delete rows from a table based on a condition.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DELETE</div>
-                        <pre><code>DELETE FROM table_name WHERE condition;</code></pre>
+                        <pre><code>-- Delete rows matching the WHERE condition
+DELETE FROM table_name WHERE condition;</code></pre>
                     </div>
                 </section>
 
@@ -2692,21 +2752,24 @@ VALUES ('value1', NULL);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; NUMERIC</div>
-                        <pre><code>price NUMERIC(10, 2)</code></pre>
+                        <pre><code>-- Exact fixed-point decimal (10 total digits, 2 after decimal)
+price NUMERIC(10, 2)</code></pre>
                     </div>
                     <ul>
                         <li><code>TEXT</code> Data Type: This data type is used to store variable-length character strings with no specific length limit.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; TEXT</div>
-                        <pre><code>column_name TEXT</code></pre>
+                        <pre><code>-- Variable-length text string with no fixed length limit
+column_name TEXT</code></pre>
                     </div>
                     <ul>
                         <li><code>INTEGER</code> Data Type: This data type is used to store whole numbers without decimal places.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; INTEGER</div>
-                        <pre><code>units_sold INTEGER</code></pre>
+                        <pre><code>-- Standard whole-number integer column
+units_sold INTEGER</code></pre>
                     </div>
                     <ul>
                         <li><code>SMALLINT</code> and <code>BIGINT</code> Data Types: These are variants of INTEGER with smaller and larger ranges respectively.</li>
@@ -2714,35 +2777,40 @@ VALUES ('value1', NULL);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; AUTO_INCREMENT</div>
-                        <pre><code>id INT AUTO_INCREMENT</code></pre>
+                        <pre><code>-- Automatically increment ID for each inserted row (MySQL)
+id INT AUTO_INCREMENT</code></pre>
                     </div>
                     <ul>
                         <li><code>VARCHAR</code> Data Type: This data type is used to store variable-length character strings with a specified maximum length.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; VARCHAR</div>
-                        <pre><code>name VARCHAR(50)</code></pre>
+                        <pre><code>-- Variable-length string up to 50 characters
+name VARCHAR(50)</code></pre>
                     </div>
                     <ul>
                         <li><code>DATE</code> Data Type: This data type is used to store date values (year, month, day).</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; DATE</div>
-                        <pre><code>event_date DATE</code></pre>
+                        <pre><code>-- Calendar date value (YYYY-MM-DD)
+event_date DATE</code></pre>
                     </div>
                     <ul>
                         <li><code>TIME</code> Data Type: This data type is used to store time values (hour, minute, second).</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; TIME</div>
-                        <pre><code>start_time TIME</code></pre>
+                        <pre><code>-- Time of day value (HH:MM:SS)
+start_time TIME</code></pre>
                     </div>
                     <ul>
                         <li><code>TIMESTAMP</code> Data Type: This data type is used to store date and time values, optionally with time zone information.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; TIMESTAMP</div>
-                        <pre><code>event_timestamp TIMESTAMP
+                        <pre><code>-- Combined date and time value
+event_timestamp TIMESTAMP
 event_timestamp TIMESTAMP WITH TIME ZONE</code></pre>
                     </div>
                     <ul>
@@ -2750,7 +2818,8 @@ event_timestamp TIMESTAMP WITH TIME ZONE</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; BOOLEAN</div>
-                        <pre><code>is_active BOOLEAN</code></pre>
+                        <pre><code>-- True or false boolean flag
+is_active BOOLEAN</code></pre>
                     </div>
                 </section>
 
@@ -2801,13 +2870,15 @@ Tables: customers &rarr; orders</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; JUNCTION TABLE (EXCERPT)</div>
-                        <pre><code>CREATE TABLE books_authors (
+                        <pre><code>-- Junction table linking two tables in a many-to-many relationship
+CREATE TABLE books_authors (
     author_id INT REFERENCES authors(id),</code></pre>
                     </div>
                     <p>An employee table where each employee may report to another employee.</p>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SUPPLEMENTARY CODE EXAMPLE &mdash; SQL MANY-TO-MANY &amp; SELF-REFERENCING</div>
-                        <pre><code>CREATE TABLE books_authors (
+                        <pre><code>-- Many-to-many junction table and self-referencing hierarchy example
+CREATE TABLE books_authors (
     author_id INT REFERENCES authors(id),
     book_id INT REFERENCES books(id),
     PRIMARY KEY (author_id, book_id)
@@ -2843,7 +2914,8 @@ CREATE TABLE employees (
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; INNER JOIN</div>
-                        <pre><code>SELECT *
+                        <pre><code>-- Return only rows with matching keys in both tables
+SELECT *
 FROM products
 INNER JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </div>
@@ -2852,7 +2924,8 @@ INNER JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; FULL OUTER JOIN</div>
-                        <pre><code>SELECT *
+                        <pre><code>-- Return all rows from both tables, filling unmatched sides with NULL
+SELECT *
 FROM products
 FULL OUTER JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </div>
@@ -2861,7 +2934,8 @@ FULL OUTER JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; LEFT OUTER JOIN</div>
-                        <pre><code>SELECT *
+                        <pre><code>-- Return all left-table rows plus matching right-table rows
+SELECT *
 FROM products
 LEFT JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </div>
@@ -2870,7 +2944,8 @@ LEFT JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; RIGHT OUTER JOIN</div>
-                        <pre><code>SELECT *
+                        <pre><code>-- Return all right-table rows plus matching left-table rows
+SELECT *
 FROM products
 RIGHT JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </div>
@@ -2879,7 +2954,8 @@ RIGHT JOIN sales ON products.product_id = sales.product_id;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; SELF JOIN</div>
-                        <pre><code>SELECT A.column_name, B.column_name
+                        <pre><code>-- Join a table to itself using aliases to compare related rows
+SELECT A.column_name, B.column_name
 FROM table_name A
 JOIN table_name B ON A.related_column = B.related_column;</code></pre>
                     </div>
@@ -2888,7 +2964,8 @@ JOIN table_name B ON A.related_column = B.related_column;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; CROSS JOIN</div>
-                        <pre><code>SELECT *
+                        <pre><code>-- Combine every row from the first table with every row from the second
+SELECT *
 FROM table1
 CROSS JOIN table2;</code></pre>
                     </div>
@@ -2916,14 +2993,16 @@ CROSS JOIN table2;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">PSQL &mdash; LOGIN</div>
-                        <pre><code>psql --username=freecodecamp --dbname=postgres</code></pre>
+                        <pre><code># Log into PostgreSQL interactive terminal (psql)
+psql --username=freecodecamp --dbname=postgres</code></pre>
                     </div>
                     <ul>
                         <li><code>\l</code> Command: This command lists all databases in the PostgreSQL instance.</li>
                     </ul>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">PSQL / SQL &mdash; CREATE &amp; CONNECT</div>
-                        <pre><code>CREATE DATABASE database_name;
+                        <pre><code>-- Create a new database and connect to it in psql
+CREATE DATABASE database_name;
 \c database_name</code></pre>
                     </div>
                     <ul>
@@ -2931,21 +3010,24 @@ CROSS JOIN table2;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">PSQL &mdash; LIST TABLES</div>
-                        <pre><code>\d</code></pre>
+                        <pre><code>-- List all tables in the current PostgreSQL database
+\d</code></pre>
                     </div>
                     <ul>
                         <li><code>\d table_name</code> Command: This command displays the schema/structure of a specific table.</li>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">PSQL &mdash; DESCRIBE TABLE</div>
-                        <pre><code>\d table_name</code></pre>
+                        <pre><code>-- Inspect column definitions and constraints for a table
+\d table_name</code></pre>
                     </div>
                     <ul>
                         <li><code>\q</code> Command: This command exits the PostgreSQL client.</li>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">PSQL &mdash; QUIT</div>
-                        <pre><code>\q</code></pre>
+                        <pre><code>-- Exit the PostgreSQL interactive terminal (psql)
+\q</code></pre>
                     </div>
                 </section>
 
@@ -3051,14 +3133,16 @@ CROSS JOIN table2;</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARRAY VARIABLE ASSIGNMENT</div>
-                        <pre><code>servers=("prod" "dev")</code></pre>
+                        <pre><code># Store multiple values in a Bash indexed array
+servers=("prod" "dev")</code></pre>
                     </div>
                     <ul>
                         <li><strong>Variable creation rules</strong>: Create variables with <code>VARIABLE_NAME=VALUE</code> syntax. No spaces are allowed around the equal sign (<code>=</code>). Use double quotes if the value contains spaces.</li>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; VARIABLE CREATION</div>
-                        <pre><code>NAME=John
+                        <pre><code># Declare a variable (no spaces around =) and read it with $
+NAME=John
 MESSAGE="Hello World"
 echo $NAME
 echo "The message is: $MESSAGE"</code></pre>
@@ -3068,7 +3152,8 @@ echo "The message is: $MESSAGE"</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; VARIABLE INTERPOLATION</div>
-                        <pre><code>TEXT="The next number is, "
+                        <pre><code># Combine text and variable values inside double quotes
+TEXT="The next number is, "
 NUMBER=42
 echo $TEXT B:$NUMBER
 echo $TEXT I:$NUMBER
@@ -3081,7 +3166,8 @@ rsync --archive --verbose $server:/etc/nginx/conf.d/server.conf configs/$server.
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; VARIABLE SCOPE</div>
-                        <pre><code>NAME="Alice"
+                        <pre><code># Control variable visibility between scripts and child processes
+NAME="Alice"
 echo $NAME</code></pre>
                     </div>
                     <ul>
@@ -3089,7 +3175,8 @@ echo $NAME</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; USER INPUT</div>
-                        <pre><code>read USERNAME
+                        <pre><code># Prompt the user and store typed input into a variable
+read USERNAME
 echo "Hello $USERNAME"</code></pre>
                     </div>
                     <ul>
@@ -3110,7 +3197,8 @@ NAME="John"  # Comment at end of line</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; MULTI-LINE COMMENTS</div>
-                        <pre><code>: '
+                        <pre><code># Multi-line block comment using null command (:) and single quotes
+: '
 This is a multi-line comment
 Everything between the quotes is ignored
 Useful for debugging or documentation
@@ -3136,8 +3224,11 @@ Useful for debugging or documentation
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; WHICH</div>
-                        <pre><code>which bash
+                        <pre><code># Locate the executable path for bash
+which bash
+# Locate the executable path for python
 which python
+# Locate the executable path for ls
 which ls</code></pre>
                     </div>
                     <ul>
@@ -3152,8 +3243,11 @@ which ls</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; MAN</div>
-                        <pre><code>man echo
+                        <pre><code># Open the manual page for echo
+man echo
+# Open the manual page for ls
 man ls
+# Open the manual page for bash
 man bash</code></pre>
                     </div>
                     <ul>
@@ -3167,8 +3261,11 @@ man bash</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; HELP FLAGS</div>
-                        <pre><code>ls --help
+                        <pre><code># Show quick help and flags for ls
+ls --help
+# Show quick help and flags for chmod
 chmod --help
+# Show quick help and flags for mv
 mv --help</code></pre>
                     </div>
                     <ul>
@@ -3183,9 +3280,13 @@ mv --help</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ECHO OPTIONS</div>
-                        <pre><code>echo -e "Line 1\nLine 2"
+                        <pre><code># Interpret escape sequences like \n for newlines (-e)
+echo -e "Line 1\nLine 2"
+# Print a blank line
 echo ""
+# Print a heading padded with blank lines
 echo -e "\n~~ Program Title ~~\n"
+# Without -e, \n prints literally as text
 echo "Line 1\nLine 2"</code></pre>
                     </div>
                     <ul>
@@ -3199,7 +3300,9 @@ echo "Line 1\nLine 2"</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; SCRIPT ARGUMENTS</div>
-                        <pre><code>echo $*
+                        <pre><code># Print all positional arguments as a single string
+echo $*
+# Print all positional arguments preserving separate words
 echo $@</code></pre>
                     </div>
                     <ul>
@@ -3212,7 +3315,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; DOUBLE BRACKET SYNTAX</div>
-                        <pre><code>[[ $variable == "value" ]]
+                        <pre><code># Modern Bash conditional test expression using double brackets
+[[ $variable == "value" ]]
 [[ $number -gt 10 ]]
 [[ -f filename.txt ]]</code></pre>
                     </div>
@@ -3228,9 +3332,13 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; STRING COMPARISON</div>
-                        <pre><code>[[ "apple" == "apple" ]]
+                        <pre><code># True if strings are identical
+[[ "apple" == "apple" ]]
+# True if strings are different
 [[ "apple" != "orange" ]]
+# True if left string sorts before right alphabetically
 [[ "apple" &lt; "banana" ]]
+# True if left string sorts after right alphabetically
 [[ "zebra" &gt; "apple" ]]</code></pre>
                     </div>
                     <ul>
@@ -3247,9 +3355,13 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; NUMERIC COMPARISON</div>
-                        <pre><code>[[ $number -eq 5 ]]
+                        <pre><code># Equal to (-eq)
+[[ $number -eq 5 ]]
+# Not equal to (-ne)
 [[ $count -ne 0 ]]
+# Greater than or equal to (-ge)
 [[ $age -ge 18 ]]
+# Less than (-lt)
 [[ $score -lt 100 ]]</code></pre>
                     </div>
                     <ul>
@@ -3263,8 +3375,11 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; LOGICAL OPERATORS</div>
-                        <pre><code>[[ $age -ge 18 &amp;&amp; $age -le 65 ]]
+                        <pre><code># Logical AND: both conditions must be true
+[[ $age -ge 18 &amp;&amp; $age -le 65 ]]
+# Logical OR: at least one condition must be true
 [[ $name == "John" || $name == "Jane" ]]
+# Logical NOT: true when the file does not exist
 [[ ! -f missing_file.txt ]]</code></pre>
                     </div>
                     <ul>
@@ -3279,8 +3394,11 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; FILE TEST OPERATORS</div>
-                        <pre><code>[[ -f script.sh ]]
+                        <pre><code># True if path exists and is a regular file
+[[ -f script.sh ]]
+# True if path exists and is a directory
 [[ -d /home/user ]]
+# True if path exists and is executable
 [[ -x program ]]</code></pre>
                     </div>
                     <ul>
@@ -3295,7 +3413,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; REGEX PATTERN MATCHING</div>
-                        <pre><code>[[ "hello123" =~ [0-9]+ ]]
+                        <pre><code># Match text against a regular expression pattern using =~
+[[ "hello123" =~ [0-9]+ ]]
 [[ "email@domain.com" =~ ^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]]
 [[ "filename.txt" =~ \.txt$ ]]</code></pre>
                     </div>
@@ -3308,7 +3427,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; VARIABLE EXISTENCE</div>
-                        <pre><code>[[ ! $undefined_var ]]</code></pre>
+                        <pre><code># Check whether a variable is unset or empty
+[[ ! $undefined_var ]]</code></pre>
                     </div>
                 </section>
 
@@ -3329,7 +3449,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARITHMETIC EVALUATION</div>
-                        <pre><code>(( result = 10 + 5 ))
+                        <pre><code># Evaluate integer math expressions with double parentheses
+(( result = 10 + 5 ))
 (( count++ ))
 (( total += value ))</code></pre>
                     </div>
@@ -3347,10 +3468,15 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARITHMETIC OPERATORS</div>
-                        <pre><code>(( sum = a + b ))
+                        <pre><code># Addition (+)
+(( sum = a + b ))
+# Subtraction (-)
 (( diff = x - y ))
+# Multiplication (*)
 (( product = width * height ))
+# Modulo / remainder (%)
 (( remainder = num % 10 ))
+# Exponentiation (**)
 (( power = base ** exponent ))</code></pre>
                     </div>
                     <ul>
@@ -3362,10 +3488,15 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ASSIGNMENT OPERATORS</div>
-                        <pre><code>(( counter = 0 ))
+                        <pre><code># Assign initial value (=)
+(( counter = 0 ))
+# Add and assign (+=)
 (( counter += 5 ))
+# Subtract and assign (-=)
 (( total -= cost ))
+# Multiply and assign (*=)
 (( area *= 2 ))
+# Divide and assign (/=)
 (( value /= 3 ))</code></pre>
                     </div>
                     <ul>
@@ -3380,9 +3511,13 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; INCREMENT &amp; DECREMENT</div>
-                        <pre><code>(( ++counter ))
+                        <pre><code># Pre-increment: add 1 before returning value
+(( ++counter ))
+# Post-increment: return value, then add 1
 (( index++ ))
+# Pre-decrement: subtract 1 before returning value
 (( --remaining ))
+# Post-decrement: return value, then subtract 1
 (( attempts-- ))</code></pre>
                     </div>
                     <ul>
@@ -3399,9 +3534,13 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; COMPARISON OPERATORS</div>
-                        <pre><code>(( age &gt;= 18 ))
+                        <pre><code># Greater than or equal to
+(( age &gt;= 18 ))
+# Less than
 (( score &lt; 100 ))
+# Equal to
 (( count == 0 ))
+# Greater than
 (( temperature &gt; freezing ))</code></pre>
                     </div>
                     <ul>
@@ -3415,7 +3554,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARITHMETIC LOGICAL OPERATORS</div>
-                        <pre><code>(( age &gt;= 18 &amp;&amp; age &lt;= 65 ))
+                        <pre><code># Combine numeric comparisons with logical AND/OR/NOT
+(( age &gt;= 18 &amp;&amp; age &lt;= 65 ))
 (( score &gt;= 90 || extra_credit &gt; 0 ))
 (( !(count == 0) ))</code></pre>
                     </div>
@@ -3439,7 +3579,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; TERNARY OPERATOR</div>
-                        <pre><code>(( result = (score &gt;= 60) ? 1 : 0 ))
+                        <pre><code># Inline conditional expression: (condition) ? true_val : false_val
+(( result = (score &gt;= 60) ? 1 : 0 ))
 (( max = (a &gt; b) ? a : b ))
 (( sign = (num &gt;= 0) ? 1 : -1 ))</code></pre>
                     </div>
@@ -3454,7 +3595,8 @@ echo $@</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARITHMETIC SUBSTITUTION</div>
-                        <pre><code>result=$(( 10 + 5 ))
+                        <pre><code># Capture the evaluated result of an arithmetic expression
+result=$(( 10 + 5 ))
 echo "The answer is $(( a * b ))"
 array_index=$(( RANDOM % array_length ))</code></pre>
                     </div>
@@ -3491,7 +3633,8 @@ array_index=$(( RANDOM % array_length ))</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; IF / ELIF / ELSE</div>
-                        <pre><code>if (( NUMBER &lt;= 15 ))
+                        <pre><code># Conditional branching using if, elif, else, and fi
+if (( NUMBER &lt;= 15 ))
 then
     echo "B:$NUMBER"
 elif [[ $NUMBER -le 30 ]]
@@ -3539,7 +3682,8 @@ fi</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; EXIT STATUS</div>
-                        <pre><code>echo $?
+                        <pre><code># Inspect the exit status code of the last command (0 = success)
+echo $?
 [[ 4 -le 5 ]]; echo $?
 ls; echo $?
 bad_command; echo $?</code></pre>
@@ -3555,10 +3699,15 @@ bad_command; echo $?</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; SUBSHELLS &amp; COMMAND SUBSTITUTION</div>
-                        <pre><code>( cd /tmp; echo "Current dir: $(pwd)" )
+                        <pre><code># Run commands inside an isolated subshell (...)
+( cd /tmp; echo "Current dir: $(pwd)" )
+# Capture date command output into a variable
 current_date=$(date)
+# Pipe ls into wc -l to count entries and capture result
 file_count=$(ls | wc -l)
+# Print the captured date
 echo "Today is $current_date"
+# Print the captured file count
 echo "Found $file_count files"</code></pre>
                     </div>
                     <ul>
@@ -3571,7 +3720,8 @@ echo "Found $file_count files"</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; SLEEP</div>
-                        <pre><code>sleep 3
+                        <pre><code># Pause script execution for the specified number of seconds
+sleep 3
 sleep 0.5
 sleep 1</code></pre>
                     </div>
@@ -3603,7 +3753,8 @@ sleep 1</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; WHILE LOOP</div>
-                        <pre><code>I=5
+                        <pre><code># Repeat commands while the condition evaluates to true
+I=5
 while [[ $I -ge 0 ]]
 do
     echo $I
@@ -3620,7 +3771,8 @@ done</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; UNTIL LOOP</div>
-                        <pre><code>until [[ $QUESTION =~ \?$ ]]
+                        <pre><code># Repeat commands until the condition becomes true
+until [[ $QUESTION =~ \?$ ]]
 do
     GET_FORTUNE again
 done</code></pre>
@@ -3630,7 +3782,8 @@ done</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; FOR LOOPS</div>
-                        <pre><code>for server in "${servers[@]}"
+                        <pre><code># Iterate through items in an array, list, or range
+for server in "${servers[@]}"
 do
     echo "Processing $server"
 done
@@ -3678,7 +3831,8 @@ done</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ARRAYS</div>
-                        <pre><code>RESPONSES=("Yes" "No" "Maybe" "Ask again later")
+                        <pre><code># Create and access elements in an indexed Bash array
+RESPONSES=("Yes" "No" "Maybe" "Ask again later")
 
 echo ${RESPONSES[0]}    # Yes
 echo ${RESPONSES[1]}    # No
@@ -3696,7 +3850,8 @@ echo ${RESPONSES[*]}    # Yes No Maybe Ask again later</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; DECLARE -P</div>
-                        <pre><code>ARR=("a" "b" "c")
+                        <pre><code># Print detailed variable type, attributes, and array structure
+ARR=("a" "b" "c")
 declare -p ARR # ARR=([0]="a" [1]="b" [2]="c")</code></pre>
                     </div>
                     <ul>
@@ -3710,7 +3865,8 @@ declare -p ARR # ARR=([0]="a" [1]="b" [2]="c")</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; FUNCTIONS</div>
-                        <pre><code>GET_FORTUNE() {
+                        <pre><code># Define and invoke a reusable Bash function
+GET_FORTUNE() {
     echo "Ask a question:"
     read QUESTION
 }
@@ -3727,7 +3883,8 @@ GET_FORTUNE</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; FUNCTION ARGUMENTS</div>
-                        <pre><code>GET_FORTUNE() {
+                        <pre><code># Pass positional arguments ($1, $2) into a Bash function
+GET_FORTUNE() {
     if [[ ! $1 ]]
     then
         echo "Ask a yes or no question:"
@@ -3770,7 +3927,8 @@ GET_FORTUNE again</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; $RANDOM</div>
-                        <pre><code>NUMBER=$(( RANDOM % 6 ))
+                        <pre><code># Generate a random integer in a range using $RANDOM and modulo
+NUMBER=$(( RANDOM % 6 ))
 DICE=$(( RANDOM % 6 + 1 ))
 BINGO=$(( RANDOM % 75 + 1 ))
 echo $(( RANDOM % 10 ))</code></pre>
@@ -3793,7 +3951,8 @@ echo $(( RANDOM % 10 ))</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; MODULO OPERATOR</div>
-                        <pre><code>echo $(( 15 % 4 ))
+                        <pre><code># Compute the remainder of integer division using %
+echo $(( 15 % 4 ))
 echo $(( RANDOM % 100 ))
 echo $(( RANDOM % 10 + 1 ))</code></pre>
                     </div>
@@ -3829,9 +3988,13 @@ echo $(( RANDOM % 10 + 1 ))</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; ENVIRONMENT VARIABLES</div>
-                        <pre><code>echo $RANDOM
+                        <pre><code># Print a random integer (0–32767)
+echo $RANDOM
+# Print the current user home directory path
 echo $HOME
+# Print the current locale/language setting
 echo $LANG
+# Display all exported environment variables
 printenv</code></pre>
                     </div>
                     <ul>
@@ -3845,7 +4008,8 @@ printenv</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; VARIABLE INSPECTION</div>
-                        <pre><code>declare -p
+                        <pre><code># Display all defined shell variables and their attributes
+declare -p
 declare -p RANDOM
 declare -p MY_ARRAY</code></pre>
                     </div>
@@ -3861,9 +4025,13 @@ declare -p MY_ARRAY</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; COMMAND TYPES</div>
-                        <pre><code>type echo
+                        <pre><code># Check whether echo is a shell builtin
+type echo
+# Check the path or alias for ls
 type ls
+# Check whether if is a shell keyword
 type if
+# Check whether ./script.sh is an executable file
 type ./script.sh</code></pre>
                     </div>
                 </section>
@@ -3894,7 +4062,8 @@ type ./script.sh</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; TOUCH</div>
-                        <pre><code>touch filename.txt</code></pre>
+                        <pre><code># Create a new empty file or update an existing file timestamp
+touch filename.txt</code></pre>
                     </div>
                 </section>
 
@@ -3926,8 +4095,11 @@ type ./script.sh</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; RUNNING SCRIPTS</div>
-                        <pre><code>sh questionnaire.sh
+                        <pre><code># Run the script using sh
+sh questionnaire.sh
+# Run the script using bash
 bash questionnaire.sh
+# Run the script directly (requires execute permission +x)
 ./questionnaire.sh</code></pre>
                     </div>
                 </section>
@@ -3955,7 +4127,8 @@ bash questionnaire.sh
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; CHECK PERMISSIONS</div>
-                        <pre><code>ls -l questionnaire.sh</code></pre>
+                        <pre><code># List file permissions, owner, size, and modification time
+ls -l questionnaire.sh</code></pre>
                     </div>
                     <ul>
                         <li><strong class="study-term">Permission format</strong>: The output shows permissions as <code>-rw-r--r--</code> where:
@@ -3969,7 +4142,8 @@ bash questionnaire.sh
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; CHMOD +X</div>
-                        <pre><code>chmod +x questionnaire.sh</code></pre>
+                        <pre><code># Grant execute permission so a script can run directly (./script.sh)
+chmod +x questionnaire.sh</code></pre>
                     </div>
                     <ul>
                         <li><strong>Script organization</strong>: Best practices for structuring bash scripts.
@@ -4145,7 +4319,8 @@ CREATE TABLE cities (
                     <p>For example, to run a SQL file in PostgreSQL:</p>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; MYSQL INLINE QUERY</div>
-                        <pre><code>mysql -u username -p database_name -e "SELECT * FROM students;"</code></pre>
+                        <pre><code># Run a single SQL query directly from the terminal with mysql -e
+mysql -u username -p database_name -e "SELECT * FROM students;"</code></pre>
                     </div>
                     <p><strong>Run SQL from a File</strong></p>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
@@ -4215,7 +4390,8 @@ echo "Total students: $STUDENT_COUNT"</code></pre>
                     </div>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; CAPTURING MULTIPLE ROWS</div>
-                        <pre><code>DB_USER="school_admin"
+                        <pre><code># Connect to PostgreSQL from Bash and loop over returned rows
+DB_USER="school_admin"
 DB_NAME="school"
 
 # Get top 3 students' names and ages
@@ -4280,11 +4456,13 @@ Student: Carol | Major: Physics</code></pre>
                     <p>An example of an SQL injection attack:</p>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; SQL INJECTION EXAMPLE</div>
-                        <pre><code>SELECT * FROM users WHERE username = ' " " OR "1"="1" -- ' AND password = 'anything';</code></pre>
+                        <pre><code>-- Unsafe SQL concatenation vulnerable to injection payload
+SELECT * FROM users WHERE username = ' " " OR "1"="1" -- ' AND password = 'anything';</code></pre>
                     </div>
                     <div class="static-code-panel static-code-js is-syntax-ref">
                         <div class="static-code-label">JAVASCRIPT &mdash; PARAMETERIZED QUERY</div>
-                        <pre><code>client.query('SELECT * FROM users WHERE username = $1 AND password = $2', [username, password]);</code></pre>
+                        <pre><code>// Safe parameterized query separating SQL structure from user input
+client.query('SELECT * FROM users WHERE username = $1 AND password = $2', [username, password]);</code></pre>
                     </div>
                     <ol start="2">
                         <li><strong>Input Validation</strong>: Sanitize and validate all user inputs to ensure they conform to expected formats.</li>
@@ -4328,7 +4506,8 @@ SELECT * FROM customers WHERE customer_id = ...;</code></pre>
                     <p><strong>Solution</strong>: Use <code>JOINs</code> or other set-based operations.</p>
                     <div class="static-code-panel static-code-sql is-syntax-ref">
                         <div class="static-code-label">SQL &mdash; JOIN SOLUTION</div>
-                        <pre><code>SELECT
+                        <pre><code>-- Retrieve combined order and customer data with one JOIN
+SELECT
     orders.order_id,
     orders.product,
     orders.quantity,
@@ -4396,24 +4575,28 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; LIST CONFIG</div>
-                        <pre><code>git config --list --show-origin</code></pre>
+                        <pre><code># Display all Git configuration settings and which file sets each
+git config --list --show-origin</code></pre>
                     </div>
                     <p>Right now you should be seeing only system-level configuration settings if you just installed Git for the first time.</p>
                     <p>To set your user name, you can run the following command:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SET USER NAME</div>
-                        <pre><code>git config --global user.name "Jane Doe"</code></pre>
+                        <pre><code># Set global commit author name for Git repositories
+git config --global user.name "Jane Doe"</code></pre>
                     </div>
                     <p>The <code>--global</code> flag is used here to set the user name for all projects on your system that use Git. If you need to override the user name for a particular project, then you can run the command in that particular project directory without the <code>--global</code> flag.</p>
                     <p>To set the user email address, you can run the following command:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SET USER EMAIL</div>
-                        <pre><code>git config --global user.email janedoe@example.com</code></pre>
+                        <pre><code># Set global commit author email for Git repositories
+git config --global user.email janedoe@example.com</code></pre>
                     </div>
                     <p>Another configuration you can set is the preferred editor you want Git to use. Here is an example of how to set your preferred editor to Emacs:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SET EDITOR</div>
-                        <pre><code>git config --global core.editor emacs</code></pre>
+                        <pre><code># Set default text editor used by Git for commit messages
+git config --global core.editor emacs</code></pre>
                     </div>
                     <p>If you choose not to set a preferred editor, then Git will default to your system's default editor.</p>
                 </section>
@@ -4488,7 +4671,8 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; COMMIT WITH MESSAGE</div>
-                        <pre><code>git commit -m "short message goes here"</code></pre>
+                        <pre><code># Save staged changes with a descriptive commit message
+git commit -m "short message goes here"</code></pre>
                     </div>
                     <ul>
                         <li><code>git log</code>: This will list all prior commits with helpful information like the author, date of commit, commit message and commit hash. The <strong class="study-term">commit hash</strong> is a long string which serves as a unique identifier for a commit.</li>
@@ -4528,17 +4712,20 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; CREATE BRANCH</div>
-                        <pre><code>git branch feature</code></pre>
+                        <pre><code># Create a new branch without switching to it
+git branch feature</code></pre>
                     </div>
                     <p>To checkout that branch, you can run the following command:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; CHECKOUT BRANCH</div>
-                        <pre><code>git checkout feature</code></pre>
+                        <pre><code># Switch HEAD to an existing branch
+git checkout feature</code></pre>
                     </div>
                     <p>Most developers will use the shorthand command for creating and checking out a branch which is the following:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; CREATE &amp; CHECKOUT BRANCH</div>
-                        <pre><code>git checkout -b new-branch-name</code></pre>
+                        <pre><code># Create a new branch and switch to it in one step
+git checkout -b new-branch-name</code></pre>
                     </div>
                     <p>A newer and alternative command would be the <code>git switch</code> command. Here is an example for creating and switching to a new branch:</p>
                     <ul>
@@ -4689,7 +4876,8 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
 </p>
 <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; GENERATE GPG KEY</div>
-                        <pre><code>gpg --full-generate-key</code></pre>
+                        <pre><code># Generate a new GPG key pair for signing commits
+gpg --full-generate-key</code></pre>
                     </div>
                     <ul>
                         <li><strong class="study-term">SSH Keys</strong>: SSH, or Secure SHell, keys are typically used to authenticate a remote connection to a server - via the <code>ssh</code> utility. You can also use an SSH key to sign commits.</li>
@@ -4697,7 +4885,8 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                     <p>For an SSH key, you'll run:</p>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; GENERATE SSH KEY</div>
-                        <pre><code>ssh-keygen -t ed25519 -C "your_email@example.com"</code></pre>
+                        <pre><code># Generate a new Ed25519 SSH key pair for authentication/signing
+ssh-keygen -t ed25519 -C "your_email@example.com"</code></pre>
                     </div>
                     <p><code>ed25519</code> is a modern public-key signature algorithm.</p>
                     <ul>
@@ -4705,34 +4894,40 @@ WHERE orders.order_id IN (SELECT order_id FROM orders LIMIT 50);</code></pre>
                     </ul>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; LIST GPG KEYS</div>
-                        <pre><code>gpg --list-secret-keys --keyid-format=long</code></pre>
+                        <pre><code># List local secret GPG keys with long key IDs
+gpg --list-secret-keys --keyid-format=long</code></pre>
                     </div>
                     <p>Then, to get the public key, use:</p>
                     <div class="static-code-panel static-code-bash is-syntax-ref">
                         <div class="static-code-label">BASH &mdash; EXPORT PUBLIC GPG KEY</div>
-                        <pre><code>gpg --armor --export "&lt;key id&gt;"</code></pre>
+                        <pre><code># Export your public GPG key in ASCII-armored format
+gpg --armor --export "&lt;key id&gt;"</code></pre>
                     </div>
                     <p>Then, take the short ID you got from listing the keys and run this command to set it as your git signing key:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SET GPG SIGNING KEY</div>
-                        <pre><code>git config --global user.signingkey &lt;your_gpg_key_id&gt;</code></pre>
+                        <pre><code># Tell Git which GPG key ID to use when signing commits
+git config --global user.signingkey &lt;your_gpg_key_id&gt;</code></pre>
                     </div>
                     <p>Then, you can pass the <code>-S</code> flag to your <code>git commit</code> command to sign a specific commit - you'll need to provide your passphrase. Alternatively, if you want to sign every commit automatically, you can set the autosign config to <code>true</code>:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; ENABLE AUTOSIGN</div>
-                        <pre><code>git config --global commit.gpgsign true</code></pre>
+                        <pre><code># Automatically sign every Git commit with your configured key
+git config --global commit.gpgsign true</code></pre>
                     </div>
                     <ul>
                         <li><strong>Signing Commits with SSH Keys</strong>: To sign with an SSH key, which is a relatively new feature on GitHub, you'll need to start by uploading the key to your GitHub account. Then you'll need to set the signing mode for git to use SSH:</li>
                     </ul>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SSH SIGNING FORMAT</div>
-                        <pre><code>git config --global gpg.format ssh</code></pre>
+                        <pre><code># Configure Git to sign commits using SSH keys instead of GPG
+git config --global gpg.format ssh</code></pre>
                     </div>
                     <p>Then, to set the signing key, you'll pass the file path instead of an ID:</p>
                     <div class="static-code-panel static-code-git is-syntax-ref">
                         <div class="static-code-label">GIT &mdash; SET SSH SIGNING KEY</div>
-                        <pre><code>git config --global user.signingkey &lt;path_to_your_ssh_keys&gt;</code></pre>
+                        <pre><code># Specify which SSH key file Git uses for commit signing
+git config --global user.signingkey &lt;path_to_your_ssh_keys&gt;</code></pre>
                     </div>
                 </section>
 
